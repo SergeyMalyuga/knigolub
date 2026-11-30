@@ -60,6 +60,7 @@ model User {
   clubReviews ClubReview[]
   bookReviews BookReview[]
   messages    Message[]
+  mentions    Mention[]
 
   @@map("users")
 }
@@ -105,14 +106,29 @@ model BookReview {
 }
 
 model Message {
-  id        String   @id @default(uuid())
+  id        String    @id @default(uuid())
   text      String
-  createdAt DateTime @default(now()) @map("created_at")
-  updatedAt DateTime @updatedAt @map("updated_at")
-  userId    String   @map("user_id")
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @updatedAt @map("updated_at")
+  userId    String    @map("user_id")
+  mentions  Mention[]
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId])
   @@map("messages")
+}
+
+model Mention {
+  id        String @id @default(uuid())
+  messageId String @map("message_id")
+  userId    String @map("user_id")
+  tag       String
+
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  message Message @relation(fields: [messageId], references: [id], onDelete: Cascade)
+
+  @@unique([messageId, userId])
+  @@index([userId])
+  @@map("mentions")
 }
