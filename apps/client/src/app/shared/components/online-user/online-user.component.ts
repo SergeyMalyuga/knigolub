@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import {ChangeDetectionStrategy, Component, computed, input, output} from '@angular/core';
 import { OnlineUser } from '@knigolub/shared';
 import { interval, map, startWith } from 'rxjs';
 import { toSignal } from '@angular/core/rxjs-interop';
@@ -15,6 +15,7 @@ import { ru } from 'date-fns/locale';
 })
 export class OnlineUserComponent {
   readonly onlineUser = input.required<OnlineUser>();
+  readonly mentionRequested = output<OnlineUser>();
 
   private timer$ = interval(60000).pipe(
     startWith(0),
@@ -28,4 +29,8 @@ export class OnlineUserComponent {
       locale: ru,
     });
   });
+
+  public requestMention() {
+    this.mentionRequested.emit(this.onlineUser());
+  }
 }
