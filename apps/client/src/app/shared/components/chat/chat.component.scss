@@ -342,9 +342,14 @@
   }
 
   &__members {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
     max-height: 345px;
     flex-grow: 1;
     overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: variables.$camel transparent;
 
     &-empty {
       flex-grow: 1;

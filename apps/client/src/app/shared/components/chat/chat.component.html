@@ -57,7 +57,7 @@
       @if (usersOnlineTotal() > 0) {
         <ul class="chat__members" aria-label="Онлайн участники">
           @for (user of usersOnline(); track user.id) {
-            <li app-online-user [onlineUser]="user"></li>
+            <li app-online-user [onlineUser]="user" (mentionRequested)="mentionUser($event)"></li>
           }
         </ul>
       } @else {
@@ -98,7 +98,7 @@
             class="chat__message-input"
             type="text"
             autocomplete="off"
-            appInsertEmoji
+            appInsertAtCursor
           />
           <button
             type="submit"
