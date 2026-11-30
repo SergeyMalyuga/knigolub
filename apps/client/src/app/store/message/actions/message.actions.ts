@@ -1,9 +1,9 @@
-import { createAction, props } from '@ngrx/store';
-import { ErrorResponse, Message } from '@knigolub/shared';
+import {createAction, props} from '@ngrx/store';
+import {ErrorResponse, Message, NewMention} from '@knigolub/shared';
 
 export const createMessage = createAction(
   '[Chat Component] Create Message',
-  props<{ text: string }>(),
+  props<{ text: string, mentions: NewMention[] }>(),
 );
 export const createMessageSuccess = createAction(
   '[Message Effects] Create Message Success',
