@@ -1,6 +1,6 @@
-import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
-import { Message } from '@knigolub/shared';
-import { DatePipe, NgClass } from '@angular/common';
+import {ChangeDetectionStrategy, Component, Input} from '@angular/core';
+import {Message} from '@knigolub/shared';
+import {DatePipe, NgClass} from '@angular/common';
 
 @Component({
   selector: 'app-message-card',
@@ -10,9 +10,7 @@ import { DatePipe, NgClass } from '@angular/common';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class MessageCardComponent {
-  @Input({ required: true }) message!: Message;
-  @Input({ required: true }) isOwner!: boolean;
-  @Input({ required: true }) shouldShowHeader!: boolean;
-
-  protected readonly console = console;
+  @Input({required: true}) message!: Message;
+  @Input({required: true}) isOwner!: boolean;
+  @Input({required: true}) shouldShowHeader!: boolean;
 }
