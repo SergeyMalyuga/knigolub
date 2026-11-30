@@ -22,9 +22,9 @@ export class MessageService {
         mentions: {
           create: (input.mentions ?? []).map((mention) => ({
             tag: mention.tag,
-            user: {connect: {id: mention.userId}},
+            user: { connect: { id: mention.userId } },
           })),
-        }
+        },
       },
       select: {
         id: true,
@@ -39,10 +39,11 @@ export class MessageService {
         },
         mentions: {
           select: {
+            id: true,
             userId: true,
-            tag: true
-          }
-        }
+            tag: true,
+          },
+        },
       },
     });
 
@@ -75,10 +76,11 @@ export class MessageService {
         },
         mentions: {
           select: {
+            id: true,
             userId: true,
-            tag: true
-          }
-        }
+            tag: true,
+          },
+        },
       },
     });
     return prismaMessages.reverse().map((message) => {

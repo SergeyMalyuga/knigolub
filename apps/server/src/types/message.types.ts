@@ -14,9 +14,10 @@ export type MessageWithUser = Prisma.MessageGetPayload<{
     };
     mentions: {
       select: {
+        id: true;
         userId: true;
-        tag: true
-      }
-    }
+        tag: true;
+      };
+    };
   };
 }>;

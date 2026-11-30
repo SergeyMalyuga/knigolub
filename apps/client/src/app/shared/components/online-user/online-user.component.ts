@@ -1,4 +1,4 @@
-import {ChangeDetectionStrategy, Component, computed, input, output} from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 import { OnlineUser } from '@knigolub/shared';
 import { interval, map, startWith } from 'rxjs';
 import { toSignal } from '@angular/core/rxjs-interop';

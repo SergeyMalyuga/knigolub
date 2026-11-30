@@ -11,6 +11,6 @@ export function mapPrismaToMessage(message: MessageWithUser): Message {
       name: message.user.username,
       avatarUrl: message.user.avatarUrl,
     },
-    mentions: message.mentions
+    mentions: message.mentions,
   };
 }

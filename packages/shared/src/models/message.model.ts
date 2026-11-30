@@ -1,5 +1,5 @@
-import type {Author} from "./author.model.js";
-import type {Mention} from "./mention.model";
+import type { Author } from "./author.model.js";
+import type { Mention } from "./mention.model";
 
 export interface Message {
   id: string;

@@ -37,7 +37,7 @@ export class MessageController {
       const newMessage = await this.messageService.createMessage({
         userId,
         text,
-        mentions
+        mentions,
       });
       io.emit(SOCKET_SERVER_EVENTS.NEW_MESSAGE, newMessage);
       return res.status(201).json(newMessage);

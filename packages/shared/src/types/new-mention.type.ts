@@ -1,4 +1,4 @@
 export interface NewMention {
-    userId: string;
-    tag: string;
+  userId: string;
+  tag: string;
 }
