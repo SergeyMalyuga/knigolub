@@ -1,5 +1,8 @@
-import { z } from "zod";
+import {z} from "zod";
 
 export const createMessageSchema = z.object({
-  text: z.string(),
+    text: z.string(),
+    mentions: z.array(
+        z.object({userId: z.string(), tag: z.string().startsWith('@')})
+    ),
 });
