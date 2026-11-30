@@ -1,8 +1,10 @@
-import { Author } from "./author.model.js";
+import type {Author} from "./author.model.js";
+import type {Mention} from "./mention.model";
 
 export interface Message {
   id: string;
   text: string;
   createdAt: Date;
   author: Author;
+  mentions: Mention[];
 }
