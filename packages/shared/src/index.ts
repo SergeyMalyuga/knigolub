@@ -23,3 +23,5 @@ export * from "./models/author.model.js";
 export * from "./types/client-to-server-events.type.js";
 export * from "./types/server-to-client-events.type.js";
 export * from "./models/online-user.model.js";
+export * from "./models/mention.model.js";
+export * from "./types/new-mention.type.js";
