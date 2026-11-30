@@ -19,6 +19,12 @@ export class MessageService {
       data: {
         text: input.text,
         userId: input.userId,
+        mentions: {
+          create: (input.mentions ?? []).map((mention) => ({
+            tag: mention.tag,
+            user: {connect: {id: mention.userId}},
+          })),
+        }
       },
       select: {
         id: true,
@@ -31,6 +37,12 @@ export class MessageService {
             avatarUrl: true,
           },
         },
+        mentions: {
+          select: {
+            userId: true,
+            tag: true
+          }
+        }
       },
     });
 
@@ -61,6 +73,12 @@ export class MessageService {
             avatarUrl: true,
           },
         },
+        mentions: {
+          select: {
+            userId: true,
+            tag: true
+          }
+        }
       },
     });
     return prismaMessages.reverse().map((message) => {
