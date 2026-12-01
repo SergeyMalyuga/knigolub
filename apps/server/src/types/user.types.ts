@@ -5,5 +5,6 @@ export type PrismaOnlineUser = Prisma.UserGetPayload<{
     id: true;
     username: true;
     avatarUrl: true;
+    chatStatus: true;
   };
 }>;
