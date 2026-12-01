@@ -59,6 +59,15 @@
         margin-right: rem(10);
       }
 
+      &--mention {
+        background: linear-gradient(
+          135deg,
+          color-mix(in srgb, variables.$di-serria 38%, variables.$linen),
+          color-mix(in srgb, variables.$manhattan 55%, variables.$linen)
+        );
+        border-left: 6px solid variables.$di-serria;
+      }
+
       &--rounded {
         border-radius: 12px;
       }

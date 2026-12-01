@@ -23,6 +23,7 @@
         'message-card__text-wrapper': true,
         'message-card__text-wrapper--rounded': !shouldShowHeader,
         'message-card__text-wrapper--my': isOwner,
+        'message-card__text-wrapper--mention': isMention(),
       }"
     >
       <p class="message-card__text">{{ message.text }}</p>
