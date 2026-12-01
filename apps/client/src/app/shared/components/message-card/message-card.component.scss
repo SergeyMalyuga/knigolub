@@ -52,7 +52,7 @@
       margin-left: rem(16);
 
       &--my {
-        background: linear-gradient(135deg, #d97b7b 0%, #e4c6a1 100%);
+        background: linear-gradient(135deg, variables.$di-serria, variables.$manhattan);
         align-self: end;
         border-radius: 12px 12px 0;
         margin-left: 0;
