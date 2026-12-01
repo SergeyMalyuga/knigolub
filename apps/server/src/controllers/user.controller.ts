@@ -179,7 +179,7 @@ export class UserController {
    * Обновляет статус пользователя в чате.
    * Выполняет валидацию входящих данных через updateChatStatusSchema перед передачей в сервис.
    *
-   * Маршрут: PATC /users/me/chat-status
+   * Маршрут: PATCH /users/me/chat-status
    *
    * @param req - Express Request объект (с расширенным типом AuthRequest).
    * @param req.body - Данные для обновления (валидируются схемой updateChatStatusSchema).
@@ -203,10 +203,13 @@ export class UserController {
       }
 
       const { chatStatus } = parsed.data;
+
       const updateStatus = await this.userService.updateChatStatus({
         userId,
         chatStatus,
       });
+
+      presenceService.updateAwaySince(userId, chatStatus);
 
       if (presenceService.hasConnections(userId)) {
         const user = await this.userService.getOnlineUserById(userId);
