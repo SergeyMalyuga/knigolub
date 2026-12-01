@@ -196,6 +196,9 @@ export const NOTIFICATION_MESSAGE = {
       ERROR: 'Ошибка обновления отзыва',
     },
   },
+  mention: {
+    SUCCESS: 'Вас упомянули'
+  }
 } as const;
 
 export const DIALOG_RESULT = {
