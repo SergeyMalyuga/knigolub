@@ -24,15 +24,41 @@
   }
 
   &__image {
+    position: relative;
     width: 52px;
     height: 52px;
-    border-radius: 50%;
-    overflow: hidden;
 
     img {
       display: block;
       object-fit: cover;
       object-position: center;
+      border-radius: 50%;
+    }
+
+    &::before {
+      content: '';
+      position: absolute;
+      display: block;
+      width: 16px;
+      height: 16px;
+      bottom: 0;
+      right: 0;
+      background-image: url("/assets/images/vector/online.svg");
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: cover;
+    }
+
+    &--offline {
+      &::before {
+        background-image: url("/assets/images/vector/offline.svg");
+      }
+    }
+
+    &--away {
+      &::before {
+        background-image: url("/assets/images/vector/away.svg");
+      }
     }
   }
 
