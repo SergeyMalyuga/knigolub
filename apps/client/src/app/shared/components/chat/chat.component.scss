@@ -18,10 +18,27 @@
     );
   }
 
+  .chat__edit-preview {
+    @include mat.icon-button-overrides ((
+      state-layer-size: 24px,
+      icon-color: variables.$coffee-bean,
+      hover-state-layer-opacity: 45%,
+      pressed-state-layer-opacity: 65%,
+    )
+    );
+
+    ::ng-deep {
+      .mat-mdc-icon-button .mat-mdc-button-persistent-ripple::before {
+        transition: all 0.3s ease;
+      }
+    }
+    }
+
+
   .chat__messages-wrapper {
     @include mat.icon-button-overrides(
       (
-        state-layer-color: #7a2e2e,
+        state-layer-color: variables.$red-robin,
         hover-state-layer-opacity: 25%,
         pressed-state-layer-opacity: 45%,
       )
@@ -37,20 +54,17 @@
 
       .mat-mdc-text-field-wrapper {
         padding: 0 rem(10);
-        transition:
-          border-color 0.3s ease-in-out,
-          box-shadow 0.3s ease-in-out;
+        transition: border-color 0.3s ease-in-out,
+        box-shadow 0.3s ease-in-out;
 
         &:hover {
-          box-shadow:
-            0 0 15px 3px variables.$old-lace,
-            0 0 15px 5px variables.$deep-earth;
+          box-shadow: 0 0 15px 3px variables.$old-lace,
+          0 0 15px 5px variables.$deep-earth;
         }
 
         &:focus-within {
-          box-shadow:
-            0 0 15px 3px variables.$old-lace,
-            0 0 15px 5px variables.$deep-earth;
+          box-shadow: 0 0 15px 3px variables.$old-lace,
+          0 0 15px 5px variables.$deep-earth;
         }
       }
 
@@ -100,12 +114,12 @@
 
       // Цвет текста label hover
       .mdc-text-field--outlined:not(.mdc-text-field--disabled, .mdc-text-field--focused):hover
-        .mdc-floating-label {
+      .mdc-floating-label {
         color: variables.$mint-green;
       }
 
       .mdc-text-field--outlined:not(.mdc-text-field--disabled).mdc-text-field--focused
-        .mdc-floating-label {
+      .mdc-floating-label {
         color: variables.$mint-green;
       }
 
@@ -157,12 +171,12 @@
 
       // Цвет текста label hover
       .mdc-text-field--outlined:not(.mdc-text-field--disabled, .mdc-text-field--focused):hover
-        .mdc-floating-label {
+      .mdc-floating-label {
         color: variables.$mint-green;
       }
 
       .mdc-text-field--outlined:not(.mdc-text-field--disabled).mdc-text-field--focused
-        .mdc-floating-label {
+      .mdc-floating-label {
         color: variables.$mint-green;
       }
 
@@ -214,12 +228,12 @@
 
       // Цвет текста label hover
       .mdc-text-field--outlined:not(.mdc-text-field--disabled, .mdc-text-field--focused):hover
-        .mdc-floating-label {
+      .mdc-floating-label {
         color: variables.$mint-green;
       }
 
       .mdc-text-field--outlined:not(.mdc-text-field--disabled).mdc-text-field--focused
-        .mdc-floating-label {
+      .mdc-floating-label {
         color: variables.$mint-green;
       }
 
@@ -427,46 +441,52 @@
 
   &__message {
     &-form {
-      position: relative;
       padding-right: rem(18);
+      z-index: 0;
     }
 
     &-wrapper {
+      position: relative;
       display: flex;
       justify-content: space-between;
+      align-items: center;
       gap: 8px;
       background-color: variables.$linen;
       padding: rem(8) rem(12);
       border: 1px solid variables.$wheat;
       border-radius: 15px;
-      overflow: hidden;
-      transition:
-        border-color 0.3s ease-in-out,
-        box-shadow 0.3s ease-in-out;
+      transition: border-color 0.3s ease-in-out,
+      box-shadow 0.3s ease-in-out, border-radius 0.3s ease;
+
+      &--radius-bottom {
+        border-top-left-radius: 0;
+        border-top-right-radius: 0;
+      }
 
       &:hover {
         border-color: variables.$caramel;
-        box-shadow:
-          0 0 15px 3px variables.$old-lace,
-          0 0 15px 5px variables.$deep-earth;
+        box-shadow: 0 0 15px 3px variables.$old-lace,
+        0 0 15px 5px variables.$deep-earth;
       }
 
       &:focus-within {
         outline: 2px solid variables.$walnut-brown;
         outline-offset: -1px;
-        box-shadow:
-          0 0 15px 3px variables.$old-lace,
-          0 0 15px 5px variables.$deep-earth;
+        box-shadow: 0 0 15px 3px variables.$old-lace,
+        0 0 15px 5px variables.$deep-earth;
       }
     }
 
-    &-input {
+    &-textarea {
       width: 100%;
       border: none;
       background-color: transparent;
       font-family: variables.$font-family-primary;
       font-size: rem(14);
       color: variables.$coffee-bean;
+      scrollbar-width: thin;
+      scrollbar-color: variables.$camel transparent;
+      resize: none;
 
       &:focus {
         outline: none;
@@ -503,5 +523,64 @@
       bottom: 4px;
       right: 20px;
     }
+  }
+
+  &__edit-preview {
+    display: flex;
+    align-items: center;
+    position: absolute;
+    gap: 8px;
+    inset: 0 -1px auto;
+    background-color: variables.$linen;
+    padding: rem(8) rem(12);
+    border: 1px solid variables.$wheat;
+    border-bottom: none;
+    border-radius: 15px;
+    visibility: hidden;
+    transition: transform 0.3s ease, opacity 0.3s ease, border-radius 0.3s ease, visibility 0s ease 0.3s;
+    opacity: 0;
+    color: variables.$coffee-bean;
+    z-index: -1;
+
+    &::before {
+      content: '';
+      display: block;
+      width: 24px;
+      height: 24px;
+      background-image: url('/assets/images/vector/pencil.svg');
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: cover;
+      flex-shrink: 0;
+    }
+
+    &-title {
+      font-size: rem(16);
+    }
+
+    &-text {
+      font-size: rem(14);
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    &-close {
+      margin-left: auto;
+      transition: all 5s ease;
+    }
+
+    &--visible {
+      transform: translateY(-100%);
+      border-bottom-right-radius: 0;
+      border-bottom-left-radius: 0;
+      visibility: visible;
+      transition-delay: 0s;
+      opacity: 1;
+    }
+  }
+
+  &__edit-text-wrapper {
+    overflow: hidden;
   }
 }

@@ -78,6 +78,7 @@
                 [message]="message"
                 [shouldShowHeader]="shouldShowHeader($index, messages())"
                 [isOwner]="message.author.id === user().id"
+                (editMessageRequested)="openEditPreview($event)"
               />
             </li>
           }
@@ -89,17 +90,29 @@
         }
       </div>
       <form class="chat__message-form" (ngSubmit)="onSubmit()">
-        <div class="chat__message-wrapper">
+        <div class="chat__message-wrapper"
+             [class.chat__message-wrapper--radius-bottom]="messageToEdit()">
+          <div class="chat__edit-preview"
+          [class.chat__edit-preview--visible]="messageToEdit()"
+          >
+            <div class="chat__edit-text-wrapper">
+              <h3 class="chat__edit-preview-title">Редактировать сообщение</h3>
+              <p class="chat__edit-preview-text">{{messageToEdit()?.text}}</p>
+            </div>
+            <button class="chat__edit-preview-close" type="button" matIconButton (click)="closeEditPreview()">
+              <mat-icon>close</mat-icon>
+            </button>
+          </div>
           <label for="chat-message" class="visually-hidden">Текст сообщения</label>
           <app-emoji-picker (emojiSelected)="onEmojiSelected($event)" />
-          <input
+          <textarea
             id="chat-message"
             [formField]="messageForm.text"
-            class="chat__message-input"
+            class="chat__message-textarea"
             type="text"
             autocomplete="off"
             appInsertAtCursor
-          />
+          ></textarea>
           <button
             type="submit"
             class="chat__message-button"
