@@ -1,5 +1,6 @@
 @use '../../../../styles/variables' as variables;
 @use '../../../../styles/functions' as *;
+@use "sass:color";
 
 .message-card {
   display: flex;
@@ -85,5 +86,52 @@
     color: #3c2d1e;
     opacity: 0.7;
     line-height: 100%;
+  }
+
+  &__edit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: none;
+    padding: 0;
+    opacity: 0;
+    cursor: pointer;
+    visibility: hidden;
+    background-color: color.scale(variables.$dark-espresso, $alpha: -15%);
+    transition: opacity 0.5s ease, background-color 0.3s ease, visibility 0s ease 0.5s;
+    flex-shrink: 0;
+
+    &--visible {
+      opacity: 1;
+      visibility: visible;
+      transition-delay: 0s;
+    }
+
+    &::before {
+      content: "";
+      display: block;
+      width: 18px;
+      height: 18px;
+      background-image: url("/assets/images/vector/pencil.svg");
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: cover;
+    }
+
+    &:hover {
+      background-color: color.scale(variables.$dark-espresso, $alpha: -55%);
+    }
+
+    &:active {
+      background-color: color.scale(variables.$dark-espresso, $alpha: -15%);
+    }
+  }
+
+  &__info {
+    display: flex;
+    gap: 8px;
   }
 }

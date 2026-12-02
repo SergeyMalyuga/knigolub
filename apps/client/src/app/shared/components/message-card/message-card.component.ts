@@ -1,4 +1,4 @@
-import {ChangeDetectionStrategy, Component, inject, Input} from '@angular/core';
+import {ChangeDetectionStrategy, Component, EventEmitter, inject, Input, Output, signal} from '@angular/core';
 import {Message} from '@knigolub/shared';
 import {DatePipe, NgClass} from '@angular/common';
 import {Store} from '@ngrx/store';
@@ -17,10 +17,26 @@ export class MessageCardComponent {
   @Input({required: true}) isOwner!: boolean;
   @Input({required: true}) shouldShowHeader!: boolean;
 
+  @Output() editMessageRequested = new EventEmitter<Message>();
+
   private readonly store = inject(Store<AppState>);
   private userId = this.store.selectSignal(selectUserId);
 
+  protected isEditBtnVisible = signal<boolean>(false);
+
   protected isMention(): boolean {
-   return this.message.mentions.some(mention => mention.userId === this.userId());
+    return this.message.mentions.some(mention => mention.userId === this.userId());
+  }
+
+  protected showEditBtn() {
+    this.isEditBtnVisible.set(true);
+  }
+
+  protected hideEditBtn() {
+    this.isEditBtnVisible.set(false);
+  }
+
+  protected requestEditMessage(): void {
+    this.editMessageRequested.emit(this.message);
   }
 }

@@ -1,5 +1,7 @@
 <article class="message-card">
   <div
+    (mouseenter)="showEditBtn()"
+    (mouseleave)="hideEditBtn()"
     [ngClass]="{
       'message-card__content': true,
       'message-card__content--my': isOwner,
@@ -18,16 +20,27 @@
         <span class="message-card__author">{{ message.author.name }}</span>
       </div>
     }
-    <div
-      [ngClass]="{
+    <div class="message-card__info">
+      @if (isOwner) {
+        <button class="message-card__edit"
+                [class.message-card__edit--visible]="isEditBtnVisible()"
+                type="button"
+                title="Редактировать"
+                aria-label="Редактировать сообщение"
+                (click)="requestEditMessage()">
+        </button>
+      }
+      <div
+        [ngClass]="{
         'message-card__text-wrapper': true,
         'message-card__text-wrapper--rounded': !shouldShowHeader,
         'message-card__text-wrapper--my': isOwner,
         'message-card__text-wrapper--mention': isMention(),
       }"
-    >
-      <p class="message-card__text">{{ message.text }}</p>
-      <span class="message-card__time">{{ message.createdAt | date: 'HH:mm' }}</span>
+      >
+        <p class="message-card__text">{{ message.text }}</p>
+        <span class="message-card__time">{{ message.createdAt | date: 'HH:mm' }}</span>
+      </div>
     </div>
   </div>
 </article>
