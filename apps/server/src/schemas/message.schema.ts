@@ -6,3 +6,5 @@ export const createMessageSchema = z.object({
     z.object({ userId: z.string(), tag: z.string().startsWith("@") }),
   ),
 });
+
+export const updateMessageSchema = z.object({ id: z.string().min(1) });
