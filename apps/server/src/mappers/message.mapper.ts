@@ -1,5 +1,6 @@
 import type { MessageWithUser } from "../types/message.types";
 import type { Message } from "@knigolub/shared";
+import {getAbsoluteAvatarUrl} from "../utils/url.utils";
 
 export function mapPrismaToMessage(message: MessageWithUser): Message {
   return {
@@ -9,7 +10,7 @@ export function mapPrismaToMessage(message: MessageWithUser): Message {
     author: {
       id: message.user.id,
       name: message.user.username,
-      avatarUrl: message.user.avatarUrl,
+      avatarUrl: getAbsoluteAvatarUrl(message.user.avatarUrl),
     },
     mentions: message.mentions,
   };
