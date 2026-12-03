@@ -81,6 +81,7 @@ export class MessageController {
      */
     public async updateMessage(req: AuthRequest, res: Response, next: NextFunction) {
         const userId = req.user.id;
+        const io = chatGateway.getIO();
 
         try {
             const parsed = createMessageSchema.safeParse(req.body);
@@ -94,6 +95,8 @@ export class MessageController {
             const {id: messageId} = parsedParam.data;
 
             const message = await this.messageService.updateMessage({messageId, userId, mentions, text});
+
+            io.emit(SOCKET_SERVER_EVENTS.UPDATE_MESSAGE, message);
 
             return res.status(200).json(message);
         } catch (error: any) {
