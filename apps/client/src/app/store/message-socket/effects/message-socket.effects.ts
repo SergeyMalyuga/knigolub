@@ -3,7 +3,7 @@ import {Actions, createEffect, ofType} from '@ngrx/effects';
 import {filter, map, Observable, switchMap, tap} from 'rxjs';
 import {Message, SOCKET_SERVER_EVENTS} from '@knigolub/shared';
 import {ChatGatewayService} from '../../../core/services/chat-gateway.service';
-import {createMessageSuccess} from '../../message/actions/message.actions';
+import {createMessageSuccess, updateMessageSuccess} from '../../message/actions/message.actions';
 import * as UserActions from '../../user/actions/user.actions';
 import {Store} from '@ngrx/store';
 import {AppState} from '../../../core/models/app.state';
@@ -48,4 +48,7 @@ export class MessageSocketEffects {
       map((message) => createMessageSuccess({message})),
     ),
   );
+
+  public updateMessageFromSocket$ = createEffect(() =>
+    this.chatGateway.messageUpdated$.pipe(map(message => updateMessageSuccess({message}))));
 }
