@@ -1,13 +1,13 @@
-import { Injectable } from '@angular/core';
-import { io, Socket } from 'socket.io-client';
+import {Injectable} from '@angular/core';
+import {io, Socket} from 'socket.io-client';
 import {
-  ClientToServerEvents,
+  ClientToServerEvents, Message,
   OnlineUser,
   ServerToClientEvents,
   SOCKET_SERVER_EVENTS,
 } from '@knigolub/shared';
-import { AUTH_TOKEN_KEY_NAME } from '../constants/const';
-import { Subject, ReplaySubject } from 'rxjs';
+import {AUTH_TOKEN_KEY_NAME} from '../constants/const';
+import {Subject, ReplaySubject} from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
@@ -16,10 +16,12 @@ export class ChatGatewayService {
   private readonly snapshotSubject = new ReplaySubject<OnlineUser[]>(1);
   private readonly userOnlineSubject = new Subject<OnlineUser>();
   private readonly userOfflineSubject = new Subject<string>();
+  private readonly messageUpdatedSubject = new Subject<Message>();
 
   public readonly presenceSnapshot$ = this.snapshotSubject.asObservable();
   public readonly userOnline$ = this.userOnlineSubject.asObservable();
   public readonly userOffline$ = this.userOfflineSubject.asObservable();
+  public readonly messageUpdated$ = this.messageUpdatedSubject.asObservable();
 
   private socket: Socket<ServerToClientEvents, ClientToServerEvents> | null = null;
 
@@ -54,6 +56,9 @@ export class ChatGatewayService {
     );
     this.socket.on(SOCKET_SERVER_EVENTS.PRESENCE_OFFLINE, (userId) =>
       this.userOfflineSubject.next(userId),
+    );
+    this.socket.on(SOCKET_SERVER_EVENTS.UPDATE_MESSAGE, (message) =>
+        this.messageUpdatedSubject.next(message)
     );
   }
 
