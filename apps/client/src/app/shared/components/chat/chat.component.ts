@@ -48,7 +48,7 @@ import {
   selectMessages,
   selectMessageStatus,
 } from '../../../store/message/selectors/message.selectors';
-import {createMessage, resetMessageStatus} from '../../../store/message/actions/message.actions';
+import {createMessage, resetMessageStatus, updateMessage} from '../../../store/message/actions/message.actions';
 import {MessageCardComponent} from '../message-card/message-card.component';
 import {ChatScrollBottomDirective} from '../../directives/chat-scroll-bottom.directive';
 import {
@@ -56,6 +56,7 @@ import {
   selectUsersOnlineTotal,
 } from '../../../store/online-user/selectors/online-user.selectors';
 import {OnlineUserComponent} from '../online-user/online-user.component';
+import {isTagInText} from '../../../core/utils/tag.utils';
 
 @Component({
   selector: 'app-chat',
@@ -170,21 +171,27 @@ export class ChatComponent implements OnInit {
   public onSubmit() {
     if (this.messageForm().valid()) {
       const {text} = this.messageForm().value();
-      this.mentions = this.mentions.filter((mention) => text.includes(mention.tag));
-      this.store.dispatch(createMessage({text, mentions: this.mentions}));
+      this.mentions = this.mentions.filter((mention) => isTagInText(mention.tag, text));
+      const message = this.messageToEdit();
+      if (message) {
+        this.store.dispatch(updateMessage({messageId: message.id, input: {text, mentions: this.mentions}}));
+        this.closeEditPreview();
+      } else {
+        this.store.dispatch(createMessage({text, mentions: this.mentions}));
+      }
       this.mentions = [];
     }
   }
 
   public mentionUser(user: OnlineUser): void {
     const text = this.messageForm.text().value();
-    const mention = `@${user.name}`;
-    if (!text.includes(mention)) {
+    const tag = `@${user.name}`;
+    if (!isTagInText(tag, text)) {
       if (!this.mentions.some((mention) => mention.userId === user.id)) {
-        this.mentions.push({userId: user.id, tag: mention});
+        this.mentions.push({userId: user.id, tag});
       }
     }
-    this.insertAtCursorDirective().insert(mention);
+    this.insertAtCursorDirective().insert(tag);
   }
 
   protected openEditPreview(message: Message): void {
