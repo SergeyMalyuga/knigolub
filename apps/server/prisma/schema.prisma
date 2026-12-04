@@ -112,10 +112,14 @@ model Message {
   updatedAt DateTime  @updatedAt @map("updated_at")
   userId    String    @map("user_id")
   mentions  Mention[]
+  replyToId String?   @map("reply_to_id")
 
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user    User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  replyTo Message?  @relation(name: "MessageReplies", fields: [replyToId], references: [id], onDelete: SetNull)
+  replies Message[] @relation("MessageReplies")
 
   @@index([userId])
+  @@index([replyToId])
   @@map("messages")
 }
 
