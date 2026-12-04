@@ -4,6 +4,18 @@ export const MESSAGE_SELECT = {
     id: true,
     text: true,
     createdAt: true,
+    replyTo: {
+       select: {
+           id: true,
+           text: true,
+           user: {
+               select: {
+                   id: true,
+                   username: true
+               }
+           }
+       }
+    },
     user: {
         select: {
             id: true,
