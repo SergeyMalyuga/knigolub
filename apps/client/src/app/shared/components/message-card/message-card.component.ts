@@ -1,5 +1,5 @@
 import {ChangeDetectionStrategy, Component, EventEmitter, inject, Input, Output, signal} from '@angular/core';
-import {Message} from '@knigolub/shared';
+import {Message, ReplyPreview} from '@knigolub/shared';
 import {DatePipe, NgClass} from '@angular/common';
 import {Store} from '@ngrx/store';
 import {AppState} from '../../../core/models/app.state';
@@ -18,6 +18,7 @@ export class MessageCardComponent {
   @Input({required: true}) message!: Message;
   @Input({required: true}) isOwner!: boolean;
   @Input({required: true}) shouldShowHeader!: boolean;
+  @Input({required: true}) replyPreview!: ReplyPreview | null;
 
   @Output() editMessageRequested = new EventEmitter<MessagePanelState>();
   @Output() replyToMessageRequested = new EventEmitter<MessagePanelState>();
