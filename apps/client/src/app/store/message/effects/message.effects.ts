@@ -1,10 +1,10 @@
-import {inject, Injectable} from '@angular/core';
-import {Actions, createEffect, ofType} from '@ngrx/effects';
-import {MessageService} from '../../../core/services/message.service';
+import { inject, Injectable } from '@angular/core';
+import { Actions, createEffect, ofType } from '@ngrx/effects';
+import { MessageService } from '../../../core/services/message.service';
 import * as MessageActions from '../actions/message.actions';
-import {catchError, concatMap, exhaustMap, map, of, switchMap} from 'rxjs';
-import {HttpErrorResponse} from '@angular/common/http';
-import {normalizeError} from '../../../core/utils/error.utils';
+import { catchError, concatMap, exhaustMap, map, of, switchMap } from 'rxjs';
+import { HttpErrorResponse } from '@angular/common/http';
+import { normalizeError } from '../../../core/utils/error.utils';
 
 @Injectable()
 export class MessageEffects {
@@ -14,11 +14,11 @@ export class MessageEffects {
   public createMessage$ = createEffect(() =>
     this.actions$.pipe(
       ofType(MessageActions.createMessage),
-      exhaustMap(({text, mentions, replyToId}) =>
+      exhaustMap(({ text, mentions, replyToId }) =>
         this.messageService.createMessage(text, mentions, replyToId).pipe(
-          map((message) => MessageActions.createMessageSuccess({message})),
+          map((message) => MessageActions.createMessageSuccess({ message })),
           catchError((error: HttpErrorResponse) =>
-            of(MessageActions.createMessageFailure({error: normalizeError(error.error)})),
+            of(MessageActions.createMessageFailure({ error: normalizeError(error.error) })),
           ),
         ),
       ),
@@ -30,9 +30,9 @@ export class MessageEffects {
       ofType(MessageActions.loadMessages),
       concatMap(() =>
         this.messageService.getMessages().pipe(
-          map((messages) => MessageActions.loadMessagesSuccess({messages})),
+          map((messages) => MessageActions.loadMessagesSuccess({ messages })),
           catchError((error: HttpErrorResponse) =>
-            of(MessageActions.loadMessagesFailure({error: normalizeError(error.error)})),
+            of(MessageActions.loadMessagesFailure({ error: normalizeError(error.error) })),
           ),
         ),
       ),
@@ -40,12 +40,16 @@ export class MessageEffects {
   );
 
   public updateMessage$ = createEffect(() =>
-    this.actions$.pipe(ofType(MessageActions.updateMessage),
-      switchMap(({messageId, input}) =>
-        this.messageService.updateMessage(messageId, input)
-          .pipe(
-            map((message) =>
-              MessageActions.updateMessageSuccess({message})),
-            catchError((error: HttpErrorResponse) =>
-              of(MessageActions.updateMessageFailure({error: normalizeError(error)})))))));
+    this.actions$.pipe(
+      ofType(MessageActions.updateMessage),
+      switchMap(({ messageId, input }) =>
+        this.messageService.updateMessage(messageId, input).pipe(
+          map((message) => MessageActions.updateMessageSuccess({ message })),
+          catchError((error: HttpErrorResponse) =>
+            of(MessageActions.updateMessageFailure({ error: normalizeError(error) })),
+          ),
+        ),
+      ),
+    ),
+  );
 }

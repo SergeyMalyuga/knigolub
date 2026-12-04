@@ -1,6 +1,6 @@
 @use '../../../../styles/variables' as variables;
 @use '../../../../styles/functions' as *;
-@use "sass:color";
+@use 'sass:color';
 
 .message-card {
   display: flex;
@@ -101,7 +101,10 @@
     cursor: pointer;
     visibility: hidden;
     background-color: color.scale(variables.$dark-espresso, $alpha: -15%);
-    transition: opacity 0.5s ease, background-color 0.3s ease, visibility 0s ease 0.5s;
+    transition:
+      opacity 0.5s ease,
+      background-color 0.3s ease,
+      visibility 0s ease 0.5s;
     flex-shrink: 0;
     order: 1;
 
@@ -112,7 +115,7 @@
     }
 
     &::before {
-      content: "";
+      content: '';
       display: block;
       width: 18px;
       height: 18px;
@@ -123,7 +126,7 @@
 
     &--edit {
       &::before {
-        background-image: url("/assets/images/vector/pencil.svg");
+        background-image: url('/assets/images/vector/pencil.svg');
       }
     }
 
@@ -131,7 +134,7 @@
       &::before {
         width: 16px;
         height: 16px;
-        background-image: url("/assets/images/vector/replay-to.svg");
+        background-image: url('/assets/images/vector/replay-to.svg');
       }
     }
 

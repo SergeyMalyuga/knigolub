@@ -1,13 +1,14 @@
-import {Injectable} from '@angular/core';
-import {io, Socket} from 'socket.io-client';
+import { Injectable } from '@angular/core';
+import { io, Socket } from 'socket.io-client';
 import {
-  ClientToServerEvents, Message,
+  ClientToServerEvents,
+  Message,
   OnlineUser,
   ServerToClientEvents,
   SOCKET_SERVER_EVENTS,
 } from '@knigolub/shared';
-import {AUTH_TOKEN_KEY_NAME} from '../constants/const';
-import {Subject, ReplaySubject} from 'rxjs';
+import { AUTH_TOKEN_KEY_NAME } from '../constants/const';
+import { Subject, ReplaySubject } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
@@ -58,7 +59,7 @@ export class ChatGatewayService {
       this.userOfflineSubject.next(userId),
     );
     this.socket.on(SOCKET_SERVER_EVENTS.UPDATE_MESSAGE, (message) =>
-        this.messageUpdatedSubject.next(message)
+      this.messageUpdatedSubject.next(message),
     );
   }
 

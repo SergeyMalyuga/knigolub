@@ -1,9 +1,9 @@
-import {inject, Injectable} from '@angular/core';
-import {HttpClient} from '@angular/common/http';
-import {Observable} from 'rxjs';
-import {Message, NewMention} from '@knigolub/shared';
-import {APIRoute, BASE_URL} from '../constants/const';
-import {UpdateMessageInput} from '../types/update-message-input.type';
+import { inject, Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
+import { Message, NewMention } from '@knigolub/shared';
+import { APIRoute, BASE_URL } from '../constants/const';
+import { UpdateMessageInput } from '../types/update-message-input.type';
 
 @Injectable({
   providedIn: 'root',
@@ -19,8 +19,16 @@ export class MessageService {
    * @param replyToId - ID сообщения на которое отвечают.
    * @returns Сообщение с данными автора.
    */
-  public createMessage(text: string, mentions: NewMention[], replyToId: string | undefined): Observable<Message> {
-    return this.http.post<Message>(`${BASE_URL}/${APIRoute.MESSAGES}`, {text, mentions, replyToId});
+  public createMessage(
+    text: string,
+    mentions: NewMention[],
+    replyToId: string | undefined,
+  ): Observable<Message> {
+    return this.http.post<Message>(`${BASE_URL}/${APIRoute.MESSAGES}`, {
+      text,
+      mentions,
+      replyToId,
+    });
   }
 
   /**
@@ -42,6 +50,6 @@ export class MessageService {
    * @returns Обновлённое сообщение.
    */
   public updateMessage(messageId: string, input: UpdateMessageInput): Observable<Message> {
-    return this.http.patch<Message>(`${BASE_URL}/${APIRoute.MESSAGES}/${messageId}`, input)
+    return this.http.patch<Message>(`${BASE_URL}/${APIRoute.MESSAGES}/${messageId}`, input);
   }
 }

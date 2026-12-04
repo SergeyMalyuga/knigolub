@@ -1,8 +1,8 @@
-import type {NewMention} from "@knigolub/shared";
+import type { NewMention } from "@knigolub/shared";
 
 export interface UpdateMessageInput {
-    userId: string;
-    messageId: string;
-    text: string;
-    mentions: NewMention[];
+  userId: string;
+  messageId: string;
+  text: string;
+  mentions: NewMention[];
 }

@@ -1,10 +1,10 @@
-import {createAction, props} from '@ngrx/store';
-import {ErrorResponse, Message, NewMention} from '@knigolub/shared';
-import {UpdateMessageInput} from '../../../core/types/update-message-input.type';
+import { createAction, props } from '@ngrx/store';
+import { ErrorResponse, Message, NewMention } from '@knigolub/shared';
+import { UpdateMessageInput } from '../../../core/types/update-message-input.type';
 
 export const createMessage = createAction(
   '[Chat Component] Create Message',
-  props<{ text: string; mentions: NewMention[], replyToId: string | undefined }>(),
+  props<{ text: string; mentions: NewMention[]; replyToId: string | undefined }>(),
 );
 export const createMessageSuccess = createAction(
   '[Message Effects] Create Message Success',
@@ -27,10 +27,15 @@ export const loadMessagesFailure = createAction(
 
 export const updateMessage = createAction(
   '[Chat Component] Update Message',
-  props<{ messageId: string, input: UpdateMessageInput }>());
+  props<{ messageId: string; input: UpdateMessageInput }>(),
+);
 export const updateMessageSuccess = createAction(
-  '[Chat Component] Update Message Success', props<{ message: Message }>());
+  '[Chat Component] Update Message Success',
+  props<{ message: Message }>(),
+);
 export const updateMessageFailure = createAction(
-  '[Chat Component] Update Message Failure', props<{ error: ErrorResponse }>());
+  '[Chat Component] Update Message Failure',
+  props<{ error: ErrorResponse }>(),
+);
 
 export const resetMessageStatus = createAction('[Message] Reset Message Status');

@@ -2,7 +2,7 @@ import type { PresenceRecord } from "../types/presence-record.type";
 import { Subject } from "rxjs";
 import type { PresenceChangeEvent } from "../types/presence-change-event.type";
 import { PRESENCE_TYPE } from "../constants/const";
-import {CHAT_STATUS_CONFIG, type ChatStatus} from "@knigolub/shared";
+import { CHAT_STATUS_CONFIG, type ChatStatus } from "@knigolub/shared";
 
 export class PresenceService {
   private records = new Map<string, PresenceRecord>();
@@ -27,7 +27,7 @@ export class PresenceService {
     this.records.set(userId, {
       sockets: new Set([socketId]),
       onlineSince: new Date(),
-      awaySince: null
+      awaySince: null,
     });
 
     this.presenceChangedSubject.next({ type: PRESENCE_TYPE.ONLINE, userId });

@@ -197,8 +197,8 @@ export const NOTIFICATION_MESSAGE = {
     },
   },
   mention: {
-    SUCCESS: 'Вас упомянули'
-  }
+    SUCCESS: 'Вас упомянули',
+  },
 } as const;
 
 export const DIALOG_RESULT = {

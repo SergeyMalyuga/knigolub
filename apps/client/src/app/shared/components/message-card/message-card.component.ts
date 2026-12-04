@@ -1,11 +1,19 @@
-import {ChangeDetectionStrategy, Component, EventEmitter, inject, Input, Output, signal} from '@angular/core';
-import {Message, ReplyPreview} from '@knigolub/shared';
-import {DatePipe, NgClass} from '@angular/common';
-import {Store} from '@ngrx/store';
-import {AppState} from '../../../core/models/app.state';
-import {selectUserId} from '../../../store/user/selectors/user.selectors';
-import {MessagePanelState} from '../../../core/types/message-panel-state.type';
-import {MESSAGE_PANEL_MODE} from '../../../core/constants/const';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  EventEmitter,
+  inject,
+  Input,
+  Output,
+  signal,
+} from '@angular/core';
+import { Message, ReplyPreview } from '@knigolub/shared';
+import { DatePipe, NgClass } from '@angular/common';
+import { Store } from '@ngrx/store';
+import { AppState } from '../../../core/models/app.state';
+import { selectUserId } from '../../../store/user/selectors/user.selectors';
+import { MessagePanelState } from '../../../core/types/message-panel-state.type';
+import { MESSAGE_PANEL_MODE } from '../../../core/constants/const';
 
 @Component({
   selector: 'app-message-card',
@@ -15,10 +23,10 @@ import {MESSAGE_PANEL_MODE} from '../../../core/constants/const';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class MessageCardComponent {
-  @Input({required: true}) message!: Message;
-  @Input({required: true}) isOwner!: boolean;
-  @Input({required: true}) shouldShowHeader!: boolean;
-  @Input({required: true}) replyPreview!: ReplyPreview | null;
+  @Input({ required: true }) message!: Message;
+  @Input({ required: true }) isOwner!: boolean;
+  @Input({ required: true }) shouldShowHeader!: boolean;
+  @Input({ required: true }) replyPreview!: ReplyPreview | null;
 
   @Output() editMessageRequested = new EventEmitter<MessagePanelState>();
   @Output() replyToMessageRequested = new EventEmitter<MessagePanelState>();
@@ -29,7 +37,7 @@ export class MessageCardComponent {
   protected isEditBtnVisible = signal<boolean>(false);
 
   protected isMention(): boolean {
-    return this.message.mentions.some(mention => mention.userId === this.userId());
+    return this.message.mentions.some((mention) => mention.userId === this.userId());
   }
 
   protected showEditBtn() {
@@ -41,10 +49,10 @@ export class MessageCardComponent {
   }
 
   protected requestEditMessage(): void {
-    this.editMessageRequested.emit({mode: MESSAGE_PANEL_MODE.EDIT, message: this.message});
+    this.editMessageRequested.emit({ mode: MESSAGE_PANEL_MODE.EDIT, message: this.message });
   }
 
   protected requestReplyToMessage(): void {
-    this.replyToMessageRequested.emit({mode: MESSAGE_PANEL_MODE.REPLY, message: this.message});
+    this.replyToMessageRequested.emit({ mode: MESSAGE_PANEL_MODE.REPLY, message: this.message });
   }
 }

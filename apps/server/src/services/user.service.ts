@@ -270,7 +270,7 @@ export class UserService {
         id: true,
         username: true,
         avatarUrl: true,
-        chatStatus: true
+        chatStatus: true,
       },
     });
 

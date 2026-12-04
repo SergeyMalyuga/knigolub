@@ -19,12 +19,13 @@
   }
 
   .chat__message-preview {
-    @include mat.icon-button-overrides ((
-      state-layer-size: 24px,
-      icon-color: variables.$coffee-bean,
-      hover-state-layer-opacity: 45%,
-      pressed-state-layer-opacity: 65%,
-    )
+    @include mat.icon-button-overrides(
+      (
+        state-layer-size: 24px,
+        icon-color: variables.$coffee-bean,
+        hover-state-layer-opacity: 45%,
+        pressed-state-layer-opacity: 65%,
+      )
     );
 
     ::ng-deep {
@@ -32,8 +33,7 @@
         transition: all 0.3s ease;
       }
     }
-    }
-
+  }
 
   .chat__messages-wrapper {
     @include mat.icon-button-overrides(
@@ -54,17 +54,20 @@
 
       .mat-mdc-text-field-wrapper {
         padding: 0 rem(10);
-        transition: border-color 0.3s ease-in-out,
-        box-shadow 0.3s ease-in-out;
+        transition:
+          border-color 0.3s ease-in-out,
+          box-shadow 0.3s ease-in-out;
 
         &:hover {
-          box-shadow: 0 0 15px 3px variables.$old-lace,
-          0 0 15px 5px variables.$deep-earth;
+          box-shadow:
+            0 0 15px 3px variables.$old-lace,
+            0 0 15px 5px variables.$deep-earth;
         }
 
         &:focus-within {
-          box-shadow: 0 0 15px 3px variables.$old-lace,
-          0 0 15px 5px variables.$deep-earth;
+          box-shadow:
+            0 0 15px 3px variables.$old-lace,
+            0 0 15px 5px variables.$deep-earth;
         }
       }
 
@@ -114,12 +117,12 @@
 
       // Цвет текста label hover
       .mdc-text-field--outlined:not(.mdc-text-field--disabled, .mdc-text-field--focused):hover
-      .mdc-floating-label {
+        .mdc-floating-label {
         color: variables.$mint-green;
       }
 
       .mdc-text-field--outlined:not(.mdc-text-field--disabled).mdc-text-field--focused
-      .mdc-floating-label {
+        .mdc-floating-label {
         color: variables.$mint-green;
       }
 
@@ -171,12 +174,12 @@
 
       // Цвет текста label hover
       .mdc-text-field--outlined:not(.mdc-text-field--disabled, .mdc-text-field--focused):hover
-      .mdc-floating-label {
+        .mdc-floating-label {
         color: variables.$mint-green;
       }
 
       .mdc-text-field--outlined:not(.mdc-text-field--disabled).mdc-text-field--focused
-      .mdc-floating-label {
+        .mdc-floating-label {
         color: variables.$mint-green;
       }
 
@@ -228,12 +231,12 @@
 
       // Цвет текста label hover
       .mdc-text-field--outlined:not(.mdc-text-field--disabled, .mdc-text-field--focused):hover
-      .mdc-floating-label {
+        .mdc-floating-label {
         color: variables.$mint-green;
       }
 
       .mdc-text-field--outlined:not(.mdc-text-field--disabled).mdc-text-field--focused
-      .mdc-floating-label {
+        .mdc-floating-label {
         color: variables.$mint-green;
       }
 
@@ -455,8 +458,10 @@
       padding: rem(8) rem(12);
       border: 1px solid variables.$wheat;
       border-radius: 15px;
-      transition: border-color 0.3s ease-in-out,
-      box-shadow 0.3s ease-in-out, border-radius 0.3s ease;
+      transition:
+        border-color 0.3s ease-in-out,
+        box-shadow 0.3s ease-in-out,
+        border-radius 0.3s ease;
 
       &--radius-bottom {
         border-top-left-radius: 0;
@@ -465,15 +470,17 @@
 
       &:hover {
         border-color: variables.$caramel;
-        box-shadow: 0 0 15px 3px variables.$old-lace,
-        0 0 15px 5px variables.$deep-earth;
+        box-shadow:
+          0 0 15px 3px variables.$old-lace,
+          0 0 15px 5px variables.$deep-earth;
       }
 
       &:focus-within {
         outline: 2px solid variables.$walnut-brown;
         outline-offset: -1px;
-        box-shadow: 0 0 15px 3px variables.$old-lace,
-        0 0 15px 5px variables.$deep-earth;
+        box-shadow:
+          0 0 15px 3px variables.$old-lace,
+          0 0 15px 5px variables.$deep-earth;
       }
     }
 
@@ -537,7 +544,11 @@
     border-bottom: none;
     border-radius: 15px;
     visibility: hidden;
-    transition: transform 0.3s ease, opacity 0.3s ease, border-radius 0.3s ease, visibility 0s ease 0.3s;
+    transition:
+      transform 0.3s ease,
+      opacity 0.3s ease,
+      border-radius 0.3s ease,
+      visibility 0s ease 0.3s;
     opacity: 0;
     color: variables.$coffee-bean;
     z-index: -1;

@@ -21,37 +21,39 @@
       </div>
     }
     <div class="message-card__info">
-      <button class="message-card__button message-card__button--replay"
-              [class.message-card__button--visible]="isEditBtnVisible()"
-              [class.message-card__button--left]="isOwner"
-              type="button"
-              title="Ответить"
-              aria-label="Ответить на сообщение"
-              (click)="requestReplyToMessage()">
-      </button>
+      <button
+        class="message-card__button message-card__button--replay"
+        [class.message-card__button--visible]="isEditBtnVisible()"
+        [class.message-card__button--left]="isOwner"
+        type="button"
+        title="Ответить"
+        aria-label="Ответить на сообщение"
+        (click)="requestReplyToMessage()"
+      ></button>
       @if (isOwner) {
-        <button class="message-card__button message-card__button--edit"
-                [class.message-card__button--visible]="isEditBtnVisible()"
-                [class.message-card__button--left]="isOwner"
-                type="button"
-                title="Редактировать"
-                aria-label="Редактировать сообщение"
-                (click)="requestEditMessage()">
-        </button>
+        <button
+          class="message-card__button message-card__button--edit"
+          [class.message-card__button--visible]="isEditBtnVisible()"
+          [class.message-card__button--left]="isOwner"
+          type="button"
+          title="Редактировать"
+          aria-label="Редактировать сообщение"
+          (click)="requestEditMessage()"
+        ></button>
       }
       <div
         [ngClass]="{
-        'message-card__text-wrapper': true,
-        'message-card__text-wrapper--rounded': !shouldShowHeader,
-        'message-card__text-wrapper--my': isOwner,
-        'message-card__text-wrapper--mention': isMention(),
-      }"
+          'message-card__text-wrapper': true,
+          'message-card__text-wrapper--rounded': !shouldShowHeader,
+          'message-card__text-wrapper--my': isOwner,
+          'message-card__text-wrapper--mention': isMention(),
+        }"
       >
         @if (replyPreview) {
           <!--TODO стилизовать блок. Ограничить высоту-->
           <div>
-            <h3>Ответ для {{replyPreview.author.name}}</h3>
-            <p>{{replyPreview.text}}</p>
+            <h3>Ответ для {{ replyPreview.author.name }}</h3>
+            <p>{{ replyPreview.text }}</p>
           </div>
         }
         <p class="message-card__text">{{ message.text }}</p>

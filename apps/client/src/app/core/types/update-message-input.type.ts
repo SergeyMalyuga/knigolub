@@ -1,4 +1,4 @@
-import {NewMention} from '@knigolub/shared';
+import { NewMention } from '@knigolub/shared';
 
 export interface UpdateMessageInput {
   text: string;

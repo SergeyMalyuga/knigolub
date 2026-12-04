@@ -92,16 +92,24 @@
         }
       </div>
       <form class="chat__message-form" (ngSubmit)="onSubmit()">
-        <div class="chat__message-wrapper"
-             [class.chat__message-wrapper--radius-bottom]="isPreviewVisible()">
-          <div class="chat__message-preview"
-          [class.chat__message-preview--visible]="isPreviewVisible()"
+        <div
+          class="chat__message-wrapper"
+          [class.chat__message-wrapper--radius-bottom]="isPreviewVisible()"
+        >
+          <div
+            class="chat__message-preview"
+            [class.chat__message-preview--visible]="isPreviewVisible()"
           >
             <div class="chat__message-text-wrapper">
-              <h3 class="chat__message-preview-title">{{messagePreviewTitle()}}</h3>
-              <p class="chat__message-preview-text">{{messagePreviewText()}}</p>
+              <h3 class="chat__message-preview-title">{{ messagePreviewTitle() }}</h3>
+              <p class="chat__message-preview-text">{{ messagePreviewText() }}</p>
             </div>
-            <button class="chat__message-preview-close" type="button" matIconButton (click)="closeMessagePreview()">
+            <button
+              class="chat__message-preview-close"
+              type="button"
+              matIconButton
+              (click)="closeMessagePreview()"
+            >
               <mat-icon>close</mat-icon>
             </button>
           </div>

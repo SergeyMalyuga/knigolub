@@ -1,33 +1,33 @@
-import type {Prisma} from '../../generated/prisma/client'
+import type { Prisma } from "../../generated/prisma/client";
 
 export const MESSAGE_SELECT = {
-    id: true,
-    text: true,
-    createdAt: true,
-    replyTo: {
-       select: {
-           id: true,
-           text: true,
-           user: {
-               select: {
-                   id: true,
-                   username: true
-               }
-           }
-       }
-    },
-    user: {
+  id: true,
+  text: true,
+  createdAt: true,
+  replyTo: {
+    select: {
+      id: true,
+      text: true,
+      user: {
         select: {
-            id: true,
-            username: true,
-            avatarUrl: true,
+          id: true,
+          username: true,
         },
+      },
     },
-    mentions: {
-        select: {
-            id: true,
-            userId: true,
-            tag: true,
-        },
+  },
+  user: {
+    select: {
+      id: true,
+      username: true,
+      avatarUrl: true,
     },
-} satisfies Prisma.MessageSelect
+  },
+  mentions: {
+    select: {
+      id: true,
+      userId: true,
+      tag: true,
+    },
+  },
+} satisfies Prisma.MessageSelect;
