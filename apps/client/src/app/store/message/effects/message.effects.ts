@@ -14,8 +14,8 @@ export class MessageEffects {
   public createMessage$ = createEffect(() =>
     this.actions$.pipe(
       ofType(MessageActions.createMessage),
-      exhaustMap(({text, mentions}) =>
-        this.messageService.createMessage(text, mentions).pipe(
+      exhaustMap(({text, mentions, replyToId}) =>
+        this.messageService.createMessage(text, mentions, replyToId).pipe(
           map((message) => MessageActions.createMessageSuccess({message})),
           catchError((error: HttpErrorResponse) =>
             of(MessageActions.createMessageFailure({error: normalizeError(error.error)})),

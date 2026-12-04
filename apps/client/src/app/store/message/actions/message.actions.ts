@@ -4,7 +4,7 @@ import {UpdateMessageInput} from '../../../core/types/update-message-input.type'
 
 export const createMessage = createAction(
   '[Chat Component] Create Message',
-  props<{ text: string; mentions: NewMention[] }>(),
+  props<{ text: string; mentions: NewMention[], replyToId: string | undefined }>(),
 );
 export const createMessageSuccess = createAction(
   '[Message Effects] Create Message Success',
