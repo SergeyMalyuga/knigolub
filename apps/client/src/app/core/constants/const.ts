@@ -214,3 +214,8 @@ export const ICONS = {
     url: 'assets/images/vector/down-arrow.svg',
   },
 } as const;
+
+export const MESSAGE_PANEL_MODE = {
+  EDIT: 'edit',
+  REPLY: 'reply',
+} as const;
