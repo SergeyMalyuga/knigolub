@@ -78,7 +78,8 @@
                 [message]="message"
                 [shouldShowHeader]="shouldShowHeader($index, messages())"
                 [isOwner]="message.author.id === user().id"
-                (editMessageRequested)="openEditPreview($event)"
+                (editMessageRequested)="openMessagePreview($event)"
+                (replyToMessageRequested)="openMessagePreview($event)"
               />
             </li>
           }
@@ -91,15 +92,15 @@
       </div>
       <form class="chat__message-form" (ngSubmit)="onSubmit()">
         <div class="chat__message-wrapper"
-             [class.chat__message-wrapper--radius-bottom]="messageToEdit()">
-          <div class="chat__edit-preview"
-          [class.chat__edit-preview--visible]="messageToEdit()"
+             [class.chat__message-wrapper--radius-bottom]="isPreviewVisible()">
+          <div class="chat__message-preview"
+          [class.chat__message-preview--visible]="isPreviewVisible()"
           >
-            <div class="chat__edit-text-wrapper">
-              <h3 class="chat__edit-preview-title">Редактировать сообщение</h3>
-              <p class="chat__edit-preview-text">{{messageToEdit()?.text}}</p>
+            <div class="chat__message-text-wrapper">
+              <h3 class="chat__message-preview-title">{{messagePreviewTitle()}}</h3>
+              <p class="chat__message-preview-text">{{messagePreviewText()}}</p>
             </div>
-            <button class="chat__edit-preview-close" type="button" matIconButton (click)="closeEditPreview()">
+            <button class="chat__message-preview-close" type="button" matIconButton (click)="closeMessagePreview()">
               <mat-icon>close</mat-icon>
             </button>
           </div>

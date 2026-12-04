@@ -17,22 +17,17 @@ import {ChatDragConstraintDirective} from '../../directives/chat-drag-constraint
 import {CloseOnEscapeDirective} from '../../directives/close-on-escape.directive';
 import {Store} from '@ngrx/store';
 import {AppState} from '../../../core/models/app.state';
-import {
-  selectChatUser,
-  selectUpdateUserStatus,
-} from '../../../store/user/selectors/user.selectors';
+import {selectChatUser, selectUpdateUserStatus,} from '../../../store/user/selectors/user.selectors';
 import {MatFormField, MatLabel} from '@angular/material/input';
 import {MatOption, MatSelect} from '@angular/material/select';
 import {NgClass} from '@angular/common';
 import {CHAT_STATUS_CONFIG, ChatStatus, Message, NewMention, OnlineUser} from '@knigolub/shared';
-import {
-  resetUserUpdateStatus,
-  updateUserChatStatus,
-} from '../../../store/user/actions/user.actions';
+import {resetUserUpdateStatus, updateUserChatStatus,} from '../../../store/user/actions/user.actions';
 import {filter} from 'rxjs';
 import {
   ICONS,
   MESSAGE_ERRORS_MESSAGES,
+  MESSAGE_PANEL_MODE,
   OPERATION_STATUS,
   UpdateUserStatus,
 } from '../../../core/constants/const';
@@ -44,19 +39,15 @@ import {MessageCreateDto} from '../../../core/types/message-create.dto';
 import {form, FormField, minLength, required, validate} from '@angular/forms/signals';
 import {messageValidator} from '../../validators/message.validator';
 import {FormsModule} from '@angular/forms';
-import {
-  selectMessages,
-  selectMessageStatus,
-} from '../../../store/message/selectors/message.selectors';
+import {selectMessages, selectMessageStatus,} from '../../../store/message/selectors/message.selectors';
 import {createMessage, resetMessageStatus, updateMessage} from '../../../store/message/actions/message.actions';
 import {MessageCardComponent} from '../message-card/message-card.component';
 import {ChatScrollBottomDirective} from '../../directives/chat-scroll-bottom.directive';
-import {
-  selectUsersOnline,
-  selectUsersOnlineTotal,
-} from '../../../store/online-user/selectors/online-user.selectors';
+import {selectUsersOnline, selectUsersOnlineTotal,} from '../../../store/online-user/selectors/online-user.selectors';
 import {OnlineUserComponent} from '../online-user/online-user.component';
 import {isTagInText} from '../../../core/utils/tag.utils';
+import {MessagePanelState} from '../../../core/types/message-panel-state.type';
+import {MessagePanelMode} from '../../../core/types/message-panel-mode.type';
 
 @Component({
   selector: 'app-chat',
@@ -94,7 +85,22 @@ export class ChatComponent implements OnInit {
 
   protected readonly CHAT_STATUS_CONFIG = CHAT_STATUS_CONFIG;
   protected readonly showScrollButton = computed(() => !this.chatScrollDirective().isNearBottom());
+  protected readonly ICONS = ICONS;
+  protected readonly MESSAGE_PANEL_MODE = MESSAGE_PANEL_MODE;
+
   protected messageToEdit = signal<Message | null>(null);
+  protected messageReplyTo = signal<Message | null>(null);
+  protected messagePanel = signal<MessagePanelMode | null>(null);
+  protected isPreviewVisible = computed(() => this.messagePanel() !== null);
+
+  protected readonly messagePreviewTitle = computed(() => {
+    return this.messagePanel() === MESSAGE_PANEL_MODE.EDIT ?
+      'Редактировать сообщение' : `Ответ для ${this.messageReplyTo()?.author?.name}`
+  });
+
+  protected readonly messagePreviewText = computed(() => {
+    return this.messagePanel() === MESSAGE_PANEL_MODE.EDIT ? this.messageToEdit()?.text : this.messageReplyTo()?.text;
+  })
 
   public user = this.store.selectSignal(selectChatUser);
   public chatStatus = computed<ChatStatus>(() => this.user().chatStatus);
@@ -175,7 +181,7 @@ export class ChatComponent implements OnInit {
       const message = this.messageToEdit();
       if (message) {
         this.store.dispatch(updateMessage({messageId: message.id, input: {text, mentions: this.mentions}}));
-        this.closeEditPreview();
+        this.closeMessagePreview();
       } else {
         this.store.dispatch(createMessage({text, mentions: this.mentions}));
       }
@@ -206,15 +212,27 @@ export class ChatComponent implements OnInit {
     this.insertAtCursorDirective().insert(tag);
   }
 
-  protected openEditPreview(message: Message): void {
-    this.messageForm.text().value.set(message.text);
-    this.messageToEdit.set(message);
+  protected openMessagePreview(state: MessagePanelState): void {
+    if (state.mode === MESSAGE_PANEL_MODE.EDIT) {
+      this.messageForm.text().value.set(state.message.text);
+      this.messageToEdit.set(state.message);
+    } else {
+      this.messageForm.text().reset('');
+      if (this.messageToEdit()) {
+        this.messageToEdit.set(null);
+      }
+      this.messageReplyTo.set(state.message);
+    }
+    this.messagePanel.set(state.mode);
   }
 
-  protected closeEditPreview(): void {
-    this.messageToEdit.set(null);
+  protected closeMessagePreview(): void {
+    if (this.messageToEdit()) {
+      this.messageToEdit.set(null);
+    } else {
+      this.messageReplyTo.set(null);
+    }
+    this.messagePanel.set(null);
     this.messageForm.text().reset('');
   }
-
-  protected readonly ICONS = ICONS;
 }

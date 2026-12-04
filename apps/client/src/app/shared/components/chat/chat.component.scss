@@ -18,7 +18,7 @@
     );
   }
 
-  .chat__edit-preview {
+  .chat__message-preview {
     @include mat.icon-button-overrides ((
       state-layer-size: 24px,
       icon-color: variables.$coffee-bean,
@@ -525,7 +525,7 @@
     }
   }
 
-  &__edit-preview {
+  &__message-preview {
     display: flex;
     align-items: center;
     position: absolute;
