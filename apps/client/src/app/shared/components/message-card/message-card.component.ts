@@ -4,6 +4,8 @@ import {DatePipe, NgClass} from '@angular/common';
 import {Store} from '@ngrx/store';
 import {AppState} from '../../../core/models/app.state';
 import {selectUserId} from '../../../store/user/selectors/user.selectors';
+import {MessagePanelState} from '../../../core/types/message-panel-state.type';
+import {MESSAGE_PANEL_MODE} from '../../../core/constants/const';
 
 @Component({
   selector: 'app-message-card',
@@ -17,7 +19,8 @@ export class MessageCardComponent {
   @Input({required: true}) isOwner!: boolean;
   @Input({required: true}) shouldShowHeader!: boolean;
 
-  @Output() editMessageRequested = new EventEmitter<Message>();
+  @Output() editMessageRequested = new EventEmitter<MessagePanelState>();
+  @Output() replyToMessageRequested = new EventEmitter<MessagePanelState>();
 
   private readonly store = inject(Store<AppState>);
   private userId = this.store.selectSignal(selectUserId);
@@ -37,6 +40,10 @@ export class MessageCardComponent {
   }
 
   protected requestEditMessage(): void {
-    this.editMessageRequested.emit(this.message);
+    this.editMessageRequested.emit({mode: MESSAGE_PANEL_MODE.EDIT, message: this.message});
+  }
+
+  protected requestReplyToMessage(): void {
+    this.replyToMessageRequested.emit({mode: MESSAGE_PANEL_MODE.REPLY, message: this.message});
   }
 }
