@@ -181,10 +181,12 @@ export class ChatComponent implements OnInit {
       const message = this.messageToEdit();
       if (message) {
         this.store.dispatch(updateMessage({messageId: message.id, input: {text, mentions: this.mentions}}));
-        this.closeMessagePreview();
       } else {
-        this.store.dispatch(createMessage({text, mentions: this.mentions}));
+        this.store.dispatch(createMessage({
+          text, mentions: this.mentions,
+          replyToId: this.messageReplyTo()?.id}));
       }
+      this.closeMessagePreview();
       this.mentions = [];
     }
   }

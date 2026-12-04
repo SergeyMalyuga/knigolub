@@ -80,6 +80,7 @@
                 [isOwner]="message.author.id === user().id"
                 (editMessageRequested)="openMessagePreview($event)"
                 (replyToMessageRequested)="openMessagePreview($event)"
+                [replyPreview]="message.replyTo"
               />
             </li>
           }
