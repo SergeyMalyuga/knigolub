@@ -171,7 +171,7 @@ export class ChatComponent implements OnInit {
   public onSubmit() {
     if (this.messageForm().valid()) {
       const {text} = this.messageForm().value();
-      this.mentions = this.mentions.filter((mention) => isTagInText(mention.tag, text));
+      this.mentions = this.resolveMentions(text);
       const message = this.messageToEdit();
       if (message) {
         this.store.dispatch(updateMessage({messageId: message.id, input: {text, mentions: this.mentions}}));
@@ -181,6 +181,18 @@ export class ChatComponent implements OnInit {
       }
       this.mentions = [];
     }
+  }
+
+  /**
+   * Определяет итоговый список упоминаний сообщения: выбранные при наборе
+   * плюс упоминания редактируемого сообщения, минус те, чьи теги исчезли из текста.
+   */
+  private resolveMentions(text: string): NewMention[] {
+    const existing = new Set(this.mentions.map((mention) => mention.tag));
+    const edited = this.messageToEdit();
+    const merged = edited ?
+      [...this.mentions, ...edited.mentions.filter((mention) => !existing.has(mention.tag))] : this.mentions;
+    return merged.filter((mention) => isTagInText(mention.tag, text))
   }
 
   public mentionUser(user: OnlineUser): void {
