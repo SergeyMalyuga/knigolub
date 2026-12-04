@@ -216,9 +216,5 @@ export class ChatComponent implements OnInit {
     this.messageForm.text().reset('');
   }
 
-  protected updateMessage(): void {
-    console.log('Сообщение отправлено на обновление!')
-  }
-
   protected readonly ICONS = ICONS;
 }

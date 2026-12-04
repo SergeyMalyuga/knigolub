@@ -88,7 +88,7 @@
     line-height: 100%;
   }
 
-  &__edit {
+  &__button {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -103,6 +103,7 @@
     background-color: color.scale(variables.$dark-espresso, $alpha: -15%);
     transition: opacity 0.5s ease, background-color 0.3s ease, visibility 0s ease 0.5s;
     flex-shrink: 0;
+    order: 1;
 
     &--visible {
       opacity: 1;
@@ -115,10 +116,27 @@
       display: block;
       width: 18px;
       height: 18px;
-      background-image: url("/assets/images/vector/pencil.svg");
       background-repeat: no-repeat;
       background-position: center;
       background-size: cover;
+    }
+
+    &--edit {
+      &::before {
+        background-image: url("/assets/images/vector/pencil.svg");
+      }
+    }
+
+    &--replay {
+      &::before {
+        width: 16px;
+        height: 16px;
+        background-image: url("/assets/images/vector/replay-to.svg");
+      }
+    }
+
+    &--left {
+      order: 0;
     }
 
     &:hover {
@@ -132,6 +150,7 @@
 
   &__info {
     display: flex;
+    align-items: center;
     gap: 8px;
   }
 }

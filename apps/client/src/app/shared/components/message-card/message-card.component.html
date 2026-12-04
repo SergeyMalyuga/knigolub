@@ -21,9 +21,18 @@
       </div>
     }
     <div class="message-card__info">
+      <button class="message-card__button message-card__button--replay"
+              [class.message-card__button--visible]="isEditBtnVisible()"
+              [class.message-card__button--left]="isOwner"
+              type="button"
+              title="Ответить"
+              aria-label="Ответить на сообщение"
+              (click)="requestEditMessage()">
+      </button>
       @if (isOwner) {
-        <button class="message-card__edit"
-                [class.message-card__edit--visible]="isEditBtnVisible()"
+        <button class="message-card__button message-card__button--edit"
+                [class.message-card__button--visible]="isEditBtnVisible()"
+                [class.message-card__button--left]="isOwner"
                 type="button"
                 title="Редактировать"
                 aria-label="Редактировать сообщение"

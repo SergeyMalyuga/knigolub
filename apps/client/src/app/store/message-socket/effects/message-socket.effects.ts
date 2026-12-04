@@ -50,5 +50,7 @@ export class MessageSocketEffects {
   );
 
   public updateMessageFromSocket$ = createEffect(() =>
-    this.chatGateway.messageUpdated$.pipe(map(message => updateMessageSuccess({message}))));
+    this.chatGateway.messageUpdated$.pipe(
+      filter(message => message.author.id === this.userId()),
+      map(message =>  updateMessageSuccess({message}))));
 }
