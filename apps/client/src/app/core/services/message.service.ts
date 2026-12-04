@@ -16,10 +16,11 @@ export class MessageService {
    *
    * @param text - Текст сообщения.
    * @param mentions - Массив с упоминаниями.
+   * @param replyToId - ID сообщения на которое отвечают.
    * @returns Сообщение с данными автора.
    */
-  public createMessage(text: string, mentions: NewMention[]): Observable<Message> {
-    return this.http.post<Message>(`${BASE_URL}/${APIRoute.MESSAGES}`, {text, mentions});
+  public createMessage(text: string, mentions: NewMention[], replyToId: string | undefined): Observable<Message> {
+    return this.http.post<Message>(`${BASE_URL}/${APIRoute.MESSAGES}`, {text, mentions, replyToId});
   }
 
   /**
