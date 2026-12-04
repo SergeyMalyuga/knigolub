@@ -33,11 +33,12 @@ export class MessageController {
                 return next(parsed.error);
             }
 
-            const {text, mentions} = parsed.data;
+            const {text, mentions, replyToId} = parsed.data;
             const newMessage = await this.messageService.createMessage({
                 userId,
                 text,
                 mentions,
+                replyToId,
             });
             io.emit(SOCKET_SERVER_EVENTS.NEW_MESSAGE, newMessage);
             return res.status(201).json(newMessage);

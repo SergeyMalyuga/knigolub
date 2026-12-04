@@ -22,6 +22,7 @@ export class MessageService {
             data: {
                 text: input.text,
                 userId: input.userId,
+                replyToId: input.replyToId,
                 mentions: {
                     create: input.mentions.map((mention) => ({
                         tag: mention.tag,
