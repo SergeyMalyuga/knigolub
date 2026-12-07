@@ -156,4 +156,17 @@
     align-items: center;
     gap: 8px;
   }
+
+  &__replay {
+    margin-bottom: 8px;
+    padding: 6px 10px;
+    border: none;
+    border-left: 3px solid color-mix(in srgb, currentcolor 45%, transparent);
+    border-radius: 0 6px 6px 0;
+    background: color-mix(in srgb, currentcolor 7%, transparent);
+    cursor: pointer;
+    transition: background 0.15s ease;
+    font-size: rem(14);
+    text-align: left;
+  }
 }

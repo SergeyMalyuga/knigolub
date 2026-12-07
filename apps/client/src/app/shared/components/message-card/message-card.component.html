@@ -50,11 +50,11 @@
         }"
       >
         @if (replyPreview) {
-          <!--TODO стилизовать блок. Ограничить высоту-->
-          <div>
-            <h3>Ответ для {{ replyPreview.author.name }}</h3>
+          <button class="message-card__replay"
+                  type="button" (click)="requestScrollToMessage()">
+            <h3>{{ replyPreview.author.name }}</h3>
             <p>{{ replyPreview.text }}</p>
-          </div>
+          </button>
         }
         <p class="message-card__text">{{ message.text }}</p>
         <span class="message-card__time">{{ message.createdAt | date: 'HH:mm' }}</span>
