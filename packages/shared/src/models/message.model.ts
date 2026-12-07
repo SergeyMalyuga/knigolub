@@ -6,6 +6,7 @@ export interface Message {
   id: string;
   text: string;
   createdAt: Date;
+  updatedAt: Date;
   author: Author;
   mentions: Mention[];
   replyTo: ReplyPreview | null;
