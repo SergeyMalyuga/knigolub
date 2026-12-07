@@ -148,6 +148,12 @@
       }
     }
 
+    &--delete {
+      &::before {
+        background-image: url('/assets/images/vector/bin.svg');
+      }
+    }
+
     &--replay {
       &::before {
         width: 16px;

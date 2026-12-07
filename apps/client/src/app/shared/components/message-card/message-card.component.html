@@ -40,6 +40,13 @@
           aria-label="Редактировать сообщение"
           (click)="requestEditMessage()"
         ></button>
+        <button
+          class="message-card__button message-card__button--delete"
+          [class.message-card__button--visible]="isEditBtnVisible()"
+          [class.message-card__button--left]="isOwner"
+          type="button"
+          aria-label="Удалить сообщение"
+          title="Удалить"></button>
       }
       <div
         [ngClass]="{
@@ -60,7 +67,7 @@
           class="message-card__time"
           [class.message-card__time--edit]="isEdited"
           [attr.datetime]="displayedTime | date: 'yyyy-MM-ddTHH:mm:ssZ' : 'UTC'"
-          >{{ message.updatedAt | date: 'HH:mm' }}
+        >{{ message.updatedAt | date: 'HH:mm' }}
         </time>
       </div>
     </div>
