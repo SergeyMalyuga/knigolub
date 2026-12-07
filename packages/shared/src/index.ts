@@ -26,3 +26,4 @@ export * from "./models/online-user.model.js";
 export * from "./models/mention.model.js";
 export * from "./models/reply-preview.model.js";
 export * from "./types/new-mention.type.js";
+export * from "./types/delete-response.type.js";
