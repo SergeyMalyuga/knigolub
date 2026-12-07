@@ -85,7 +85,10 @@ export const messageReducer = createReducer(
   })),
   on(updateMessageSuccess, (state, { message }) =>
     messageAdapter.updateOne(
-      { id: message.id, changes: { text: message.text, mentions: message.mentions } },
+      {
+        id: message.id,
+        changes: { text: message.text, mentions: message.mentions, updatedAt: message.updatedAt },
+      },
       {
         ...state,
         activeOperation: ACTIVE_OPERATION.IDLE,

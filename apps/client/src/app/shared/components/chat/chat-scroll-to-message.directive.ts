@@ -1,4 +1,4 @@
-import {Directive, ElementRef, inject} from '@angular/core';
+import { Directive, ElementRef, inject } from '@angular/core';
 
 @Directive({
   selector: '[appChatScrollToMessage]',
@@ -7,8 +7,7 @@ export class ChatScrollToMessageDirective {
   private elementRef = inject<ElementRef<HTMLUListElement>>(ElementRef);
 
   public scrollToMessage(messageId: string) {
-    const target = this.elementRef.nativeElement.querySelector(
-      `[data-message-id="${messageId}"]`);
+    const target = this.elementRef.nativeElement.querySelector(`[data-message-id="${messageId}"]`);
 
     if (!target) return;
 

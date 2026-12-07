@@ -50,19 +50,18 @@
         }"
       >
         @if (replyPreview) {
-          <button class="message-card__replay"
-                  type="button" (click)="requestScrollToMessage()">
+          <button class="message-card__replay" type="button" (click)="requestScrollToMessage()">
             <h3>{{ replyPreview.author.name }}</h3>
             <p>{{ replyPreview.text }}</p>
           </button>
         }
         <p class="message-card__text">{{ message.text }}</p>
-          <time
-            class="message-card__time"
-            [class.message-card__time--edit]="isEdited"
-            [attr.datetime]="displayedTime | date: 'yyyy-MM-ddTHH:mm:ssZ' : 'UTC'"
+        <time
+          class="message-card__time"
+          [class.message-card__time--edit]="isEdited"
+          [attr.datetime]="displayedTime | date: 'yyyy-MM-ddTHH:mm:ssZ' : 'UTC'"
           >{{ message.updatedAt | date: 'HH:mm' }}
-          </time>
+        </time>
       </div>
     </div>
   </div>

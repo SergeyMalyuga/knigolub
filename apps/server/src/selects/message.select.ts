@@ -4,6 +4,7 @@ export const MESSAGE_SELECT = {
   id: true,
   text: true,
   createdAt: true,
+  updatedAt: true,
   replyTo: {
     select: {
       id: true,

@@ -7,6 +7,7 @@ export function mapPrismaToMessage(message: MessageWithUser): Message {
     id: message.id,
     text: message.text,
     createdAt: message.createdAt,
+    updatedAt: message.updatedAt,
     replyTo: message.replyTo
       ? {
           id: message.replyTo.id,
