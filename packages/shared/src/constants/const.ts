@@ -19,6 +19,7 @@ export const SOCKET_CLIENT_EVENTS = {
 export const SOCKET_SERVER_EVENTS = {
   NEW_MESSAGE: "server:new_message",
   UPDATE_MESSAGE: "server:update_message",
+  DELETE_MESSAGE: "server:delete_message",
   ERROR: "server:error",
   PRESENCE_SNAPSHOT: "server:presence_snapshot",
   PRESENCE_ONLINE: "server:presence_online",
