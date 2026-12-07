@@ -14,6 +14,7 @@ import {AppState} from '../../../core/models/app.state';
 import {selectUserId} from '../../../store/user/selectors/user.selectors';
 import {MessagePanelState} from '../../../core/types/message-panel-state.type';
 import {MESSAGE_PANEL_MODE} from '../../../core/constants/const';
+import {isEqual} from 'date-fns';
 
 @Component({
   selector: 'app-message-card',
@@ -62,5 +63,13 @@ export class MessageCardComponent {
     if (messageId) {
       this.scrollToMessageRequested.emit(messageId);
     }
+  }
+
+  protected get isEdited(): boolean {
+    return !isEqual(this.message.createdAt, this.message.updatedAt)
+  }
+
+  protected get displayedTime(): Date {
+    return this.isEdited ? this.message.updatedAt : this.message.createdAt;
   }
 }
