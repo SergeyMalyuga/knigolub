@@ -1,9 +1,9 @@
-import { inject, Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
-import { Message, NewMention } from '@knigolub/shared';
-import { APIRoute, BASE_URL } from '../constants/const';
-import { UpdateMessageInput } from '../types/update-message-input.type';
+import {inject, Injectable} from '@angular/core';
+import {HttpClient} from '@angular/common/http';
+import {Observable} from 'rxjs';
+import {DeleteMessageResponse, Message, NewMention} from '@knigolub/shared';
+import {APIRoute, BASE_URL} from '../constants/const';
+import {UpdateMessageInput} from '../types/update-message-input.type';
 
 @Injectable({
   providedIn: 'root',
@@ -51,5 +51,15 @@ export class MessageService {
    */
   public updateMessage(messageId: string, input: UpdateMessageInput): Observable<Message> {
     return this.http.patch<Message>(`${BASE_URL}/${APIRoute.MESSAGES}/${messageId}`, input);
+  }
+
+  /**
+   * Удаляет сообщение и оставляет информатор.
+   *
+   * @param messageId - ID сообщения.
+   * @returns Идентификаторы сообщения и автора, время проставления информатора.
+   */
+  public deleteMessage(messageId: string): Observable<DeleteMessageResponse> {
+    return this.http.delete<DeleteMessageResponse>(`${BASE_URL}/${APIRoute.MESSAGES}/${messageId}`);
   }
 }
