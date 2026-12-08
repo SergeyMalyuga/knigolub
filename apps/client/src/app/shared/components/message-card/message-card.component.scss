@@ -86,22 +86,30 @@
     color: #3c2d1e;
     opacity: 0.7;
     line-height: 100%;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    text-align: center;
+
+    &::before {
+      content: '';
+      display: block;
+      width: 18px;
+      height: 18px;
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: cover;
+    }
 
     &--edit {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      text-align: center;
-
       &::before {
-        content: '';
-        display: block;
-        width: 18px;
-        height: 18px;
         background-image: url('/assets/images/vector/edit-pencil.svg');
-        background-repeat: no-repeat;
-        background-position: center;
-        background-size: cover;
+      }
+    }
+
+    &--delete {
+      &::before {
+        background-image: url('/assets/images/vector/ban.svg');
       }
     }
   }
@@ -140,6 +148,13 @@
       opacity: 1;
       visibility: visible;
       transition-delay: 0s;
+
+      &.message-card__button--edit, &.message-card__button--replay {
+            &:disabled {
+      pointer-events: none;
+      opacity: 0.6;
+    }
+      }
     }
 
     &--edit {
@@ -176,11 +191,6 @@
 
     &:active {
       background-color: color.scale(variables.$dark-espresso, $alpha: -15%);
-    }
-
-    &:disabled {
-      pointer-events: none;
-      opacity: 0.6;
     }
   }
 

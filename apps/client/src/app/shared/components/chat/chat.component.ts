@@ -245,6 +245,9 @@ export class ChatComponent implements OnInit {
 
   protected openMessagePreview(state: MessagePanelState): void {
     if (state.mode === MESSAGE_PANEL_MODE.EDIT) {
+      if (this.messageReplyTo()) {
+        this.messageReplyTo.set(null);
+      }
       this.messageForm.text().value.set(state.message.text);
       this.messageToEdit.set(state.message);
     } else {

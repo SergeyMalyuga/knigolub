@@ -83,6 +83,8 @@
                 (replyToMessageRequested)="openMessagePreview($event)"
                 [replyPreview]="message.replyTo"
                 (scrollToMessageRequested)="scrollToMessage($event)"
+                [isEditActive]="messageToEdit()?.id === message.id"
+                [isReplyActive]="messageReplyTo()?.id === message.id"
               />
             </li>
           }
@@ -99,11 +101,16 @@
           [class.chat__message-wrapper--radius-bottom]="isPreviewVisible()"
         >
           <div
+            id="chat-reply-preview"
             class="chat__message-preview"
             [class.chat__message-preview--visible]="isPreviewVisible()"
+            role="region"
+            aria-live="polite"
+            aria-labelledby="preview-title"
           >
             <div class="chat__message-text-wrapper">
-              <h3 class="chat__message-preview-title">{{ messagePreviewTitle() }}</h3>
+              <h3 id="preview-title"
+                  class="chat__message-preview-title">{{ messagePreviewTitle() }}</h3>
               <p class="chat__message-preview-text">{{ messagePreviewText() }}</p>
             </div>
             <button
