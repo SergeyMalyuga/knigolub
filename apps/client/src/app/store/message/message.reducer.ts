@@ -1,12 +1,12 @@
-import { createEntityAdapter } from '@ngrx/entity';
-import { Message } from '@knigolub/shared';
-import { MessageState } from '../../core/models/message.state';
-import { ACTIVE_OPERATION, OPERATION_STATUS } from '../../core/constants/const';
-import { createReducer, on } from '@ngrx/store';
+import {createEntityAdapter} from '@ngrx/entity';
+import {Message} from '@knigolub/shared';
+import {MessageState} from '../../core/models/message.state';
+import {ACTIVE_OPERATION, OPERATION_STATUS} from '../../core/constants/const';
+import {createReducer, on} from '@ngrx/store';
 import {
   createMessage,
   createMessageFailure,
-  createMessageSuccess,
+  createMessageSuccess, deleteMessage, deleteMessageFailure, deleteMessageSuccess,
   loadMessages,
   loadMessagesFailure,
   loadMessagesSuccess,
@@ -15,7 +15,7 @@ import {
   updateMessageFailure,
   updateMessageSuccess,
 } from './actions/message.actions';
-import { logout } from '../user/actions/user.actions';
+import {logout} from '../user/actions/user.actions';
 
 export const messageAdapter = createEntityAdapter<Message>({
   sortComparer: (a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime(),
@@ -23,6 +23,7 @@ export const messageAdapter = createEntityAdapter<Message>({
 const initialState: MessageState = messageAdapter.getInitialState({
   activeOperation: ACTIVE_OPERATION.IDLE,
   status: OPERATION_STATUS.IDLE,
+  deletingMessageId: null,
   error: null,
 });
 
@@ -34,7 +35,7 @@ export const messageReducer = createReducer(
     status: OPERATION_STATUS.LOADING,
     error: null,
   })),
-  on(createMessageSuccess, (state, { message }) =>
+  on(createMessageSuccess, (state, {message}) =>
     messageAdapter.addOne(message, {
       ...state,
       activeOperation: ACTIVE_OPERATION.IDLE,
@@ -42,7 +43,7 @@ export const messageReducer = createReducer(
       error: null,
     }),
   ),
-  on(createMessageFailure, (state, { error }) => ({
+  on(createMessageFailure, (state, {error}) => ({
     ...state,
     activeOperation: ACTIVE_OPERATION.IDLE,
     status: OPERATION_STATUS.ERROR,
@@ -55,7 +56,7 @@ export const messageReducer = createReducer(
     status: OPERATION_STATUS.LOADING,
     error: null,
   })),
-  on(loadMessagesSuccess, (state, { messages }) =>
+  on(loadMessagesSuccess, (state, {messages}) =>
     messageAdapter.addMany(messages, {
       ...state,
       activeOperation: ACTIVE_OPERATION.IDLE,
@@ -63,14 +64,14 @@ export const messageReducer = createReducer(
       error: null,
     }),
   ),
-  on(loadMessagesFailure, (state, { error }) => ({
+  on(loadMessagesFailure, (state, {error}) => ({
     ...state,
     error,
     activeOperation: ACTIVE_OPERATION.IDLE,
     status: OPERATION_STATUS.ERROR,
   })),
 
-  on(logout, () => ({ ...initialState })),
+  on(logout, () => ({...initialState})),
 
   on(resetMessageStatus, (state) => ({
     ...state,
@@ -83,11 +84,11 @@ export const messageReducer = createReducer(
     status: OPERATION_STATUS.LOADING,
     error: null,
   })),
-  on(updateMessageSuccess, (state, { message }) =>
+  on(updateMessageSuccess, (state, {message}) =>
     messageAdapter.updateOne(
       {
         id: message.id,
-        changes: { text: message.text, mentions: message.mentions, updatedAt: message.updatedAt },
+        changes: {text: message.text, mentions: message.mentions, updatedAt: message.updatedAt},
       },
       {
         ...state,
@@ -97,10 +98,30 @@ export const messageReducer = createReducer(
       },
     ),
   ),
-  on(updateMessageFailure, (state, { error }) => ({
+  on(updateMessageFailure, (state, {error}) => ({
     ...state,
     error,
     activeOperation: ACTIVE_OPERATION.IDLE,
     status: OPERATION_STATUS.ERROR,
   })),
+
+  on(deleteMessage, (state, {messageId}) => ({
+    ...state, activeOperation:
+    ACTIVE_OPERATION.DELETE,
+    status: OPERATION_STATUS.DELETING,
+    deletingMessageId: messageId,
+    error: null,
+  })),
+  on(deleteMessageSuccess, (state, {response}) =>
+    messageAdapter.updateOne({id: response.id, changes: {text: '', deletedAt: response.deletedAt}},
+      {
+        ...state,
+        activeOperation: ACTIVE_OPERATION.IDLE,
+        status: OPERATION_STATUS.IDLE,
+        deletingMessageId: null,
+        error: null
+      })),
+  on(deleteMessageFailure, (state, {error}) => ({
+    ...state, activeOperation: ACTIVE_OPERATION.IDLE, status: OPERATION_STATUS.ERROR, error
+  }))
 );
