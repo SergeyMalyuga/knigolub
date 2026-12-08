@@ -1,10 +1,7 @@
 import type {NextFunction, Response} from "express";
 import {MessageService} from "../services/message.service";
 import type {AuthRequest} from "../types/auth-request.type";
-import {
-    createMessageSchema, deleteMessageSchema,
-    updateMessageSchema,
-} from "../schemas/message.schema";
+import {createMessageSchema, deleteMessageSchema, updateMessageSchema,} from "../schemas/message.schema";
 import {chatGateway} from "../services/chat-gateway.service";
 import {SOCKET_SERVER_EVENTS} from "@knigolub/shared";
 
@@ -27,9 +24,9 @@ export class MessageController {
         next: NextFunction,
     ) {
         const userId = req.user.id;
-        const io = chatGateway.getIO();
 
         try {
+            const io = chatGateway.getIO();
             const parsed = createMessageSchema.safeParse(req.body);
 
             if (!parsed.success) {
@@ -89,9 +86,9 @@ export class MessageController {
         next: NextFunction,
     ) {
         const userId = req.user.id;
-        const io = chatGateway.getIO();
 
         try {
+            const io = chatGateway.getIO();
             const parsed = createMessageSchema.safeParse(req.body);
             const parsedParam = updateMessageSchema.safeParse(req.params);
 
@@ -117,11 +114,24 @@ export class MessageController {
         }
     }
 
+    /**
+     * Помечает сообщение удалённым. Отправляет событие клиентам.
+     *
+     * Проверка входных параметров через Zod-схему (deleteMessageSchema).
+     * После успешной операции эмитит SOCKET_SERVER_EVENTS.DELETE_MESSAGE
+     * с DeleteResponse в payload: клиенты обновляют карточку на месте,
+     * а цитаты, ссылающиеся на сообщение, отображают заглушку.
+     *
+     * @param req - Express request объект.
+     * @param res - Express response объект.
+     * @param next - Express next функция для передачи ошибок в глобальный обработчик.
+     * @returns JSON с идентификатором сообщения, идентификатором автора и временем проставления информатора.
+     */
     public async deleteMessage(req: AuthRequest, res: Response, next: NextFunction) {
         const userId = req.user.id;
-        const io = chatGateway.getIO();
 
         try {
+            const io = chatGateway.getIO();
             const parsed = deleteMessageSchema.safeParse(req.params);
 
             if (!parsed.success) {

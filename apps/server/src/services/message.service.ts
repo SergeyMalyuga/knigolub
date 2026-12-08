@@ -1,7 +1,7 @@
 import {prisma} from "../../lib/prisma";
 import type {CreateMessageInput} from "../types/create-message-input.type";
 import {mapPrismaToMessage} from "../mappers/message.mapper";
-import type {DeleteResponse, Message} from "@knigolub/shared";
+import type {DeleteMessageResponse, Message} from "@knigolub/shared";
 import {MESSAGES_LIMIT} from "../constants/const";
 import {getAbsoluteAvatarUrl} from "../utils/url.utils";
 import {MESSAGE_SELECT} from "../selects/message.select";
@@ -95,15 +95,22 @@ export class MessageService {
         return mapPrismaToMessage(prismaMessage);
     }
 
-  /**
-   * Удаляет сообщение.
-   *
-   * @param input - Данные для удаления сообщения.
-   * @param input.messageId - ID сообщения.
-   * @param input.userId - ID автора сообщения.
-   * @returns ID удалённого сообщения
-   */
-  public async deleteMessage(input: DeleteMessageInput): Promise<DeleteResponse> {
+    /**
+     * Помечает сообщение удалённым: мягкое удаление с информатором.
+     *
+     * Строка остаётся в базе, чтобы ответы сохранили контекст цитаты.
+     * Текст очищается, упоминания снимаются, проставляется deletedAt;
+     * клиенты отображают такое сообщение заглушкой «Сообщение удалено»,
+     * а цитаты, ссылающиеся на него, — заглушкой в превью.
+     *
+     * @param input - Данные для удаления сообщения.
+     * @param input.messageId - ID сообщения.
+     * @param input.userId - ID автора, проверяемый против авторства строки.
+     * @throws ForbiddenError - Если пользователь не является автором сообщения.
+     * @throws NotFoundError - Если сообщение не найдено.
+     * @returns Идентификатор сообщения и время проставления информатора.
+     */
+    public async deleteMessage(input: DeleteMessageInput): Promise<DeleteMessageResponse> {
         const existMessage = await prisma.message.findUniqueOrThrow({
             where: {id: input.messageId},
         });
@@ -112,11 +119,23 @@ export class MessageService {
             throw new ForbiddenError('Удалить сообщение может только автор')
         }
 
-        return await prisma.message.delete({
+        const deletedAt = new Date();
+
+        await prisma.message.update({
             where: {id: input.messageId},
+            data: {
+                text: '',
+                deletedAt,
+                mentions: {
+                    deleteMany: {},
+                }
+            },
             select: {
-                id: true
+                id: true,
+                deletedAt: true
             }
         });
+
+        return {id: input.messageId, deletedAt, authorId: input.userId}
     }
 }
