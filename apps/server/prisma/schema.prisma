@@ -110,6 +110,7 @@ model Message {
   text      String
   createdAt DateTime  @default(now()) @map("created_at")
   updatedAt DateTime  @updatedAt @map("updated_at")
+  deletedAt DateTime? @map("deleted_at")
   userId    String    @map("user_id")
   mentions  Mention[]
   replyToId String?   @map("reply_to_id")
