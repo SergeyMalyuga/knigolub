@@ -54,9 +54,13 @@ export class MessageEffects {
   );
 
   public deleteMessage$ = createEffect(() =>
-    this.actions$.pipe(ofType(MessageActions.deleteMessage),
-      exhaustMap(({messageId}) =>
-        this.messageService.deleteMessage(messageId).
-        pipe(
-          map(response => MessageActions.deleteMessageSuccess({ response}))))));
+    this.actions$.pipe(
+      ofType(MessageActions.deleteMessage),
+      exhaustMap(({ messageId }) =>
+        this.messageService
+          .deleteMessage(messageId)
+          .pipe(map((response) => MessageActions.deleteMessageSuccess({ response }))),
+      ),
+    ),
+  );
 }

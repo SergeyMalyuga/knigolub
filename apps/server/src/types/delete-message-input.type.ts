@@ -1,4 +1,4 @@
 export interface DeleteMessageInput {
-    messageId: string;
-    userId: string;
+  messageId: string;
+  userId: string;
 }

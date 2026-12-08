@@ -120,6 +120,7 @@ export const UpdateUserStatus = {
 export const OPERATION_STATUS = {
   IDLE: 'idle',
   LOADING: 'loading',
+  DELETING: 'deleting',
   SUCCESS: 'success',
   ERROR: 'error',
 } as const;

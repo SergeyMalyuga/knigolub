@@ -1,5 +1,5 @@
-import {Injectable} from '@angular/core';
-import {io, Socket} from 'socket.io-client';
+import { Injectable } from '@angular/core';
+import { io, Socket } from 'socket.io-client';
 import {
   ClientToServerEvents,
   DeleteMessageResponse,
@@ -8,8 +8,8 @@ import {
   ServerToClientEvents,
   SOCKET_SERVER_EVENTS,
 } from '@knigolub/shared';
-import {AUTH_TOKEN_KEY_NAME} from '../constants/const';
-import {ReplaySubject, Subject} from 'rxjs';
+import { AUTH_TOKEN_KEY_NAME } from '../constants/const';
+import { ReplaySubject, Subject } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
@@ -65,7 +65,7 @@ export class ChatGatewayService {
       this.messageUpdatedSubject.next(message),
     );
     this.socket.on(SOCKET_SERVER_EVENTS.DELETE_MESSAGE, (response) =>
-      this.messageDeletedSubject.next(response)
+      this.messageDeletedSubject.next(response),
     );
   }
 
