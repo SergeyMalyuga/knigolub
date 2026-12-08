@@ -25,6 +25,7 @@
         class="message-card__button message-card__button--replay"
         [class.message-card__button--visible]="isEditBtnVisible()"
         [class.message-card__button--left]="isOwner"
+        [class.message-card__button--deleted]="isDeleted"
         type="button"
         title="Ответить"
         aria-label="Ответить на сообщение"
@@ -35,6 +36,7 @@
           class="message-card__button message-card__button--edit"
           [class.message-card__button--visible]="isEditBtnVisible()"
           [class.message-card__button--left]="isOwner"
+          [class.message-card__button--deleted]="isDeleted"
           type="button"
           title="Редактировать"
           aria-label="Редактировать сообщение"
@@ -44,9 +46,13 @@
           class="message-card__button message-card__button--delete"
           [class.message-card__button--visible]="isEditBtnVisible()"
           [class.message-card__button--left]="isOwner"
+          [class.message-card__button--deleted]="isDeleted"
           type="button"
           aria-label="Удалить сообщение"
-          title="Удалить"></button>
+          title="Удалить"
+          (click)="deleteMessage()"
+          [disabled]="isDeleting()"
+        ></button>
       }
       <div
         [ngClass]="{
@@ -62,12 +68,12 @@
             <p>{{ replyPreview.text }}</p>
           </button>
         }
-        <p class="message-card__text">{{ message.text }}</p>
+        <p class="message-card__text">{{ displayedText }}</p>
         <time
           class="message-card__time"
           [class.message-card__time--edit]="isEdited"
           [attr.datetime]="displayedTime | date: 'yyyy-MM-ddTHH:mm:ssZ' : 'UTC'"
-        >{{ message.updatedAt | date: 'HH:mm' }}
+        >{{ displayedTime | date: 'HH:mm' }}
         </time>
       </div>
     </div>

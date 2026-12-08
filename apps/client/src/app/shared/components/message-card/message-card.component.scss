@@ -119,18 +119,11 @@
     cursor: pointer;
     visibility: hidden;
     background-color: color.scale(variables.$dark-espresso, $alpha: -15%);
-    transition:
-      opacity 0.5s ease,
-      background-color 0.3s ease,
-      visibility 0s ease 0.5s;
+    transition: opacity 0.5s ease,
+    background-color 0.3s ease,
+    visibility 0s ease 0.5s;
     flex-shrink: 0;
     order: 1;
-
-    &--visible {
-      opacity: 1;
-      visibility: visible;
-      transition-delay: 0s;
-    }
 
     &::before {
       content: '';
@@ -140,6 +133,12 @@
       background-repeat: no-repeat;
       background-position: center;
       background-size: cover;
+    }
+
+    &--visible {
+      opacity: 1;
+      visibility: visible;
+      transition-delay: 0s;
     }
 
     &--edit {
@@ -166,12 +165,21 @@
       order: 0;
     }
 
+    &--deleted {
+      display: none;
+    }
+
     &:hover {
       background-color: color.scale(variables.$dark-espresso, $alpha: -55%);
     }
 
     &:active {
       background-color: color.scale(variables.$dark-espresso, $alpha: -15%);
+    }
+
+    &:disabled {
+      pointer-events: none;
+      opacity: 0.6;
     }
   }
 
