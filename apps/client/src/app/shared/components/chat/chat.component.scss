@@ -429,6 +429,26 @@
     scrollbar-width: thin;
     scrollbar-color: variables.$camel transparent;
 
+    &-separator {
+      display: flex;
+      justify-content: center;
+      padding: rem(10px);
+      margin-top: rem(16);
+      margin-bottom: rem(16);
+
+      p {
+        width: max-content;
+        padding: 0 rem(10);
+        background-color: color.scale(variables.$dark-espresso, $alpha: -55%);
+        color: color.scale(variables.$english-cream, $alpha: -15%);
+        border-radius: 12px;
+      }
+
+      &:first-of-type {
+        margin-top: 0;
+      }
+    }
+
     &-item {
       margin-bottom: rem(16);
 

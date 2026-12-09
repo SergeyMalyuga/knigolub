@@ -220,3 +220,8 @@ export const MESSAGE_PANEL_MODE = {
   EDIT: 'edit',
   REPLY: 'reply',
 } as const;
+
+export const RELATIVE_DAY_LABELS = {
+  TODAY: 'Сегодня',
+  YESTERDAY: 'Вчера'
+} as const;

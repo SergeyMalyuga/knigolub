@@ -9,62 +9,49 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { CdkDrag, CdkDragHandle } from '@angular/cdk/drag-drop';
-import { MatIconButton } from '@angular/material/button';
-import { MatIcon } from '@angular/material/icon';
-import { ChatService } from '../../../core/services/chat.service';
-import { ChatDragConstraintDirective } from '../../directives/chat-drag-constraint.directive';
-import { CloseOnEscapeDirective } from '../../directives/close-on-escape.directive';
-import { Store } from '@ngrx/store';
-import { AppState } from '../../../core/models/app.state';
+import {CdkDrag, CdkDragHandle} from '@angular/cdk/drag-drop';
+import {MatIconButton} from '@angular/material/button';
+import {MatIcon} from '@angular/material/icon';
+import {ChatService} from '../../../core/services/chat.service';
+import {ChatDragConstraintDirective} from '../../directives/chat-drag-constraint.directive';
+import {CloseOnEscapeDirective} from '../../directives/close-on-escape.directive';
+import {Store} from '@ngrx/store';
+import {AppState} from '../../../core/models/app.state';
+import {selectChatUser, selectUpdateUserStatus,} from '../../../store/user/selectors/user.selectors';
+import {MatFormField, MatLabel} from '@angular/material/input';
+import {MatOption, MatSelect} from '@angular/material/select';
+import {NgClass} from '@angular/common';
+import {CHAT_STATUS_CONFIG, ChatStatus, Message, NewMention, OnlineUser} from '@knigolub/shared';
+import {resetUserUpdateStatus, updateUserChatStatus,} from '../../../store/user/actions/user.actions';
+import {filter} from 'rxjs';
 import {
-  selectChatUser,
-  selectUpdateUserStatus,
-} from '../../../store/user/selectors/user.selectors';
-import { MatFormField, MatLabel } from '@angular/material/input';
-import { MatOption, MatSelect } from '@angular/material/select';
-import { NgClass } from '@angular/common';
-import { CHAT_STATUS_CONFIG, ChatStatus, Message, NewMention, OnlineUser } from '@knigolub/shared';
-import {
-  resetUserUpdateStatus,
-  updateUserChatStatus,
-} from '../../../store/user/actions/user.actions';
-import { filter } from 'rxjs';
-import {
+  RELATIVE_DAY_LABELS,
   ICONS,
   MESSAGE_ERRORS_MESSAGES,
   MESSAGE_PANEL_MODE,
   OPERATION_STATUS,
   UpdateUserStatus,
 } from '../../../core/constants/const';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { EmojiComponent } from '../emoji-picker/emoji.component';
-import { InsertAtCursorDirective } from '../../directives/insert-at-cursor.directive';
-import { Emoji } from '@nicematic/emoji-picker';
-import { MessageCreateDto } from '../../../core/types/message-create.dto';
-import { form, FormField, minLength, required, validate } from '@angular/forms/signals';
-import { messageValidator } from '../../validators/message.validator';
-import { FormsModule } from '@angular/forms';
-import {
-  selectMessages,
-  selectMessageStatus,
-} from '../../../store/message/selectors/message.selectors';
-import {
-  createMessage,
-  resetMessageStatus,
-  updateMessage,
-} from '../../../store/message/actions/message.actions';
-import { MessageCardComponent } from '../message-card/message-card.component';
-import { ChatScrollBottomDirective } from '../../directives/chat-scroll-bottom.directive';
-import {
-  selectUsersOnline,
-  selectUsersOnlineTotal,
-} from '../../../store/online-user/selectors/online-user.selectors';
-import { OnlineUserComponent } from '../online-user/online-user.component';
-import { isTagInText } from '../../../core/utils/tag.utils';
-import { MessagePanelState } from '../../../core/types/message-panel-state.type';
-import { MessagePanelMode } from '../../../core/types/message-panel-mode.type';
-import { ChatScrollToMessageDirective } from './chat-scroll-to-message.directive';
+import {takeUntilDestroyed} from '@angular/core/rxjs-interop';
+import {EmojiComponent} from '../emoji-picker/emoji.component';
+import {InsertAtCursorDirective} from '../../directives/insert-at-cursor.directive';
+import {Emoji} from '@nicematic/emoji-picker';
+import {MessageCreateDto} from '../../../core/types/message-create.dto';
+import {form, FormField, minLength, required, validate} from '@angular/forms/signals';
+import {messageValidator} from '../../validators/message.validator';
+import {FormsModule} from '@angular/forms';
+import {selectMessages, selectMessageStatus,} from '../../../store/message/selectors/message.selectors';
+import {createMessage, resetMessageStatus, updateMessage,} from '../../../store/message/actions/message.actions';
+import {MessageCardComponent} from '../message-card/message-card.component';
+import {ChatScrollBottomDirective} from '../../directives/chat-scroll-bottom.directive';
+import {selectUsersOnline, selectUsersOnlineTotal,} from '../../../store/online-user/selectors/online-user.selectors';
+import {OnlineUserComponent} from '../online-user/online-user.component';
+import {isTagInText} from '../../../core/utils/tag.utils';
+import {MessagePanelState} from '../../../core/types/message-panel-state.type';
+import {MessagePanelMode} from '../../../core/types/message-panel-mode.type';
+import {ChatScrollToMessageDirective} from './chat-scroll-to-message.directive';
+import {format, isSameDay, isToday, isYesterday} from 'date-fns';
+import {ru} from 'date-fns/locale';
 
 @Component({
   selector: 'app-chat',
@@ -100,12 +87,11 @@ export class ChatComponent implements OnInit {
   private readonly insertAtCursorDirective = viewChild.required(InsertAtCursorDirective);
   private readonly chatScrollDirective = viewChild.required(ChatScrollBottomDirective);
   private readonly chatScrollToMessageDirective = viewChild.required(ChatScrollToMessageDirective);
-  private readonly messageModel = signal<MessageCreateDto>({ text: '' });
+  private readonly messageModel = signal<MessageCreateDto>({text: ''});
 
   protected readonly CHAT_STATUS_CONFIG = CHAT_STATUS_CONFIG;
   protected readonly showScrollButton = computed(() => !this.chatScrollDirective().isNearBottom());
   protected readonly ICONS = ICONS;
-  protected readonly MESSAGE_PANEL_MODE = MESSAGE_PANEL_MODE;
 
   protected messageToEdit = signal<Message | null>(null);
   protected messageReplyTo = signal<Message | null>(null);
@@ -124,6 +110,16 @@ export class ChatComponent implements OnInit {
       : this.messageReplyTo()?.text;
   });
 
+  protected readonly messagesWithMeta = computed(() => {
+    const messages = this.messages();
+    return messages.map((message, index) => ({
+      message,
+      showHeader: this.shouldShowHeader(index, messages),
+      showDateSeparator: !this.isSameDay(index, messages),
+      isConsecutive: this.isSameAuthor(index, messages),
+    }))
+  });
+
   public user = this.store.selectSignal(selectChatUser);
   public chatStatus = computed<ChatStatus>(() => this.user().chatStatus);
   public messages: Signal<Message[]> = this.store.selectSignal(selectMessages);
@@ -132,8 +128,8 @@ export class ChatComponent implements OnInit {
   public mentions: NewMention[] = [];
 
   public messageForm = form(this.messageModel, (fieldPath) => {
-    required(fieldPath.text, { message: MESSAGE_ERRORS_MESSAGES.message.required });
-    minLength(fieldPath.text, 1, { message: MESSAGE_ERRORS_MESSAGES.message.minLength });
+    required(fieldPath.text, {message: MESSAGE_ERRORS_MESSAGES.message.required});
+    minLength(fieldPath.text, 1, {message: MESSAGE_ERRORS_MESSAGES.message.minLength});
     validate(fieldPath.text, (ctx) => messageValidator(ctx.value()));
   });
 
@@ -157,66 +153,9 @@ export class ChatComponent implements OnInit {
         ),
       )
       .subscribe(() => {
-        this.messageForm().reset({ text: '' });
+        this.messageForm().reset({text: ''});
         this.store.dispatch(resetMessageStatus());
       });
-  }
-
-  public closeChat(): void {
-    this.chatService.closeChat();
-  }
-
-  public selectChatStatus(status: ChatStatus): void {
-    this.store.dispatch(updateUserChatStatus({ chatStatus: status }));
-  }
-
-  public onEmojiSelected(emoji: Emoji) {
-    this.insertAtCursorDirective().insert(emoji.char);
-  }
-
-  public shouldShowHeader(index: number, messages: Message[]) {
-    if (index === 0) return true;
-
-    const prevMessage = messages[index - 1];
-    const currentMessage = messages[index];
-
-    return prevMessage.author.id !== currentMessage.author.id;
-  }
-
-  public hasNextFromSameAuthor(index: number, messages: Message[]) {
-    if (index + 1 >= messages.length) return false;
-
-    const currentMsg = messages[index];
-    const nextMsg = messages[index + 1];
-
-    return currentMsg.author.id === nextMsg.author.id;
-  }
-
-  public scrollDown(): void {
-    this.chatScrollDirective().scrollBottom();
-  }
-
-  public onSubmit() {
-    if (this.messageForm().valid()) {
-      const { text } = this.messageForm().value();
-      this.mentions = this.resolveMentions(text);
-      const message = this.messageToEdit();
-      if (message) {
-        this.store.dispatch(
-          updateMessage({ messageId: message.id, input: { text, mentions: this.mentions } }),
-        );
-      } else {
-        this.store.dispatch(
-          createMessage({
-            text,
-            mentions: this.mentions,
-            replyToId: this.messageReplyTo()?.id,
-          }),
-        );
-      }
-      this.closeMessagePreview();
-      this.mentions = [];
-    }
   }
 
   /**
@@ -232,15 +171,31 @@ export class ChatComponent implements OnInit {
     return merged.filter((mention) => isTagInText(mention.tag, text));
   }
 
-  public mentionUser(user: OnlineUser): void {
-    const text = this.messageForm.text().value();
-    const tag = `@${user.name}`;
-    if (!isTagInText(tag, text)) {
-      if (!this.mentions.some((mention) => mention.userId === user.id)) {
-        this.mentions.push({ userId: user.id, tag });
-      }
-    }
-    this.insertAtCursorDirective().insert(tag);
+  private isSameDay(index: number, messages: Message[]) {
+    if (index === 0) return false;
+
+    const prevMessage = messages[index - 1];
+    const currentMessage = messages[index];
+
+    return isSameDay(prevMessage.createdAt, currentMessage.createdAt);
+  }
+
+  private shouldShowHeader(index: number, messages: Message[]) {
+    if (index === 0) return true;
+
+    const prevMessage = messages[index - 1];
+    const currentMessage = messages[index];
+
+    return prevMessage.author.id !== currentMessage.author.id;
+  }
+
+  private isSameAuthor(index: number, messages: Message[]) {
+    if (index + 1 >= messages.length) return false;
+
+    const currentMsg = messages[index];
+    const nextMsg = messages[index + 1];
+
+    return currentMsg.author.id === nextMsg.author.id;
   }
 
   protected openMessagePreview(state: MessagePanelState): void {
@@ -272,5 +227,64 @@ export class ChatComponent implements OnInit {
 
   protected scrollToMessage(messageId: string): void {
     this.chatScrollToMessageDirective().scrollToMessage(messageId);
+  }
+
+  protected displayedDay(date: Date): string {
+    if (isYesterday(date)) {
+      return RELATIVE_DAY_LABELS.YESTERDAY
+    } else if (isToday(date)) {
+      return RELATIVE_DAY_LABELS.TODAY
+    }
+    return format(date, 'dd MMMM yyyy', {locale: ru});
+  }
+
+  public closeChat(): void {
+    this.chatService.closeChat();
+  }
+
+  public selectChatStatus(status: ChatStatus): void {
+    this.store.dispatch(updateUserChatStatus({chatStatus: status}));
+  }
+
+  public onEmojiSelected(emoji: Emoji) {
+    this.insertAtCursorDirective().insert(emoji.char);
+  }
+
+  public scrollDown(): void {
+    this.chatScrollDirective().scrollBottom();
+  }
+
+  public onSubmit() {
+    if (this.messageForm().valid()) {
+      const {text} = this.messageForm().value();
+      this.mentions = this.resolveMentions(text);
+      const message = this.messageToEdit();
+      if (message) {
+        this.store.dispatch(
+          updateMessage({messageId: message.id, input: {text, mentions: this.mentions}}),
+        );
+      } else {
+        this.store.dispatch(
+          createMessage({
+            text,
+            mentions: this.mentions,
+            replyToId: this.messageReplyTo()?.id,
+          }),
+        );
+      }
+      this.closeMessagePreview();
+      this.mentions = [];
+    }
+  }
+
+  public mentionUser(user: OnlineUser): void {
+    const text = this.messageForm.text().value();
+    const tag = `@${user.name}`;
+    if (!isTagInText(tag, text)) {
+      if (!this.mentions.some((mention) => mention.userId === user.id)) {
+        this.mentions.push({userId: user.id, tag});
+      }
+    }
+    this.insertAtCursorDirective().insert(tag);
   }
 }

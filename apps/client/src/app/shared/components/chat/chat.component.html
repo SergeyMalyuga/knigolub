@@ -67,24 +67,29 @@
     <div class="chat__main">
       <div class="chat__messages-wrapper">
         <ul class="chat__messages" appChatScrollBottom appChatScrollToMessage>
-          @for (message of messages(); track message.id) {
+          @for (item of messagesWithMeta(); track item.message.id) {
+            @if (item.showDateSeparator) {
+              <li role="separator" class="chat__messages-separator">
+                <p>{{displayedDay(item.message.createdAt)}}</p>
+              </li>
+            }
             <li
               [ngClass]="{
                 'chat__messages-item': true,
-                'chat__messages-item--consecutive': hasNextFromSameAuthor($index, messages()),
+                'chat__messages-item--consecutive': item.isConsecutive
               }"
-              [attr.data-message-id]="message.id"
+              [attr.data-message-id]="item.message.id"
             >
               <app-message-card
-                [message]="message"
-                [shouldShowHeader]="shouldShowHeader($index, messages())"
-                [isOwner]="message.author.id === user().id"
+                [message]="item.message"
+                [shouldShowHeader]="item.showHeader"
+                [isOwner]="item.message.author.id === user().id"
                 (editMessageRequested)="openMessagePreview($event)"
                 (replyToMessageRequested)="openMessagePreview($event)"
-                [replyPreview]="message.replyTo"
+                [replyPreview]="item.message.replyTo"
                 (scrollToMessageRequested)="scrollToMessage($event)"
-                [isEditActive]="messageToEdit()?.id === message.id"
-                [isReplyActive]="messageReplyTo()?.id === message.id"
+                [isEditActive]="messageToEdit()?.id === item.message.id"
+                [isReplyActive]="messageReplyTo()?.id === item.message.id"
               />
             </li>
           }
