@@ -149,11 +149,12 @@
       visibility: visible;
       transition-delay: 0s;
 
-      &.message-card__button--edit, &.message-card__button--replay {
-            &:disabled {
-      pointer-events: none;
-      opacity: 0.6;
-    }
+      &.message-card__button--edit,
+      &.message-card__button--replay {
+        &:disabled {
+          pointer-events: none;
+          opacity: 0.6;
+        }
       }
     }
 

@@ -7,11 +7,14 @@
   </header>
   <div class="chat__content" [class.chat__content--folded]="!isSidebarOpen()">
     <div class="chat__sidebar" [class.chat__sidebar--folded]="!isSidebarOpen()">
-      <button class="chat__sidebar-toggle"
-              [class.chat__sidebar-toggle--rotate]="!isSidebarOpen()"
-              type="button" (click)="toggleSidebar()">
+      <button
+        class="chat__sidebar-toggle"
+        [class.chat__sidebar-toggle--rotate]="!isSidebarOpen()"
+        type="button"
+        (click)="toggleSidebar()"
+      >
         <svg width="52" height="52">
-          <use href="/assets/images/vector/chat-arrow.svg#chat-arrow"/>
+          <use href="/assets/images/vector/chat-arrow.svg#chat-arrow" />
         </svg>
       </button>
       <div class="chat__user-info" [class.chat__user-info--hidden]="!isSidebarOpen()">
@@ -77,13 +80,13 @@
           @for (item of messagesWithMeta(); track item.message.id) {
             @if (item.showDateSeparator) {
               <li role="separator" class="chat__messages-separator">
-                <p>{{displayedDay(item.message.createdAt)}}</p>
+                <p>{{ displayedDay(item.message.createdAt) }}</p>
               </li>
             }
             <li
               [ngClass]="{
                 'chat__messages-item': true,
-                'chat__messages-item--consecutive': item.isConsecutive
+                'chat__messages-item--consecutive': item.isConsecutive,
               }"
               [attr.data-message-id]="item.message.id"
             >
@@ -121,8 +124,9 @@
             aria-labelledby="preview-title"
           >
             <div class="chat__message-text-wrapper">
-              <h3 id="preview-title"
-                  class="chat__message-preview-title">{{ messagePreviewTitle() }}</h3>
+              <h3 id="preview-title" class="chat__message-preview-title">
+                {{ messagePreviewTitle() }}
+              </h3>
               <p class="chat__message-preview-text">{{ messagePreviewText() }}</p>
             </div>
             <button

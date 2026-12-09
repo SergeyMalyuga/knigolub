@@ -80,7 +80,7 @@
           [class.message-card__time--edit]="isEdited && !isDeleted"
           [class.message-card__time--delete]="isDeleted"
           [attr.datetime]="displayedTime | date: 'yyyy-MM-ddTHH:mm:ssZ' : 'UTC'"
-        >{{ displayedTime | date: 'HH:mm' }}
+          >{{ displayedTime | date: 'HH:mm' }}
         </time>
       </div>
     </div>

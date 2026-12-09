@@ -223,5 +223,5 @@ export const MESSAGE_PANEL_MODE = {
 
 export const RELATIVE_DAY_LABELS = {
   TODAY: 'Сегодня',
-  YESTERDAY: 'Вчера'
+  YESTERDAY: 'Вчера',
 } as const;

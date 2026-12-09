@@ -30,8 +30,8 @@ export class MessageCardComponent {
   @Input({ required: true }) isOwner!: boolean;
   @Input({ required: true }) shouldShowHeader!: boolean;
   @Input({ required: true }) replyPreview!: ReplyPreview | null;
-  @Input({required: true}) isEditActive!: boolean;
-  @Input({required: true}) isReplyActive!: boolean;
+  @Input({ required: true }) isEditActive!: boolean;
+  @Input({ required: true }) isReplyActive!: boolean;
 
   @Output() editMessageRequested = new EventEmitter<MessagePanelState>();
   @Output() replyToMessageRequested = new EventEmitter<MessagePanelState>();
