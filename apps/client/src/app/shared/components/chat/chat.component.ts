@@ -126,6 +126,7 @@ export class ChatComponent implements OnInit {
   public usersOnlineTotal = this.store.selectSignal(selectUsersOnlineTotal);
   public usersOnline = this.store.selectSignal(selectUsersOnline);
   public mentions: NewMention[] = [];
+  public isSidebarOpen = signal<boolean>(true);
 
   public messageForm = form(this.messageModel, (fieldPath) => {
     required(fieldPath.text, {message: MESSAGE_ERRORS_MESSAGES.message.required});
@@ -286,5 +287,10 @@ export class ChatComponent implements OnInit {
       }
     }
     this.insertAtCursorDirective().insert(tag);
+  }
+
+  protected toggleSidebar(): void {
+    console.log('YES');
+    this.isSidebarOpen.set(!this.isSidebarOpen());
   }
 }

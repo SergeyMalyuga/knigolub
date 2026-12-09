@@ -293,6 +293,11 @@
     backdrop-filter: blur(10px);
     color: variables.$english-cream;
     padding: rem(18) 0 rem(18) rem(18);
+    transition: grid-template-columns 0.3s ease;
+
+    &--folded {
+      grid-template-columns: 85px minmax(0, 1fr);
+    }
   }
 
   &__sidebar {
@@ -301,6 +306,31 @@
     flex-direction: column;
     padding-right: rem(16);
     border-right: 1px solid color.scale(variables.$old-lace, $alpha: -85%);
+
+    &--folded {
+      padding-right: rem(10);
+
+      .chat__sidebar-toggle {
+        position: static;
+        margin-bottom: rem(8);
+        margin-right: auto;
+        margin-left: auto;
+      }
+
+      .chat__members {
+        max-height: 505px;
+        overflow: clip;
+      }
+
+      .chat__members-title {
+        display: none;
+      }
+
+      .chat__members-header {
+        justify-content: center;
+      }
+    }
+
 
     &-toggle {
       position: absolute;
@@ -313,7 +343,11 @@
       height: 52px;
       cursor: pointer;
       color: variables.$caramel;
-      transition: color 0.3s ease;
+      transition: color 0.3s ease, transform 0.3s ease;
+
+      &--rotate {
+        transform: rotate(180deg);
+      }
 
       &:hover {
         color: color.scale(variables.$caramel, $lightness: 20%);
@@ -335,6 +369,10 @@
     gap: 10px;
     flex-direction: column;
     align-items: center;
+
+    &--hidden {
+      display: none;
+    }
   }
 
   &__avatar {
@@ -389,9 +427,10 @@
     gap: 4px;
     max-height: 345px;
     flex-grow: 1;
-    overflow-y: auto;
     scrollbar-width: thin;
+    overflow: hidden auto;
     scrollbar-color: variables.$camel transparent;
+    transition: max-height 10s ease;
 
     &-empty {
       flex-grow: 1;
