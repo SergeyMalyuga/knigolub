@@ -5,11 +5,14 @@
       <mat-icon>close</mat-icon>
     </button>
   </header>
-  <div class="chat__content" [class.chat__content--folded]="!isSidebarOpen()">
+  <div class="chat__content"
+       [class.chat__content--folded]="!isSidebarOpen()"
+       [class.chat__content--no-transition]="isFirstOpen()">
     <div class="chat__sidebar" [class.chat__sidebar--folded]="!isSidebarOpen()">
       <button
         class="chat__sidebar-toggle"
         [class.chat__sidebar-toggle--rotate]="!isSidebarOpen()"
+        [class.chat__sidebar-toggle--no-transition]="isFirstOpen()"
         type="button"
         (click)="toggleSidebar()"
       >

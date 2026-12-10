@@ -1,4 +1,5 @@
 import {
+  afterNextRender,
   ChangeDetectionStrategy,
   Component,
   computed,
@@ -9,27 +10,27 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { CdkDrag, CdkDragHandle } from '@angular/cdk/drag-drop';
-import { MatIconButton } from '@angular/material/button';
-import { MatIcon } from '@angular/material/icon';
-import { ChatService } from '../../../core/services/chat.service';
-import { ChatDragConstraintDirective } from '../../directives/chat-drag-constraint.directive';
-import { CloseOnEscapeDirective } from '../../directives/close-on-escape.directive';
-import { Store } from '@ngrx/store';
-import { AppState } from '../../../core/models/app.state';
+import {CdkDrag, CdkDragHandle} from '@angular/cdk/drag-drop';
+import {MatIconButton} from '@angular/material/button';
+import {MatIcon} from '@angular/material/icon';
+import {ChatService} from '../../../core/services/chat.service';
+import {ChatDragConstraintDirective} from '../../directives/chat-drag-constraint.directive';
+import {CloseOnEscapeDirective} from '../../directives/close-on-escape.directive';
+import {Store} from '@ngrx/store';
+import {AppState} from '../../../core/models/app.state';
 import {
   selectChatUser,
   selectUpdateUserStatus,
 } from '../../../store/user/selectors/user.selectors';
-import { MatFormField, MatLabel } from '@angular/material/input';
-import { MatOption, MatSelect } from '@angular/material/select';
-import { NgClass } from '@angular/common';
-import { CHAT_STATUS_CONFIG, ChatStatus, Message, NewMention, OnlineUser } from '@knigolub/shared';
+import {MatFormField, MatLabel} from '@angular/material/input';
+import {MatOption, MatSelect} from '@angular/material/select';
+import {NgClass} from '@angular/common';
+import {CHAT_STATUS_CONFIG, ChatStatus, Message, NewMention, OnlineUser} from '@knigolub/shared';
 import {
   resetUserUpdateStatus,
   updateUserChatStatus,
 } from '../../../store/user/actions/user.actions';
-import { filter } from 'rxjs';
+import {filter} from 'rxjs';
 import {
   RELATIVE_DAY_LABELS,
   ICONS,
@@ -38,14 +39,14 @@ import {
   OPERATION_STATUS,
   UpdateUserStatus,
 } from '../../../core/constants/const';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { EmojiComponent } from '../emoji-picker/emoji.component';
-import { InsertAtCursorDirective } from '../../directives/insert-at-cursor.directive';
-import { Emoji } from '@nicematic/emoji-picker';
-import { MessageCreateDto } from '../../../core/types/message-create.dto';
-import { form, FormField, minLength, required, validate } from '@angular/forms/signals';
-import { messageValidator } from '../../validators/message.validator';
-import { FormsModule } from '@angular/forms';
+import {takeUntilDestroyed} from '@angular/core/rxjs-interop';
+import {EmojiComponent} from '../emoji-picker/emoji.component';
+import {InsertAtCursorDirective} from '../../directives/insert-at-cursor.directive';
+import {Emoji} from '@nicematic/emoji-picker';
+import {MessageCreateDto} from '../../../core/types/message-create.dto';
+import {form, FormField, minLength, required, validate} from '@angular/forms/signals';
+import {messageValidator} from '../../validators/message.validator';
+import {FormsModule} from '@angular/forms';
 import {
   selectMessages,
   selectMessageStatus,
@@ -55,19 +56,19 @@ import {
   resetMessageStatus,
   updateMessage,
 } from '../../../store/message/actions/message.actions';
-import { MessageCardComponent } from '../message-card/message-card.component';
-import { ChatScrollBottomDirective } from '../../directives/chat-scroll-bottom.directive';
+import {MessageCardComponent} from '../message-card/message-card.component';
+import {ChatScrollBottomDirective} from '../../directives/chat-scroll-bottom.directive';
 import {
   selectUsersOnline,
   selectUsersOnlineTotal,
 } from '../../../store/online-user/selectors/online-user.selectors';
-import { OnlineUserComponent } from '../online-user/online-user.component';
-import { isTagInText } from '../../../core/utils/tag.utils';
-import { MessagePanelState } from '../../../core/types/message-panel-state.type';
-import { MessagePanelMode } from '../../../core/types/message-panel-mode.type';
-import { ChatScrollToMessageDirective } from './chat-scroll-to-message.directive';
-import { format, isSameDay, isToday, isYesterday } from 'date-fns';
-import { ru } from 'date-fns/locale';
+import {OnlineUserComponent} from '../online-user/online-user.component';
+import {isTagInText} from '../../../core/utils/tag.utils';
+import {MessagePanelState} from '../../../core/types/message-panel-state.type';
+import {MessagePanelMode} from '../../../core/types/message-panel-mode.type';
+import {ChatScrollToMessageDirective} from './chat-scroll-to-message.directive';
+import {format, isSameDay, isToday, isYesterday} from 'date-fns';
+import {ru} from 'date-fns/locale';
 
 @Component({
   selector: 'app-chat',
@@ -103,7 +104,7 @@ export class ChatComponent implements OnInit {
   private readonly insertAtCursorDirective = viewChild.required(InsertAtCursorDirective);
   private readonly chatScrollDirective = viewChild.required(ChatScrollBottomDirective);
   private readonly chatScrollToMessageDirective = viewChild.required(ChatScrollToMessageDirective);
-  private readonly messageModel = signal<MessageCreateDto>({ text: '' });
+  private readonly messageModel = signal<MessageCreateDto>({text: ''});
 
   protected readonly CHAT_STATUS_CONFIG = CHAT_STATUS_CONFIG;
   protected readonly showScrollButton = computed(() => !this.chatScrollDirective().isNearBottom());
@@ -142,13 +143,18 @@ export class ChatComponent implements OnInit {
   public usersOnlineTotal = this.store.selectSignal(selectUsersOnlineTotal);
   public usersOnline = this.store.selectSignal(selectUsersOnline);
   public mentions: NewMention[] = [];
-  public isSidebarOpen = signal<boolean>(true);
+  public isSidebarOpen = signal<boolean>(this.chatService.getSidebarState());
+  public isFirstOpen = signal<boolean>(true);
 
   public messageForm = form(this.messageModel, (fieldPath) => {
-    required(fieldPath.text, { message: MESSAGE_ERRORS_MESSAGES.message.required });
-    minLength(fieldPath.text, 1, { message: MESSAGE_ERRORS_MESSAGES.message.minLength });
+    required(fieldPath.text, {message: MESSAGE_ERRORS_MESSAGES.message.required});
+    minLength(fieldPath.text, 1, {message: MESSAGE_ERRORS_MESSAGES.message.minLength});
     validate(fieldPath.text, (ctx) => messageValidator(ctx.value()));
   });
+
+  constructor() {
+    afterNextRender(() => this.isFirstOpen.set(false));
+  }
 
   ngOnInit(): void {
     this.store
@@ -170,7 +176,7 @@ export class ChatComponent implements OnInit {
         ),
       )
       .subscribe(() => {
-        this.messageForm().reset({ text: '' });
+        this.messageForm().reset({text: ''});
         this.store.dispatch(resetMessageStatus());
       });
   }
@@ -252,7 +258,7 @@ export class ChatComponent implements OnInit {
     } else if (isToday(date)) {
       return RELATIVE_DAY_LABELS.TODAY;
     }
-    return format(date, 'dd MMMM yyyy', { locale: ru });
+    return format(date, 'dd MMMM yyyy', {locale: ru});
   }
 
   public closeChat(): void {
@@ -260,7 +266,7 @@ export class ChatComponent implements OnInit {
   }
 
   public selectChatStatus(status: ChatStatus): void {
-    this.store.dispatch(updateUserChatStatus({ chatStatus: status }));
+    this.store.dispatch(updateUserChatStatus({chatStatus: status}));
   }
 
   public onEmojiSelected(emoji: Emoji) {
@@ -273,12 +279,12 @@ export class ChatComponent implements OnInit {
 
   public onSubmit() {
     if (this.messageForm().valid()) {
-      const { text } = this.messageForm().value();
+      const {text} = this.messageForm().value();
       this.mentions = this.resolveMentions(text);
       const message = this.messageToEdit();
       if (message) {
         this.store.dispatch(
-          updateMessage({ messageId: message.id, input: { text, mentions: this.mentions } }),
+          updateMessage({messageId: message.id, input: {text, mentions: this.mentions}}),
         );
       } else {
         this.store.dispatch(
@@ -299,7 +305,7 @@ export class ChatComponent implements OnInit {
     const tag = `@${user.name}`;
     if (!isTagInText(tag, text)) {
       if (!this.mentions.some((mention) => mention.userId === user.id)) {
-        this.mentions.push({ userId: user.id, tag });
+        this.mentions.push({userId: user.id, tag});
       }
     }
     this.insertAtCursorDirective().insert(tag);
@@ -307,5 +313,6 @@ export class ChatComponent implements OnInit {
 
   protected toggleSidebar(): void {
     this.isSidebarOpen.set(!this.isSidebarOpen());
+    this.chatService.setSidebarState(this.isSidebarOpen());
   }
 }

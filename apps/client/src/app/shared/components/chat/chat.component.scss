@@ -300,6 +300,10 @@
     &--folded {
       grid-template-columns: 85px minmax(0, 1fr);
     }
+
+    &--no-transition {
+      transition: none;
+    }
   }
 
   &__sidebar {
@@ -344,6 +348,10 @@
 
       &--rotate {
         transform: rotate(180deg);
+      }
+
+      &--no-transition {
+        transition: none;
       }
 
       &:hover {
