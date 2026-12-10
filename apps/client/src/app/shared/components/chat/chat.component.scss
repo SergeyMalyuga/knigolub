@@ -54,20 +54,17 @@
 
       .mat-mdc-text-field-wrapper {
         padding: 0 rem(10);
-        transition:
-          border-color 0.3s ease-in-out,
-          box-shadow 0.3s ease-in-out;
+        transition: border-color 0.3s ease-in-out,
+        box-shadow 0.3s ease-in-out;
 
         &:hover {
-          box-shadow:
-            0 0 15px 3px variables.$old-lace,
-            0 0 15px 5px variables.$deep-earth;
+          box-shadow: 0 0 15px 3px variables.$old-lace,
+          0 0 15px 5px variables.$deep-earth;
         }
 
         &:focus-within {
-          box-shadow:
-            0 0 15px 3px variables.$old-lace,
-            0 0 15px 5px variables.$deep-earth;
+          box-shadow: 0 0 15px 3px variables.$old-lace,
+          0 0 15px 5px variables.$deep-earth;
         }
       }
 
@@ -117,12 +114,12 @@
 
       // Цвет текста label hover
       .mdc-text-field--outlined:not(.mdc-text-field--disabled, .mdc-text-field--focused):hover
-        .mdc-floating-label {
+      .mdc-floating-label {
         color: variables.$mint-green;
       }
 
       .mdc-text-field--outlined:not(.mdc-text-field--disabled).mdc-text-field--focused
-        .mdc-floating-label {
+      .mdc-floating-label {
         color: variables.$mint-green;
       }
 
@@ -174,12 +171,12 @@
 
       // Цвет текста label hover
       .mdc-text-field--outlined:not(.mdc-text-field--disabled, .mdc-text-field--focused):hover
-        .mdc-floating-label {
+      .mdc-floating-label {
         color: variables.$mint-green;
       }
 
       .mdc-text-field--outlined:not(.mdc-text-field--disabled).mdc-text-field--focused
-        .mdc-floating-label {
+      .mdc-floating-label {
         color: variables.$mint-green;
       }
 
@@ -231,12 +228,12 @@
 
       // Цвет текста label hover
       .mdc-text-field--outlined:not(.mdc-text-field--disabled, .mdc-text-field--focused):hover
-        .mdc-floating-label {
+      .mdc-floating-label {
         color: variables.$mint-green;
       }
 
       .mdc-text-field--outlined:not(.mdc-text-field--disabled).mdc-text-field--focused
-        .mdc-floating-label {
+      .mdc-floating-label {
         color: variables.$mint-green;
       }
 
@@ -267,6 +264,7 @@
 
 .chat {
   width: 100%;
+  height: 100%;
   pointer-events: auto;
 
   &__header {
@@ -287,8 +285,9 @@
   &__content {
     display: grid;
     grid-template-columns: 240px minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
     width: 100%;
-    height: 650px;
+    height: calc(100% - 60px);
     border-bottom-left-radius: 20px;
     border-bottom-right-radius: 20px;
     background-color: color.scale(variables.$walnut-brown, $alpha: -5%);
@@ -320,11 +319,6 @@
         margin-left: auto;
       }
 
-      .chat__members {
-        max-height: 505px;
-        overflow: clip;
-      }
-
       .chat__members-title {
         display: none;
       }
@@ -345,9 +339,8 @@
       height: 52px;
       cursor: pointer;
       color: variables.$caramel;
-      transition:
-        color 0.3s ease,
-        transform 0.3s ease;
+      transition: color 0.3s ease,
+      transform 0.3s ease;
 
       &--rotate {
         transform: rotate(180deg);
@@ -429,12 +422,10 @@
     display: flex;
     flex-direction: column;
     gap: 4px;
-    max-height: 345px;
     flex-grow: 1;
     scrollbar-width: thin;
     overflow: hidden auto;
     scrollbar-color: variables.$camel transparent;
-    transition: max-height 10s ease;
 
     &-empty {
       flex-grow: 1;
@@ -485,6 +476,8 @@
     flex-direction: column;
     justify-content: space-between;
     padding-left: rem(16);
+    min-height: 0;
+    height: 100%;
   }
 
   &__messages {
@@ -492,7 +485,8 @@
     flex-direction: column;
     flex-grow: 1;
     width: 100%;
-    max-height: 545px;
+    min-height: 0;
+    height: 100%;
     overflow-y: auto;
     scrollbar-width: thin;
     scrollbar-color: variables.$camel transparent;
@@ -527,6 +521,7 @@
 
     &-wrapper {
       position: relative;
+      height: calc(100% - 56px);
     }
   }
 
@@ -546,10 +541,9 @@
       padding: rem(8) rem(12);
       border: 1px solid variables.$wheat;
       border-radius: 15px;
-      transition:
-        border-color 0.3s ease-in-out,
-        box-shadow 0.3s ease-in-out,
-        border-radius 0.3s ease;
+      transition: border-color 0.3s ease-in-out,
+      box-shadow 0.3s ease-in-out,
+      border-radius 0.3s ease;
 
       &--radius-bottom {
         border-top-left-radius: 0;
@@ -558,17 +552,15 @@
 
       &:hover {
         border-color: variables.$caramel;
-        box-shadow:
-          0 0 15px 3px variables.$old-lace,
-          0 0 15px 5px variables.$deep-earth;
+        box-shadow: 0 0 15px 3px variables.$old-lace,
+        0 0 15px 5px variables.$deep-earth;
       }
 
       &:focus-within {
         outline: 2px solid variables.$walnut-brown;
         outline-offset: -1px;
-        box-shadow:
-          0 0 15px 3px variables.$old-lace,
-          0 0 15px 5px variables.$deep-earth;
+        box-shadow: 0 0 15px 3px variables.$old-lace,
+        0 0 15px 5px variables.$deep-earth;
       }
     }
 
@@ -632,11 +624,10 @@
     border-bottom: none;
     border-radius: 15px;
     visibility: hidden;
-    transition:
-      transform 0.3s ease,
-      opacity 0.3s ease,
-      border-radius 0.3s ease,
-      visibility 0s ease 0.3s;
+    transition: transform 0.3s ease,
+    opacity 0.3s ease,
+    border-radius 0.3s ease,
+    visibility 0s ease 0.3s;
     opacity: 0;
     color: variables.$coffee-bean;
     z-index: -1;

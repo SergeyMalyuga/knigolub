@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
+import {ChangeDetectionStrategy, Component, computed, Input, input, output} from '@angular/core';
 import { CHAT_STATUS_CONFIG, OnlineUser } from '@knigolub/shared';
 import { interval, map, startWith } from 'rxjs';
 import { toSignal } from '@angular/core/rxjs-interop';
@@ -14,6 +14,8 @@ import { ru } from 'date-fns/locale';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class OnlineUserComponent {
+  @Input({ required: true }) isFullView!: boolean;
+
   readonly onlineUser = input.required<OnlineUser>();
   readonly mentionRequested = output<OnlineUser>();
 

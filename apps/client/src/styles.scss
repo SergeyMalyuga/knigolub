@@ -305,6 +305,7 @@ body {
 .chat-overlay {
   &.cdk-overlay-pane {
     max-width: 900px;
+    height: 720px;
     width: 100%;
     pointer-events: none;
   }
