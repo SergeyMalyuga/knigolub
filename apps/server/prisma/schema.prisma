@@ -36,16 +36,17 @@ model Book {
 }
 
 model User {
-  id         String    @id @default(uuid())
-  username   String    @unique @db.VarChar(30)
-  email      String    @unique @db.VarChar(255)
-  password   String    @db.VarChar(255)
-  avatarUrl  String    @map("avatar_url") @db.VarChar(500)
-  firstName  String?   @map("first_name") @db.VarChar(50)
-  lastName   String?   @map("last_name") @db.VarChar(50)
-  bio        String?   @db.Text
-  birthday   DateTime?
-  chatStatus String    @default("offline") @map("chat_status")
+  id                String    @id @default(uuid())
+  username          String    @unique @db.VarChar(30)
+  email             String    @unique @db.VarChar(255)
+  password          String    @db.VarChar(255)
+  avatarUrl         String    @map("avatar_url") @db.VarChar(500)
+  firstName         String?   @map("first_name") @db.VarChar(50)
+  lastName          String?   @map("last_name") @db.VarChar(50)
+  bio               String?   @db.Text
+  birthday          DateTime?
+  chatStatus        String    @default("offline") @map("chat_status")
+  lastReadMessageId String?
 
   // Метаданные
   createdAt DateTime @default(now()) @map("created_at")
@@ -56,11 +57,12 @@ model User {
   role     Role    @default(USER)
 
   //Связи
-  favorites   Favorite[]
-  clubReviews ClubReview[]
-  bookReviews BookReview[]
-  messages    Message[]
-  mentions    Mention[]
+  favorites       Favorite[]
+  clubReviews     ClubReview[]
+  bookReviews     BookReview[]
+  messages        Message[]    @relation("UserMessages")
+  mentions        Mention[]
+  lastReadMessage Message?     @relation(name: "UserLastRead", fields: [lastReadMessageId], references: [id])
 
   @@map("users")
 }
@@ -115,9 +117,10 @@ model Message {
   mentions  Mention[]
   replyToId String?   @map("reply_to_id")
 
-  user    User      @relation(fields: [userId], references: [id], onDelete: Cascade)
-  replyTo Message?  @relation(name: "MessageReplies", fields: [replyToId], references: [id], onDelete: SetNull)
-  replies Message[] @relation("MessageReplies")
+  user            User      @relation(name: "UserMessages", fields: [userId], references: [id], onDelete: Cascade)
+  replyTo         Message?  @relation(name: "MessageReplies", fields: [replyToId], references: [id], onDelete: SetNull)
+  replies         Message[] @relation("MessageReplies")
+  lastReadByUsers User[]    @relation("UserLastRead")
 
   @@index([userId])
   @@index([replyToId])
