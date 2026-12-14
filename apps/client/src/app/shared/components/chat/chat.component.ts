@@ -19,7 +19,7 @@ import {CloseOnEscapeDirective} from '../../directives/close-on-escape.directive
 import {Store} from '@ngrx/store';
 import {AppState} from '../../../core/models/app.state';
 import {
-  selectChatUser,
+  selectChatUser, selectLastReadMessage,
   selectUpdateUserStatus,
 } from '../../../store/user/selectors/user.selectors';
 import {MatFormField, MatLabel} from '@angular/material/input';
@@ -109,6 +109,7 @@ export class ChatComponent implements OnInit {
   protected readonly CHAT_STATUS_CONFIG = CHAT_STATUS_CONFIG;
   protected readonly showScrollButton = computed(() => !this.chatScrollDirective().isNearBottom());
   protected readonly ICONS = ICONS;
+  protected readonly lastReadMessage = this.store.selectSignal(selectLastReadMessage);
 
   protected messageToEdit = signal<Message | null>(null);
   protected messageReplyTo = signal<Message | null>(null);
@@ -129,12 +130,20 @@ export class ChatComponent implements OnInit {
 
   protected readonly messagesWithMeta = computed(() => {
     const messages = this.messages();
-    return messages.map((message, index) => ({
-      message,
-      showHeader: this.shouldShowHeader(index, messages),
-      showDateSeparator: !this.isSameDay(index, messages),
-      isConsecutive: this.isSameAuthor(index, messages),
-    }));
+    const lastReadCreatedAt = this.lastReadMessage()?.createdAt;
+
+    const boundary = lastReadCreatedAt ? new Date(lastReadCreatedAt) : null;
+
+    return messages.map((message, index) => {
+      const messageDate = new Date(message.createdAt);
+      return {
+        message,
+        showHeader: this.shouldShowHeader(index, messages),
+        showDateSeparator: !this.isSameDay(index, messages),
+        isConsecutive: this.isSameAuthor(index, messages),
+        isUnread: boundary === null || messageDate > boundary
+      }
+    });
   });
 
   public user = this.store.selectSignal(selectChatUser);

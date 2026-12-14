@@ -98,6 +98,7 @@
                 'chat__messages-item--consecutive': item.isConsecutive,
               }"
               [attr.data-message-id]="item.message.id"
+              [attr.data-unread]="item.isUnread ? 'true' : null"
             >
               <app-message-card
                 [message]="item.message"
