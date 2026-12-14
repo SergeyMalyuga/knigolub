@@ -8,9 +8,12 @@
   <div class="chat__content"
        [class.chat__content--folded]="!isSidebarOpen()"
        [class.chat__content--no-transition]="isFirstOpen()">
-    <div class="chat__sidebar" [class.chat__sidebar--folded]="!isSidebarOpen()">
+    <div id="chat-sidebar" class="chat__sidebar" [class.chat__sidebar--folded]="!isSidebarOpen()">
       <button
         class="chat__sidebar-toggle"
+        aria-controls="chat-sidebar"
+        [attr.aria-expanded]="isSidebarOpen()"
+        aria-label="Боковая панель участников"
         [class.chat__sidebar-toggle--rotate]="!isSidebarOpen()"
         [class.chat__sidebar-toggle--no-transition]="isFirstOpen()"
         type="button"
