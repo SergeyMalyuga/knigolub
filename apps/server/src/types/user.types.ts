@@ -1,4 +1,5 @@
 import type { Prisma } from "../../generated/prisma/client";
+import type { USER_SELECT } from "../selects/user.selects";
 
 export type PrismaOnlineUser = Prisma.UserGetPayload<{
   select: {
@@ -7,4 +8,8 @@ export type PrismaOnlineUser = Prisma.UserGetPayload<{
     avatarUrl: true;
     chatStatus: true;
   };
+}>;
+
+export type PrismaUser = Prisma.UserGetPayload<{
+  select: typeof USER_SELECT;
 }>;

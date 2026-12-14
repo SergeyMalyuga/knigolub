@@ -1,7 +1,7 @@
-import {createFeatureSelector, createSelector} from '@ngrx/store';
-import {AppState} from '../../../core/models/app.state';
-import {UserEdit} from '../../../core/models/user-edit.model';
-import {CHAT_STATUS_CONFIG} from '@knigolub/shared';
+import { createFeatureSelector, createSelector } from '@ngrx/store';
+import { AppState } from '../../../core/models/app.state';
+import { UserEdit } from '../../../core/models/user-edit.model';
+import { CHAT_STATUS_CONFIG } from '@knigolub/shared';
 
 const selectUserState = createFeatureSelector<AppState['user']>('user');
 
@@ -51,5 +51,5 @@ export const selectUserId = createSelector(selectUserState, (state) => state.use
 
 export const selectLastReadMessage = createSelector(
   selectUserState,
-  state => state.user?.lastReadMessage
-)
+  (state) => state.user?.lastReadMessage,
+);

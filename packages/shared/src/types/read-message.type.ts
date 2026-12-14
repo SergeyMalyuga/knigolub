@@ -1,4 +1,4 @@
 export interface ReadMessage {
-    id: string;
-    createdAt: Date;
+  id: string;
+  createdAt: Date;
 }

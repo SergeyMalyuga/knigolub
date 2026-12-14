@@ -1,4 +1,4 @@
 export interface UpdateLastReadMessageInput {
-    messageId: string;
-    userId: string;
+  messageId: string;
+  userId: string;
 }

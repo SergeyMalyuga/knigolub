@@ -1,7 +1,7 @@
-import {inject, Injectable, signal} from '@angular/core';
-import {Overlay} from '@angular/cdk/overlay';
-import {ComponentPortal} from '@angular/cdk/portal';
-import {ChatComponent} from '../../shared/components/chat/chat.component';
+import { inject, Injectable, signal } from '@angular/core';
+import { Overlay } from '@angular/cdk/overlay';
+import { ComponentPortal } from '@angular/cdk/portal';
+import { ChatComponent } from '../../shared/components/chat/chat.component';
 
 @Injectable({
   providedIn: 'root',

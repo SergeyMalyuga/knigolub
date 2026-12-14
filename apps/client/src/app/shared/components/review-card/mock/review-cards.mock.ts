@@ -19,6 +19,7 @@ export const REVIEW_CARDS_MOCK: ReviewCard[] = [
       registrationAt: new Date(),
       reviews: 34,
       chatStatus: CHAT_STATUS_CONFIG.OFFLINE.value,
+      lastReadMessage: null,
     },
   },
   {
@@ -37,6 +38,7 @@ export const REVIEW_CARDS_MOCK: ReviewCard[] = [
       registrationAt: new Date(),
       reviews: 71,
       chatStatus: CHAT_STATUS_CONFIG.OFFLINE.value,
+      lastReadMessage: null,
     },
   },
   {
@@ -55,6 +57,7 @@ export const REVIEW_CARDS_MOCK: ReviewCard[] = [
       registrationAt: new Date(),
       reviews: 52,
       chatStatus: CHAT_STATUS_CONFIG.OFFLINE.value,
+      lastReadMessage: null,
     },
   },
 ];

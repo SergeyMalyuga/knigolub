@@ -5,9 +5,11 @@
       <mat-icon>close</mat-icon>
     </button>
   </header>
-  <div class="chat__content"
-       [class.chat__content--folded]="!isSidebarOpen()"
-       [class.chat__content--no-transition]="isFirstOpen()">
+  <div
+    class="chat__content"
+    [class.chat__content--folded]="!isSidebarOpen()"
+    [class.chat__content--no-transition]="isFirstOpen()"
+  >
     <div id="chat-sidebar" class="chat__sidebar" [class.chat__sidebar--folded]="!isSidebarOpen()">
       <button
         class="chat__sidebar-toggle"
@@ -20,7 +22,7 @@
         (click)="toggleSidebar()"
       >
         <svg width="52" height="52">
-          <use href="/assets/images/vector/chat-arrow.svg#chat-arrow"/>
+          <use href="/assets/images/vector/chat-arrow.svg#chat-arrow" />
         </svg>
       </button>
       <div class="chat__user-info" [class.chat__user-info--hidden]="!isSidebarOpen()">
@@ -73,10 +75,12 @@
       @if (usersOnlineTotal() > 0) {
         <ul class="chat__members" aria-label="Онлайн участники">
           @for (user of usersOnline(); track user.id) {
-            <li app-online-user
-                [onlineUser]="user"
-                [isFullView]="isSidebarOpen()"
-                (mentionRequested)="mentionUser($event)"></li>
+            <li
+              app-online-user
+              [onlineUser]="user"
+              [isFullView]="isSidebarOpen()"
+              (mentionRequested)="mentionUser($event)"
+            ></li>
           }
         </ul>
       } @else {
@@ -149,7 +153,7 @@
             </button>
           </div>
           <label for="chat-message" class="visually-hidden">Текст сообщения</label>
-          <app-emoji-picker (emojiSelected)="onEmojiSelected($event)"/>
+          <app-emoji-picker (emojiSelected)="onEmojiSelected($event)" />
           <textarea
             id="chat-message"
             [formField]="messageForm.text"
@@ -165,7 +169,7 @@
             [disabled]="messageForm().invalid()"
           >
             <svg width="32" height="32" aria-hidden="true">
-              <use href="/assets/images/vector/send.svg#send"/>
+              <use href="/assets/images/vector/send.svg#send" />
             </svg>
           </button>
         </div>
