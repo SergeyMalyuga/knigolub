@@ -10,7 +10,7 @@ import { AuthError } from "../errors/auth.error";
 import { NotFoundError } from "../errors/not-found.error";
 import {
   updateChatStatus,
-  updateLastReadMessageIdParams,
+  updateLastReadMessageIdQuery,
 } from "../schemas/user.schema";
 import type { AuthRequest } from "../types/auth-request.type";
 import { chatGateway } from "../services/chat-gateway.service";
@@ -270,7 +270,7 @@ export class UserController {
     const userId = req.user.id;
 
     try {
-      const parsed = updateLastReadMessageIdParams.safeParse(req.params);
+      const parsed = updateLastReadMessageIdQuery.safeParse(req.body);
 
       if (!parsed.success) {
         return next(parsed.error);

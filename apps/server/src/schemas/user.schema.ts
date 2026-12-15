@@ -9,6 +9,6 @@ export const updateChatStatus = z.object({
   }),
 });
 
-export const updateLastReadMessageIdParams = z.object({
+export const updateLastReadMessageIdQuery = z.object({
   id: z.string(),
 });
