@@ -89,7 +89,11 @@
     </div>
     <div class="chat__main">
       <div class="chat__messages-wrapper">
-        <ul class="chat__messages" appChatScrollBottom appChatScrollToMessage>
+        <ul class="chat__messages"
+            appChatScrollBottom
+            appChatScrollToMessage
+            appSectionObserver
+            (messageSeen)="updateLastReadMessage($event)">
           @for (item of messagesWithMeta(); track item.message.id) {
             @if (item.showDateSeparator) {
               <li role="separator" class="chat__messages-separator">
@@ -97,6 +101,7 @@
               </li>
             }
             <li
+              appUnreadObservable
               [ngClass]="{
                 'chat__messages-item': true,
                 'chat__messages-item--consecutive': item.isConsecutive,
@@ -119,7 +124,11 @@
           }
         </ul>
         @if (showScrollButton()) {
-          <button class="chat__button-scroll" type="button" (click)="scrollDown()" matIconButton>
+          <button class="chat__button-scroll"
+                  [matBadge]="unreadMessagesTotal()"
+                  [matBadgeHidden]="unreadMessagesTotal() === 0"
+                  type="button"
+                  (click)="scrollDown()" matIconButton>
             <mat-icon [svgIcon]="ICONS.DOWN.name"></mat-icon>
           </button>
         }

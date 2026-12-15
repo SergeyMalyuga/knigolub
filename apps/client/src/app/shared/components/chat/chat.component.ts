@@ -21,7 +21,7 @@ import { AppState } from '../../../core/models/app.state';
 import {
   selectChatUser,
   selectLastReadMessage,
-  selectUpdateUserStatus,
+  selectUpdateUserStatus, selectUserId,
 } from '../../../store/user/selectors/user.selectors';
 import { MatFormField, MatLabel } from '@angular/material/input';
 import { MatOption, MatSelect } from '@angular/material/select';
@@ -29,7 +29,7 @@ import { NgClass } from '@angular/common';
 import { CHAT_STATUS_CONFIG, ChatStatus, Message, NewMention, OnlineUser } from '@knigolub/shared';
 import {
   resetUserUpdateStatus,
-  updateUserChatStatus,
+  updateUserChatStatus, updateUserLastReadMessage,
 } from '../../../store/user/actions/user.actions';
 import { filter } from 'rxjs';
 import {
@@ -70,6 +70,10 @@ import { MessagePanelMode } from '../../../core/types/message-panel-mode.type';
 import { ChatScrollToMessageDirective } from './chat-scroll-to-message.directive';
 import { format, isSameDay, isToday, isYesterday } from 'date-fns';
 import { ru } from 'date-fns/locale';
+import {SectionObserverDirective} from '../../directives/section-observer.directive';
+import {UnreadObservableDirective} from '../../directives/unread-observable.directive';
+import {MatBadge} from '@angular/material/badge';
+import {selectUnreadMessagesTotal} from '../../../store/shared/selectors/unread.selectors';
 
 @Component({
   selector: 'app-chat',
@@ -93,6 +97,9 @@ import { ru } from 'date-fns/locale';
     ChatScrollBottomDirective,
     OnlineUserComponent,
     ChatScrollToMessageDirective,
+    SectionObserverDirective,
+    UnreadObservableDirective,
+    MatBadge,
   ],
   templateUrl: './chat.component.html',
   styleUrl: './chat.component.scss',
@@ -111,6 +118,7 @@ export class ChatComponent implements OnInit {
   protected readonly showScrollButton = computed(() => !this.chatScrollDirective().isNearBottom());
   protected readonly ICONS = ICONS;
   protected readonly lastReadMessage = this.store.selectSignal(selectLastReadMessage);
+  protected readonly userId = this.store.selectSignal(selectUserId);
 
   protected messageToEdit = signal<Message | null>(null);
   protected messageReplyTo = signal<Message | null>(null);
@@ -128,6 +136,8 @@ export class ChatComponent implements OnInit {
       ? this.messageToEdit()?.text
       : this.messageReplyTo()?.text;
   });
+
+  protected unreadMessagesTotal = this.store.selectSignal(selectUnreadMessagesTotal);
 
   protected readonly messagesWithMeta = computed(() => {
     const messages = this.messages();
@@ -324,5 +334,9 @@ export class ChatComponent implements OnInit {
   protected toggleSidebar(): void {
     this.isSidebarOpen.set(!this.isSidebarOpen());
     this.chatService.setSidebarState(this.isSidebarOpen());
+  }
+
+  protected updateLastReadMessage(messageId: string): void {
+    this.store.dispatch(updateUserLastReadMessage({messageId}))
   }
 }
