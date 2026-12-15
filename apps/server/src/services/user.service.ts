@@ -340,9 +340,13 @@ export class UserService {
       },
     });
 
+    if (!response.lastReadMessageId || !response.lastReadMessage) {
+      throw new Error('Не удалось обновить границу прочтения: связь с сообщением не установлена');
+    }
+
     return {
       lastReadMessageId: response.lastReadMessageId,
-      createdAt: response.lastReadMessage?.createdAt ?? null,
+      createdAt: response.lastReadMessage.createdAt,
     };
   }
 }
