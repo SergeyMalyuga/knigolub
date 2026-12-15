@@ -1,15 +1,15 @@
-import { createAction, props } from '@ngrx/store';
+import {createAction, props} from '@ngrx/store';
 import {
   AvatarResponse,
   ChatStatus,
   ChatStatusResponse,
   Credential,
   ErrorResponse,
-  NewUser,
+  NewUser, UpdateLastReadMessageResponse,
   User,
   UserDto,
 } from '@knigolub/shared';
-import { updateUserDto } from '../../../core/models/update-user.dto';
+import {updateUserDto} from '../../../core/models/update-user.dto';
 
 export const registerUser = createAction(
   '[Auth Component] Register User',
@@ -82,5 +82,12 @@ export const updateUserChatStatusFailure = createAction(
   '[User Effects] Update User ChatStatus Failure',
   props<{ error: ErrorResponse }>(),
 );
+
+export const updateUserLastReadMessage = createAction(
+  '[Chat Component] Update Last Read Message', props<{ messageId: string }>());
+export const updateUserLastReadMessageSuccess = createAction(
+  '[Chat Component] Update Last Read Message Success', props<{ response: UpdateLastReadMessageResponse }>());
+export const updateUserLastReadMessageFailure = createAction(
+  '[Chat Component] Update Last Read Message Failure', props<{ error: ErrorResponse }>());
 
 export const resetUserUpdateStatus = createAction('[User] Reset User Update Status');
