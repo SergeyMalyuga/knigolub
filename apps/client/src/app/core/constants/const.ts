@@ -13,6 +13,7 @@ export enum APIRoute {
   USER_REGISTER = 'users/register',
   USER_LOGIN = 'users/login',
   USER_AVATAR = 'users/avatar',
+  USER_LAST_READ_MESSAGE = 'users/me/last-read-message',
   USER_CHAT_STATUS = 'users/me/chat-status',
   PROFILE = 'users/profile',
   FAVORITES_TOGGLE = 'favorites/toggle',
@@ -113,6 +114,7 @@ export enum FileType {
 export const UpdateUserStatus = {
   IDLE: 'idle',
   LOADING: 'loading',
+  UPDATING: 'updating',
   SUCCESS: 'success',
   ERROR: 'error',
 } as const;
