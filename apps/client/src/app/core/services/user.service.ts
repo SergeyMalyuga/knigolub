@@ -1,17 +1,18 @@
-import {inject, Injectable} from '@angular/core';
-import {HttpClient} from '@angular/common/http';
-import {Observable} from 'rxjs';
+import { inject, Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
 import {
   AvatarResponse,
   ChatStatus,
   ChatStatusResponse,
   Credential,
-  NewUser, UpdateLastReadMessageResponse,
+  NewUser,
+  UpdateLastReadMessageResponse,
   User,
   UserDto,
 } from '@knigolub/shared';
-import {APIRoute, BASE_URL} from '../constants/const';
-import {updateUserDto} from '../models/update-user.dto';
+import { APIRoute, BASE_URL } from '../constants/const';
+import { updateUserDto } from '../models/update-user.dto';
 
 @Injectable({
   providedIn: 'root',
@@ -88,6 +89,9 @@ export class UserService {
    * @returns Observable с ответом, содержащим эффективное значение границы.
    */
   public updateLastReadMessage(messageId: string): Observable<UpdateLastReadMessageResponse> {
-    return this.http.patch<UpdateLastReadMessageResponse>(`${BASE_URL}/${APIRoute.USER_LAST_READ_MESSAGE}`, {id: messageId})
+    return this.http.patch<UpdateLastReadMessageResponse>(
+      `${BASE_URL}/${APIRoute.USER_LAST_READ_MESSAGE}`,
+      { id: messageId },
+    );
   }
 }

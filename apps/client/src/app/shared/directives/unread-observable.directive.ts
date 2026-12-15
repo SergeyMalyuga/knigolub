@@ -1,5 +1,5 @@
-import {AfterViewInit, Directive, ElementRef, inject} from '@angular/core';
-import {SectionObserverDirective} from './section-observer.directive';
+import { AfterViewInit, Directive, ElementRef, inject } from '@angular/core';
+import { SectionObserverDirective } from './section-observer.directive';
 
 @Directive({
   selector: '[appUnreadObservable]',

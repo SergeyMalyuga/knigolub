@@ -3,8 +3,8 @@
     'chat-button': true,
     'chat-button--open': isOpen(),
   }"
-  [matBadge]="unreadMessagesTotal().length"
-  [matBadgeHidden]="unreadMessagesTotal().length === 0"
+  [matBadge]="unreadMessagesTotal()"
+  [matBadgeHidden]="unreadMessagesTotal() === 0"
   (click)="onOpenChat()"
   type="button"
   aria-label="Открыть чат"

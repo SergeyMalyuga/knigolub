@@ -21,7 +21,8 @@ import { AppState } from '../../../core/models/app.state';
 import {
   selectChatUser,
   selectLastReadMessage,
-  selectUpdateUserStatus, selectUserId,
+  selectUpdateUserStatus,
+  selectUserId,
 } from '../../../store/user/selectors/user.selectors';
 import { MatFormField, MatLabel } from '@angular/material/input';
 import { MatOption, MatSelect } from '@angular/material/select';
@@ -29,7 +30,8 @@ import { NgClass } from '@angular/common';
 import { CHAT_STATUS_CONFIG, ChatStatus, Message, NewMention, OnlineUser } from '@knigolub/shared';
 import {
   resetUserUpdateStatus,
-  updateUserChatStatus, updateUserLastReadMessage,
+  updateUserChatStatus,
+  updateUserLastReadMessage,
 } from '../../../store/user/actions/user.actions';
 import { filter } from 'rxjs';
 import {
@@ -70,10 +72,10 @@ import { MessagePanelMode } from '../../../core/types/message-panel-mode.type';
 import { ChatScrollToMessageDirective } from './chat-scroll-to-message.directive';
 import { format, isSameDay, isToday, isYesterday } from 'date-fns';
 import { ru } from 'date-fns/locale';
-import {SectionObserverDirective} from '../../directives/section-observer.directive';
-import {UnreadObservableDirective} from '../../directives/unread-observable.directive';
-import {MatBadge} from '@angular/material/badge';
-import {selectUnreadMessagesTotal} from '../../../store/shared/selectors/unread.selectors';
+import { SectionObserverDirective } from '../../directives/section-observer.directive';
+import { UnreadObservableDirective } from '../../directives/unread-observable.directive';
+import { MatBadge } from '@angular/material/badge';
+import { selectUnreadMessagesTotal } from '../../../store/shared/selectors/unread.selectors';
 
 @Component({
   selector: 'app-chat',
@@ -337,6 +339,6 @@ export class ChatComponent implements OnInit {
   }
 
   protected updateLastReadMessage(messageId: string): void {
-    this.store.dispatch(updateUserLastReadMessage({messageId}))
+    this.store.dispatch(updateUserLastReadMessage({ messageId }));
   }
 }

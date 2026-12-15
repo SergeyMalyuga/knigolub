@@ -1,7 +1,7 @@
-import {Directive, ElementRef, inject, OnDestroy, output} from '@angular/core';
+import { Directive, ElementRef, inject, OnDestroy, output } from '@angular/core';
 
 @Directive({
-  selector: '[appSectionObserver]'
+  selector: '[appSectionObserver]',
 })
 export class SectionObserverDirective implements OnDestroy {
   private readonly elementRef = inject<ElementRef<HTMLUListElement>>(ElementRef);
@@ -17,7 +17,7 @@ export class SectionObserverDirective implements OnDestroy {
   }
 
   private callback = (entries: IntersectionObserverEntry[]) => {
-    entries.forEach(entry => {
+    entries.forEach((entry) => {
       if (entry.isIntersecting && entry.intersectionRatio >= 0.7) {
         const messageId = entry.target.getAttribute('data-message-id');
         if (messageId) {
@@ -25,8 +25,8 @@ export class SectionObserverDirective implements OnDestroy {
           this.messageSeen.emit(messageId);
         }
       }
-    })
-  }
+    });
+  };
 
   public ngOnDestroy(): void {
     if (this.observer) {

@@ -6,6 +6,7 @@ import { Store } from '@ngrx/store';
 import { AppState } from '../../../core/models/app.state';
 import { selectMessages } from '../../../store/message/selectors/message.selectors';
 import { selectLastReadMessage, selectUserId } from '../../../store/user/selectors/user.selectors';
+import { selectUnreadMessagesTotal } from '../../../store/shared/selectors/unread.selectors';
 
 @Component({
   selector: 'app-chat-button',
@@ -21,15 +22,7 @@ export class ChatButtonComponent {
   private readonly lastReadMessage = this.store.selectSignal(selectLastReadMessage);
   private readonly userId = this.store.selectSignal(selectUserId);
 
-  protected unreadMessagesTotal = computed(() => {
-    const index = this.messages().findIndex((m) => m.id === this.lastReadMessage()?.id);
-    if (index > -1) {
-      return this.messages()
-        .slice(index + 1)
-        .filter((m) => m.author.id !== this.userId()); //TODO добавить вне окна времени
-    }
-    return [];
-  });
+  protected unreadMessagesTotal = this.store.selectSignal(selectUnreadMessagesTotal);
 
   public isOpen = this.chatService.isOpen;
 
