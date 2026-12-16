@@ -97,6 +97,11 @@
           (messageSeen)="updateLastReadMessage($event)"
         >
           @for (item of messagesWithMeta(); track item.message.id) {
+            @if (item.isFirstUnread) {
+              <li role="separator" class="chat__messages-separator">
+                <p>Непрочитанные сообщения</p>
+              </li>
+            }
             @if (item.showDateSeparator) {
               <li role="separator" class="chat__messages-separator">
                 <p>{{ displayedDay(item.message.createdAt) }}</p>
