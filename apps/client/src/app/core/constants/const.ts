@@ -227,3 +227,10 @@ export const RELATIVE_DAY_LABELS = {
   TODAY: 'Сегодня',
   YESTERDAY: 'Вчера',
 } as const;
+
+export const SCROLL_BEHAVIORS = {
+  SMOOTH: 'smooth',
+  AUTO: 'auto',
+} as const satisfies Record<string, ScrollBehavior>;
+
+export const SEPARATOR_HIDE_GRACE_MS = 5000;

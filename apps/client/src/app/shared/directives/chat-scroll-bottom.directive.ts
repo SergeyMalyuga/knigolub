@@ -6,11 +6,11 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import {Store} from '@ngrx/store';
-import {AppState} from '../../core/models/app.state';
-import {selectMessages} from '../../store/message/selectors/message.selectors';
-import {NEAR_BOTTOM_THRESHOLD, SCROLL_DEBOUNCE_MS} from '../../core/constants/const';
-import {selectUnreadMessagesTotal} from '../../store/shared/selectors/unread.selectors';
+import { Store } from '@ngrx/store';
+import { AppState } from '../../core/models/app.state';
+import { selectMessages } from '../../store/message/selectors/message.selectors';
+import { NEAR_BOTTOM_THRESHOLD, SCROLL_DEBOUNCE_MS } from '../../core/constants/const';
+import { selectUnreadMessagesTotal } from '../../store/shared/selectors/unread.selectors';
 
 @Directive({
   selector: '[appChatScrollBottom]',
@@ -76,6 +76,6 @@ export class ChatScrollBottomDirective {
 
   public scrollBottom(): void {
     const target = this.elementRef.nativeElement;
-    target.scrollTo({top: target.scrollHeight, behavior: 'smooth'});
+    target.scrollTo({ top: target.scrollHeight, behavior: 'smooth' });
   }
 }
