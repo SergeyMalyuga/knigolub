@@ -6,10 +6,11 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { Store } from '@ngrx/store';
-import { AppState } from '../../core/models/app.state';
-import { selectMessages } from '../../store/message/selectors/message.selectors';
-import { NEAR_BOTTOM_THRESHOLD, SCROLL_DEBOUNCE_MS } from '../../core/constants/const';
+import {Store} from '@ngrx/store';
+import {AppState} from '../../core/models/app.state';
+import {selectMessages} from '../../store/message/selectors/message.selectors';
+import {NEAR_BOTTOM_THRESHOLD, SCROLL_DEBOUNCE_MS} from '../../core/constants/const';
+import {selectUnreadMessagesTotal} from '../../store/shared/selectors/unread.selectors';
 
 @Directive({
   selector: '[appChatScrollBottom]',
@@ -19,6 +20,7 @@ export class ChatScrollBottomDirective {
   private readonly store = inject(Store<AppState>);
   private readonly destroyRef = inject(DestroyRef);
   private readonly messages = this.store.selectSignal(selectMessages);
+  private readonly unreadMessagesTotal = this.store.selectSignal(selectUnreadMessagesTotal);
 
   public isNearBottom = signal<boolean>(true);
   private scrollTimeout: ReturnType<typeof setTimeout> | null = null;
@@ -38,6 +40,12 @@ export class ChatScrollBottomDirective {
 
     afterRenderEffect(() => {
       this.messages();
+
+      if (this.isFirstRender && this.unreadMessagesTotal() > 0) {
+        this.isFirstRender = false;
+        this.isNearBottom.set(false);
+        return;
+      }
 
       if (this.isNearBottom()) {
         target.scrollTo({
@@ -68,6 +76,6 @@ export class ChatScrollBottomDirective {
 
   public scrollBottom(): void {
     const target = this.elementRef.nativeElement;
-    target.scrollTo({ top: target.scrollHeight, behavior: 'smooth' });
+    target.scrollTo({top: target.scrollHeight, behavior: 'smooth'});
   }
 }
