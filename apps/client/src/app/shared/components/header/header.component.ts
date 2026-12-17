@@ -9,7 +9,7 @@ import {
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { AppRoute, AuthStatus, DEFAULT_AVATAR_URL, Section } from '../../../core/constants/const';
-import { NgClass, NgOptimizedImage } from '@angular/common';
+import { NgClass } from '@angular/common';
 import { BreakpointService } from '../../../core/services/breakpoint.service';
 import { Store } from '@ngrx/store';
 import { AppState } from '../../../core/models/app.state';
@@ -23,7 +23,7 @@ import { selectFavoriteBooksTotal } from '../../../store/favorite/selectors/favo
 
 @Component({
   selector: 'app-header',
-  imports: [RouterLink, NgClass, NgOptimizedImage],
+  imports: [RouterLink, NgClass],
   templateUrl: './header.component.html',
   styleUrl: './header.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

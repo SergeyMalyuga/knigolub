@@ -84,7 +84,14 @@
           }
         </ul>
       } @else {
-        <p class="chat__members-empty">Сейчас в чате кроме вас никого нет</p>
+        <p class="chat__members-empty" [class.visually-hidden]="!isSidebarOpen()">
+          Сейчас в чате кроме вас никого нет
+        </p>
+        @if (!isSidebarOpen()) {
+          <div class="chat__members-empty">
+            <img src="assets/images/vector/person-reading.svg" alt="" />
+          </div>
+        }
       }
     </div>
     <div class="chat__main">

@@ -1,14 +1,14 @@
-import {Component, inject, OnInit} from '@angular/core';
-import {RouterOutlet} from '@angular/router';
-import {Store} from '@ngrx/store';
-import {AppState} from './core/models/app.state';
-import {AuthStatus, DEFAULT_PAGE} from './core/constants/const';
-import {loadBooks} from './store/book/actions/book.actions';
-import {checkAuth} from './store/user/actions/user.actions';
-import {loadClubReviews} from './store/club-review/actions/club-review.actions';
-import {ChatButtonComponent} from './shared/components/chat-button/chat-button.component';
-import {IconRegistryService} from './core/services/icon-registry.service';
-import {selectAuthStatus} from './store/user/selectors/user.selectors';
+import { Component, inject, OnInit } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
+import { Store } from '@ngrx/store';
+import { AppState } from './core/models/app.state';
+import { AuthStatus, DEFAULT_PAGE } from './core/constants/const';
+import { loadBooks } from './store/book/actions/book.actions';
+import { checkAuth } from './store/user/actions/user.actions';
+import { loadClubReviews } from './store/club-review/actions/club-review.actions';
+import { ChatButtonComponent } from './shared/components/chat-button/chat-button.component';
+import { IconRegistryService } from './core/services/icon-registry.service';
+import { selectAuthStatus } from './store/user/selectors/user.selectors';
 
 @Component({
   selector: 'app-root',
@@ -25,7 +25,7 @@ export class App implements OnInit {
   ngOnInit(): void {
     this.iconRegistry.registerAll();
     this.store.dispatch(checkAuth());
-    this.store.dispatch(loadBooks({page: DEFAULT_PAGE}));
+    this.store.dispatch(loadBooks({ page: DEFAULT_PAGE }));
     this.store.dispatch(loadClubReviews());
   }
 
