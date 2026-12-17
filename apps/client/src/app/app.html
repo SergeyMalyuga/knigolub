@@ -1,2 +1,4 @@
 <router-outlet />
-<app-chat-button />
+@if (authStatus() === AuthStatus.AUTH) {
+  <app-chat-button />
+}
