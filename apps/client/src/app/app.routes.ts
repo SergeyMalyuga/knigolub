@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { AppRoute } from './core/constants/const';
+import {authGuard} from './core/guards/auth.guard';
 
 export const routes: Routes = [
   {
@@ -14,6 +15,7 @@ export const routes: Routes = [
   },
   {
     path: AppRoute.PROFILE,
+    canActivate: [authGuard],
     title: 'Профиль',
     loadComponent: () =>
       import('./pages/profile/profile.component').then((m) => m.ProfileComponent),
@@ -21,6 +23,7 @@ export const routes: Routes = [
   {
     path: AppRoute.FAVORITES,
     title: 'Избранное',
+    canActivate: [authGuard],
     loadComponent: () =>
       import('./pages/favorites/favorites.component').then((m) => m.FavoritesComponent),
   },
