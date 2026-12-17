@@ -234,3 +234,5 @@ export const SCROLL_BEHAVIORS = {
 } as const satisfies Record<string, ScrollBehavior>;
 
 export const SEPARATOR_HIDE_GRACE_MS = 5000;
+
+export const AUTH_GUARD_TIMEOUT = 5000;

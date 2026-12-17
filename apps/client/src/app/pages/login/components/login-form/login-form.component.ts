@@ -9,16 +9,16 @@ import {
   Output,
   signal,
 } from '@angular/core';
-import {FormBuilder, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
-import {AuthFormType, AuthStatus} from '../../../../core/constants/const';
-import {Store} from '@ngrx/store';
-import {AppState} from '../../../../core/models/app.state';
-import {login} from '../../../../store/user/actions/user.actions';
-import {selectAuthStatus, selectUserError} from '../../../../store/user/selectors/user.selectors';
-import {first} from 'rxjs';
-import {Router} from '@angular/router';
-import {takeUntilDestroyed} from '@angular/core/rxjs-interop';
-import {Credential, UserErrorField} from '@knigolub/shared';
+import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { AuthFormType, AuthStatus } from '../../../../core/constants/const';
+import { Store } from '@ngrx/store';
+import { AppState } from '../../../../core/models/app.state';
+import { login } from '../../../../store/user/actions/user.actions';
+import { selectAuthStatus, selectUserError } from '../../../../store/user/selectors/user.selectors';
+import { first } from 'rxjs';
+import { Router } from '@angular/router';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { Credential, UserErrorField } from '@knigolub/shared';
 
 @Component({
   selector: 'app-login-form',
@@ -28,7 +28,7 @@ import {Credential, UserErrorField} from '@knigolub/shared';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LoginFormComponent implements OnInit {
-  @Input({required: true}) url!: string | null;
+  @Input({ required: true }) url!: string | null;
   @Output() clicked = new EventEmitter<AuthFormType>();
 
   private store = inject(Store<AppState>);
@@ -82,9 +82,9 @@ export class LoginFormComponent implements OnInit {
     if (this.loginForm.invalid) {
       this.loginForm.markAllAsTouched();
     } else {
-      const {email, password} = this.loginForm.value;
-      const credential: Credential = {email, password};
-      this.store.dispatch(login({credential}));
+      const { email, password } = this.loginForm.value;
+      const credential: Credential = { email, password };
+      this.store.dispatch(login({ credential }));
     }
   }
 

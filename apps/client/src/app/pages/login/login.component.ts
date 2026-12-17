@@ -1,11 +1,11 @@
-import {ChangeDetectionStrategy, Component, inject, OnInit, signal} from '@angular/core';
-import {HeaderComponent} from '../../shared/components/header/header.component';
-import {FooterComponent} from '../../shared/components/footer/footer.component';
-import {LoginFormComponent} from './components/login-form/login-form.component';
-import {AppRoute, AuthFormType} from '../../core/constants/const';
-import {RegistrationFormComponents} from './components/registration-form/registration-form.components';
-import {ActivatedRoute} from '@angular/router';
-import {isInternalUrl} from '../../core/utils/url.utils';
+import { ChangeDetectionStrategy, Component, inject, OnInit, signal } from '@angular/core';
+import { HeaderComponent } from '../../shared/components/header/header.component';
+import { FooterComponent } from '../../shared/components/footer/footer.component';
+import { LoginFormComponent } from './components/login-form/login-form.component';
+import { AppRoute, AuthFormType } from '../../core/constants/const';
+import { RegistrationFormComponents } from './components/registration-form/registration-form.components';
+import { ActivatedRoute } from '@angular/router';
+import { isInternalUrl } from '../../core/utils/url.utils';
 
 @Component({
   selector: 'app-login',

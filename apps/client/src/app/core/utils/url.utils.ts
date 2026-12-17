@@ -1,4 +1,4 @@
-import {BASE_URL} from '../constants/const';
+import { BASE_URL } from '../constants/const';
 
 export function isInternalUrl(url: string): boolean {
   try {
