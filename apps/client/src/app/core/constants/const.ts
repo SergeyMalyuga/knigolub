@@ -7,6 +7,7 @@ export enum AppRoute {
   LOGIN = 'login',
   PROFILE = 'profile',
   FAVORITES = 'favorites',
+  BOOK = 'books',
 }
 
 export enum APIRoute {
@@ -236,3 +237,5 @@ export const SCROLL_BEHAVIORS = {
 export const SEPARATOR_HIDE_GRACE_MS = 5000;
 
 export const AUTH_GUARD_TIMEOUT = 5000;
+
+export const BOOK_LOAD_TIMEOUT_MS = 5000;

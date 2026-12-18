@@ -12,7 +12,7 @@
       card__link: true,
       hidden: viewMode === View.LIST,
     }"
-    href="#"
+    [routerLink]="[AppRoute.BOOK, book.id]"
     aria-label="Открыть книгу {{ book.title }}"
     [attr.aria-hidden]="viewMode !== View.LIST ? 'false' : 'true'"
   >
