@@ -28,6 +28,10 @@ export const routes: Routes = [
       import('./pages/favorites/favorites.component').then((m) => m.FavoritesComponent),
   },
   {
+    path: `${AppRoute.BOOK}/:id`,
+    loadComponent: () => import('./pages/book/book.component').then((m) => m.BookComponent),
+  },
+  {
     path: '**',
     title: '404 Not Found',
     loadComponent: () => import('./pages/404/404.component').then((m) => m.NotFoundComponent),
