@@ -32,7 +32,7 @@ async function saveBook(googleBook: GoogleBookItem) {
   if (thumbnail) {
     thumbnail = thumbnail
       .replace("http:", "https:")
-      .replace("zoom=1", "zoom=5");
+      .replace("zoom=1", "zoom=15");
   }
 
   const data = {
