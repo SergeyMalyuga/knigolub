@@ -5,10 +5,10 @@ import { AppRoute, AuthStatus, View } from '../../../core/constants/const';
 import { Store } from '@ngrx/store';
 import { AppState } from '../../../core/models/app.state';
 import { selectAuthStatus } from '../../../store/user/selectors/user.selectors';
-import {Router, RouterLink} from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { toggleFavoriteBook } from '../../../store/favorite/actions/favorite-book.actions';
 import { selectTogglingBookId } from '../../../store/favorite/selectors/favorite-book.selectors';
-import {App} from '../../../app';
+import { App } from '../../../app';
 
 @Component({
   selector: 'app-book-card',

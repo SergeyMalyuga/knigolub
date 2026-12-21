@@ -1,5 +1,5 @@
-@use "../../../styles/variables" as variables;
-@use "../../../styles/functions" as *;
+@use '../../../styles/variables' as variables;
+@use '../../../styles/functions' as *;
 
 .page {
   display: flex;
@@ -53,7 +53,6 @@
         }
       }
     }
-
   }
 
   &__label {

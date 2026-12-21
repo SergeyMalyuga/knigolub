@@ -1,10 +1,10 @@
 <div class="page">
-  <app-header [isMiniLayout]="true"/>
+  <app-header [isMiniLayout]="true" />
   <main class="main">
     <section class="book">
       <div class="book__content container">
         <div class="book__image">
-          <img src="{{book()?.thumbnail}}" width="304" height="434" alt=""/>
+          <img src="{{ book()?.thumbnail }}" width="304" height="434" alt="" />
         </div>
         <div class="book__info">
           <h1 class="book__title">{{ book()?.title }}</h1>
@@ -18,7 +18,7 @@
               <dd class="book__data">{{ book()?.description }}</dd>
             </div>
             <div>
-              <dt class="book__label">{{ genreLabel()  }}</dt>
+              <dt class="book__label">{{ genreLabel() }}</dt>
               <dd class="book__data">{{ book()?.categories?.join(', ') }}</dd>
             </div>
           </dl>
@@ -26,5 +26,5 @@
       </div>
     </section>
   </main>
-  <app-footer [isMiniLayout]="true"/>
+  <app-footer [isMiniLayout]="true" />
 </div>

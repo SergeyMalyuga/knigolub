@@ -1,10 +1,13 @@
-import {HttpEvent, HttpHandlerFn, HttpRequest} from '@angular/common/http';
-import {Observable} from 'rxjs';
-import {AuthService} from '../services/auth.service';
-import {inject} from '@angular/core';
-import {isInternalUrl} from '../utils/url.utils';
+import { HttpEvent, HttpHandlerFn, HttpRequest } from '@angular/common/http';
+import { Observable } from 'rxjs';
+import { AuthService } from '../services/auth.service';
+import { inject } from '@angular/core';
+import { isInternalUrl } from '../utils/url.utils';
 
-export function authInterceptor(req: HttpRequest<unknown>, next: HttpHandlerFn): Observable<HttpEvent<unknown>> {
+export function authInterceptor(
+  req: HttpRequest<unknown>,
+  next: HttpHandlerFn,
+): Observable<HttpEvent<unknown>> {
   if (!isInternalUrl(req.url)) {
     return next(req);
   }
@@ -15,7 +18,7 @@ export function authInterceptor(req: HttpRequest<unknown>, next: HttpHandlerFn):
   if (!token) return next(req);
 
   const reqClone = req.clone({
-    headers: req.headers.set('x-token', token)
+    headers: req.headers.set('x-token', token),
   });
 
   return next(reqClone);

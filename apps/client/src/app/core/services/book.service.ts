@@ -1,8 +1,8 @@
-import {inject, Injectable} from '@angular/core';
-import {HttpClient} from '@angular/common/http';
-import {Observable} from 'rxjs';
-import {AppRoute, BASE_URL} from '../constants/const';
-import {Book, BookResponse} from '@knigolub/shared';
+import { inject, Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
+import { AppRoute, BASE_URL } from '../constants/const';
+import { Book, BookResponse } from '@knigolub/shared';
 
 /**
  * Сервис для работы с книгами.

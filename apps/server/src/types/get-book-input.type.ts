@@ -1,4 +1,4 @@
 export interface GetBookInput {
-    bookId: string;
-    userId: string | undefined;
+  bookId: string;
+  userId: string | undefined;
 }
