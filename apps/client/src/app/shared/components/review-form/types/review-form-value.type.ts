@@ -1,4 +1,4 @@
 export interface ReviewFormValue {
-  rating: number;
+  rating: string;
   text: string;
 }

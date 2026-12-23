@@ -116,8 +116,6 @@ export class ReviewFormComponents implements OnChanges {
 
     const {rating, text} = this.reviewForm().value();
 
-    const validRating = Number(rating);
-
-    this.submitted.emit({rating: validRating, text});
+    this.submitted.emit({rating, text});
   }
 }
