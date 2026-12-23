@@ -1,6 +1,6 @@
 import { prisma } from "../../lib/prisma";
 import { mapPrismaToClubReview } from "../mappers/review.mapper";
-import type { ClubReview } from "@knigolub/shared";
+import type { Review } from "@knigolub/shared";
 import type { GetReviewsOptions } from "../types/get-reviews-options.type";
 import type { CreateClubReviewInput } from "../types/create-club-review-input.type";
 import { NotFoundError } from "../errors/not-found.error";
@@ -18,7 +18,7 @@ export class ReviewService {
    */
   public async getClubReviews(
     options: GetReviewsOptions,
-  ): Promise<ClubReview[]> {
+  ): Promise<Review[]> {
     const prismaReviews = await prisma.clubReview.findMany({
       take: options.take,
       skip: options.skip,
@@ -45,7 +45,7 @@ export class ReviewService {
    * @param userId - ID пользователя (из JWT).
    * @returns Отзыв пользователя о проекте или null, если отзыва нет.
    */
-  public async getUserClubReview(userId: string): Promise<ClubReview | null> {
+  public async getUserClubReview(userId: string): Promise<Review | null> {
     const prismaReview = await prisma.clubReview.findFirst({
       where: { userId },
       select: {
@@ -75,7 +75,7 @@ export class ReviewService {
    */
   public async createClubReview(
     input: CreateClubReviewInput,
-  ): Promise<ClubReview> {
+  ): Promise<Review> {
     const { userId, rating, text } = input;
 
     const prismaClubReview = await prisma.clubReview.create({

@@ -1,5 +1,5 @@
 import { createEntityAdapter } from '@ngrx/entity';
-import { ClubReview } from '@knigolub/shared';
+import { Review } from '@knigolub/shared';
 import { createReducer, on } from '@ngrx/store';
 import {
   createClubReview,
@@ -21,7 +21,7 @@ import { ClubReviewState } from '../../core/models/club-review.state';
 import { ACTIVE_OPERATION, OPERATION_STATUS } from '../../core/constants/const';
 import { logout } from '../user/actions/user.actions';
 
-export const clubReviewAdapter = createEntityAdapter<ClubReview>();
+export const clubReviewAdapter = createEntityAdapter<Review>();
 
 const initialState: ClubReviewState = clubReviewAdapter.getInitialState({
   activeOperation: ACTIVE_OPERATION.IDLE,

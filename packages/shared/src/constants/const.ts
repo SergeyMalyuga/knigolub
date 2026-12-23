@@ -13,6 +13,8 @@ export const CHAT_STATUS_CONFIG = {
 export const SOCKET_CLIENT_EVENTS = {
   JOIN_CHAT: "client:join_chat",
   LEAVE_CHAT: "client:leave_chat",
+  JOIN_BOOK: "client:join_book",
+  LEAVE_BOOK: "client:leave_book",
   SEND_MESSAGE: "client:send_message",
 } as const;
 

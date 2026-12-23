@@ -3,7 +3,7 @@ import type { Server as HttpServer } from "node:http";
 import { websocketAuth } from "../middleware/websocket-auth";
 import {
   type ClientToServerEvents,
-  type ServerToClientEvents,
+  type ServerToClientEvents, SOCKET_CLIENT_EVENTS,
   SOCKET_SERVER_EVENTS,
 } from "@knigolub/shared";
 import { presenceService } from "./presence.service";
@@ -46,6 +46,16 @@ export class ChatGatewayService {
       socket.on("disconnect", () =>
         presenceService.removeConnection(userId, socket.id),
       );
+
+      socket.on(SOCKET_CLIENT_EVENTS.JOIN_BOOK, (bookId: string) => {
+        socket.join(`book:${bookId}`);
+        console.log(`Клиент ${socket.id} вошёл в комнату книги ${bookId}`);
+      });
+
+      socket.on(SOCKET_CLIENT_EVENTS.LEAVE_BOOK, (bookId: string) => {
+        socket.leave(`book:${bookId}`);
+        console.log(`Клиент ${socket.id} УШЁЛ из комнаты книги ${bookId}`);
+      });
     });
   }
 

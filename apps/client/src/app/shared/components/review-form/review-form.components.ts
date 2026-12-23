@@ -22,7 +22,7 @@ import {
 } from '../../../core/constants/const';
 import {form, FormField, minLength, required} from '@angular/forms/signals';
 import {NgClass} from '@angular/common';
-import {ClubReview} from '@knigolub/shared';
+import {Review} from '@knigolub/shared';
 import {ReviewFormValue} from './types/review-form-value.type';
 
 @Component({
@@ -43,7 +43,7 @@ import {ReviewFormValue} from './types/review-form-value.type';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ReviewFormComponents implements OnChanges {
-  @Input({required: true}) review!: ClubReview | null;
+  @Input({required: true}) review!: Review | null;
   @Input({required: true}) dialogTitle!: string;
   @Input({required: true}) ratingGroupLabel!: string;
   @Input({required: true}) ratingReview!: number;

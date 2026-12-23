@@ -3,7 +3,7 @@ import {
   Component,
   computed,
   DestroyRef,
-  inject,
+  inject, OnDestroy,
   OnInit,
   signal,
 } from '@angular/core';
@@ -19,6 +19,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { AUTHOR_LABELS, GENRE_LABELS } from './constatnts/const';
 import { AuthorLabel } from './types/author-label.type';
 import { GenreLabel } from './types/genre-label.type';
+import {ChatGatewayService} from '../../core/services/chat-gateway.service';
 
 @Component({
   selector: 'app-book',
@@ -27,11 +28,12 @@ import { GenreLabel } from './types/genre-label.type';
   styleUrl: './book.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class BookComponent implements OnInit {
+export class BookComponent implements OnInit, OnDestroy {
   private activatedRoute = inject(ActivatedRoute);
   private router = inject(Router);
   private title = inject(Title);
   private bookService = inject(BookService);
+  private chatGatewayService = inject(ChatGatewayService);
 
   protected book = signal<Book | null>(null);
   private destroyRef = inject(DestroyRef);
@@ -52,6 +54,7 @@ export class BookComponent implements OnInit {
       .subscribe((book) => {
         this.title.setTitle(book.title);
         this.book.set(book);
+        this.chatGatewayService.joinBook(book.id);
       });
   }
 
@@ -66,4 +69,11 @@ export class BookComponent implements OnInit {
     if (!genres || genres.length === 0) return GENRE_LABELS.GENRE;
     return genres.length > 1 ? GENRE_LABELS.GENRES : GENRE_LABELS.GENRE;
   });
+
+  ngOnDestroy(): void {
+    const bookId = this.book()?.id
+    if (bookId) {
+      this.chatGatewayService.leaveBook(bookId);
+    }
+  }
 }

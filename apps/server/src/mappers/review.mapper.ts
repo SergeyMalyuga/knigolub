@@ -1,7 +1,7 @@
-import type { ClubReview } from "@knigolub/shared";
+import type { Review } from "@knigolub/shared";
 import type { ClubReviewWithUser } from "../types/review.types";
 
-export function mapPrismaToClubReview(review: ClubReviewWithUser): ClubReview {
+export function mapPrismaToClubReview(review: ClubReviewWithUser): Review {
   return {
     id: review.id,
     text: review.text,

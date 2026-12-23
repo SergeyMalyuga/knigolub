@@ -1,12 +1,12 @@
 import { createAction, props } from '@ngrx/store';
 import { CreateClubReviewInput } from '../../../core/types/create-club-review-input.type';
-import { ClubReview, ErrorResponse } from '@knigolub/shared';
+import { Review, ErrorResponse } from '@knigolub/shared';
 import { UpdateClubReviewInput } from '../../../core/types/update-club-review-input.type';
 
 export const loadClubReviews = createAction('[App Component] Load Club Reviews');
 export const loadClubReviewsSuccess = createAction(
   '[Club Review Effects] Load Club Reviews Success',
-  props<{ clubReviews: ClubReview[] }>(),
+  props<{ clubReviews: Review[] }>(),
 );
 export const loadClubReviewsFailure = createAction(
   '[Club Review Effects] Load Club Review Failure',
@@ -16,7 +16,7 @@ export const loadClubReviewsFailure = createAction(
 export const loadUserClubReview = createAction('[User Effects] Load User Club Review');
 export const loadUserClubReviewSuccess = createAction(
   '[User Effects] Load User Club Review Success',
-  props<{ clubReview: ClubReview | null }>(),
+  props<{ clubReview: Review | null }>(),
 );
 export const loadUserClubReviewFailure = createAction(
   '[User Effects] Load User Club Review Failure',
@@ -29,7 +29,7 @@ export const createClubReview = createAction(
 );
 export const createClubReviewSuccess = createAction(
   '[Club Review Effects] Create Club Review Success',
-  props<{ clubReview: ClubReview }>(),
+  props<{ clubReview: Review }>(),
 );
 export const createClubReviewFailure = createAction(
   '[Club Review Effects] Create Club Review Failure',
@@ -42,7 +42,7 @@ export const updateUserClubReview = createAction(
 );
 export const updateUserClubReviewSuccess = createAction(
   '[Club Review Effects] Update Club Review Success',
-  props<{ clubReview: ClubReview }>(),
+  props<{ clubReview: Review }>(),
 );
 export const updateUserClubReviewFailure = createAction(
   '[Club Review Effects] Update Club Review Failure',

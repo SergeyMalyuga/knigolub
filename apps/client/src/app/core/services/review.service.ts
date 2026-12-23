@@ -1,7 +1,7 @@
 import { inject, Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { ClubReview } from '@knigolub/shared';
+import { Review } from '@knigolub/shared';
 import { APIRoute, BASE_URL } from '../constants/const';
 import { buildParams } from '../utils/build-params.util';
 import { GetClubReviewsParams } from '../types/review.type';
@@ -22,8 +22,8 @@ export class ReviewService {
    * @param params.limit - Количество отзывов на странице (число). Если не передан, сервер применит свой дефолт.
    * @returns Список отзывов о клубе.
    */
-  public getClubReviews(params?: GetClubReviewsParams): Observable<ClubReview[]> {
-    return this.http.get<ClubReview[]>(`${BASE_URL}/${APIRoute.CLUB_REVIEWS}`, {
+  public getClubReviews(params?: GetClubReviewsParams): Observable<Review[]> {
+    return this.http.get<Review[]>(`${BASE_URL}/${APIRoute.CLUB_REVIEWS}`, {
       params: buildParams(params),
     });
   }
@@ -36,15 +36,15 @@ export class ReviewService {
    * @param input.text - Текст отзыва
    * @returns Созданный отзыв с данными автора.
    */
-  public createClubReview(input: CreateClubReviewInput): Observable<ClubReview> {
-    return this.http.post<ClubReview>(`${BASE_URL}/${APIRoute.CLUB_REVIEWS}`, input);
+  public createClubReview(input: CreateClubReviewInput): Observable<Review> {
+    return this.http.post<Review>(`${BASE_URL}/${APIRoute.CLUB_REVIEWS}`, input);
   }
 
   /**
    * Получает отзыв пользователя о клубе или null, если отзыва нет.
    */
-  public getUserClubReview(): Observable<ClubReview | null> {
-    return this.http.get<ClubReview | null>(`${BASE_URL}/${APIRoute.CLUB_REVIEWS_USER}`);
+  public getUserClubReview(): Observable<Review | null> {
+    return this.http.get<Review | null>(`${BASE_URL}/${APIRoute.CLUB_REVIEWS_USER}`);
   }
 
   /**
@@ -59,7 +59,7 @@ export class ReviewService {
   public updateUserClubReview(
     reviewId: string,
     input: UpdateClubReviewInput,
-  ): Observable<ClubReview> {
-    return this.http.patch<ClubReview>(`${BASE_URL}/${APIRoute.CLUB_REVIEWS}/${reviewId}`, input);
+  ): Observable<Review> {
+    return this.http.patch<Review>(`${BASE_URL}/${APIRoute.CLUB_REVIEWS}/${reviewId}`, input);
   }
 }
