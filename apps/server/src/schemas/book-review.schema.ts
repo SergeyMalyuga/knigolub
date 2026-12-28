@@ -6,7 +6,7 @@ export const getBookReviewsQuerySchema = z.object({
 });
 
 export const getBookReviewsParamSchema = z.object({
-    bookId: z.string()
+    id: z.string()
 });
 
 export const createBookReviewSchema = z.object({
@@ -14,3 +14,17 @@ export const createBookReviewSchema = z.object({
     text: z.string().trim().min(50).max(2000),
     bookId: z.string()
 });
+
+export const updateBookReviewSchema = z
+    .object({
+        rating: z.number().int().min(1).max(5).optional(),
+        text: z.string().trim().min(50).max(5000).optional(),
+    })
+    .refine((data) => data.rating !== undefined || data.text !== undefined, {
+        message: "Необходимо передать хотя бы одно поле для обновления",
+    });
+
+export const updateBookReviewParamSchema = z
+    .object({
+        reviewId: z.string()
+    });
