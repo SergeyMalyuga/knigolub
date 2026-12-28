@@ -16,9 +16,7 @@ export class ReviewService {
    * @param options.skip - Количество пропускаемых отзывов (ожидается число).
    * @returns Массив отзывов о клубе, готовых для отправки клиенту.
    */
-  public async getClubReviews(
-    options: GetReviewsOptions,
-  ): Promise<Review[]> {
+  public async getClubReviews(options: GetReviewsOptions): Promise<Review[]> {
     const prismaReviews = await prisma.clubReview.findMany({
       take: options.take,
       skip: options.skip,
@@ -73,9 +71,7 @@ export class ReviewService {
    * @param input.text - Текст отзыва
    * @returns Созданный отзыв с данными автора.
    */
-  public async createClubReview(
-    input: CreateClubReviewInput,
-  ): Promise<Review> {
+  public async createClubReview(input: CreateClubReviewInput): Promise<Review> {
     const { userId, rating, text } = input;
 
     const prismaClubReview = await prisma.clubReview.create({

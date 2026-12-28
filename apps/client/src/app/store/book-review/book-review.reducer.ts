@@ -1,7 +1,11 @@
-import {createEntityAdapter} from '@ngrx/entity';
-import {BookReviewState} from '../../core/models/book-review.state';
-import {createReducer, on} from '@ngrx/store';
-import {loadBookReviews, loadBookReviewsFailure, loadBookReviewsSuccess} from './actions/book-review.actions';
+import { createEntityAdapter } from '@ngrx/entity';
+import { BookReviewState } from '../../core/models/book-review.state';
+import { createReducer, on } from '@ngrx/store';
+import {
+  loadBookReviews,
+  loadBookReviewsFailure,
+  loadBookReviewsSuccess,
+} from './actions/book-review.actions';
 
 export const bookReviewAdapter = createEntityAdapter();
 const initialState: BookReviewState = bookReviewAdapter.getInitialState({
@@ -11,12 +15,17 @@ const initialState: BookReviewState = bookReviewAdapter.getInitialState({
 
 export const bookReviewReducer = createReducer(
   initialState,
-  on(loadBookReviews, state => ({
-    ...state, isLoading: true, error: null,
+  on(loadBookReviews, (state) => ({
+    ...state,
+    isLoading: true,
+    error: null,
   })),
-  on(loadBookReviewsSuccess, (state, {bookReviews}) =>
-    bookReviewAdapter.setAll(bookReviews, {...state, isLoading: false, error: null})),
-  on(loadBookReviewsFailure, (state, {error}) => ({
-    ...state, isLoading: false, error,
-  }))
+  on(loadBookReviewsSuccess, (state, { bookReviews }) =>
+    bookReviewAdapter.setAll(bookReviews, { ...state, isLoading: false, error: null }),
+  ),
+  on(loadBookReviewsFailure, (state, { error }) => ({
+    ...state,
+    isLoading: false,
+    error,
+  })),
 );

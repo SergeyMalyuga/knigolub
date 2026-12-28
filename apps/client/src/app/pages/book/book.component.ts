@@ -8,25 +8,28 @@ import {
   OnInit,
   signal,
 } from '@angular/core';
-import {HeaderComponent} from '../../shared/components/header/header.component';
-import {FooterComponent} from '../../shared/components/footer/footer.component';
-import {Title} from '@angular/platform-browser';
-import {ActivatedRoute, Router} from '@angular/router';
-import {catchError, EMPTY, first, map, switchMap, timeout} from 'rxjs';
-import {Book} from '@knigolub/shared';
-import {AppRoute, BOOK_LOAD_TIMEOUT_MS} from '../../core/constants/const';
-import {BookService} from '../../core/services/book.service';
-import {takeUntilDestroyed} from '@angular/core/rxjs-interop';
-import {AUTHOR_LABELS, GENRE_LABELS} from './constatnts/const';
-import {AuthorLabel} from './types/author-label.type';
-import {GenreLabel} from './types/genre-label.type';
-import {ChatGatewayService} from '../../core/services/chat-gateway.service';
-import {ReviewFormComponents} from '../../shared/components/review-form/review-form.components';
-import {Store} from '@ngrx/store';
-import {AppState} from '../../core/models/app.state';
-import {selectIsBookReviewLoading, selectUserBookReview} from '../../store/book-review/selectors/book-review.selectors';
-import {ReviewFormValue} from '../../shared/components/review-form/types/review-form-value.type';
-import {loadBookReviews} from '../../store/book-review/actions/book-review.actions';
+import { HeaderComponent } from '../../shared/components/header/header.component';
+import { FooterComponent } from '../../shared/components/footer/footer.component';
+import { Title } from '@angular/platform-browser';
+import { ActivatedRoute, Router } from '@angular/router';
+import { catchError, EMPTY, first, map, switchMap, timeout } from 'rxjs';
+import { Book } from '@knigolub/shared';
+import { AppRoute, BOOK_LOAD_TIMEOUT_MS } from '../../core/constants/const';
+import { BookService } from '../../core/services/book.service';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { AUTHOR_LABELS, GENRE_LABELS } from './constatnts/const';
+import { AuthorLabel } from './types/author-label.type';
+import { GenreLabel } from './types/genre-label.type';
+import { ChatGatewayService } from '../../core/services/chat-gateway.service';
+import { ReviewFormComponents } from '../../shared/components/review-form/review-form.components';
+import { Store } from '@ngrx/store';
+import { AppState } from '../../core/models/app.state';
+import {
+  selectIsBookReviewLoading,
+  selectUserBookReview,
+} from '../../store/book-review/selectors/book-review.selectors';
+import { ReviewFormValue } from '../../shared/components/review-form/types/review-form-value.type';
+import { loadBookReviews } from '../../store/book-review/actions/book-review.actions';
 
 @Component({
   selector: 'app-book',
@@ -50,10 +53,9 @@ export class BookComponent implements OnInit, OnDestroy {
   protected readonly ratingGroupLabel = computed(() => `Оценка книги «${this.book()?.title}»`);
   protected readonly dialogTitle = computed(() => {
     const actionText = this.bookReview() ? 'Редактировать' : 'Оставить';
-    return `${actionText} отзыв на «${this.book()?.title}»`
+    return `${actionText} отзыв на «${this.book()?.title}»`;
   });
-  protected readonly ratingReview = computed(() =>
-    this.bookReview()?.rating ?? 0);
+  protected readonly ratingReview = computed(() => this.bookReview()?.rating ?? 0);
   protected readonly isReviewExist = computed(() => !!this.bookReview());
   public isSubmitting = computed(() => this.reviewStatus());
 
@@ -75,7 +77,7 @@ export class BookComponent implements OnInit, OnDestroy {
       .subscribe((book) => {
         this.title.setTitle(book.title);
         this.book.set(book);
-        this.store.dispatch(loadBookReviews({bookId: book.id}))
+        this.store.dispatch(loadBookReviews({ bookId: book.id }));
         this.chatGatewayService.joinBook(book.id);
       });
   }
@@ -93,7 +95,7 @@ export class BookComponent implements OnInit, OnDestroy {
   });
 
   ngOnDestroy(): void {
-    const bookId = this.book()?.id
+    const bookId = this.book()?.id;
     if (bookId) {
       this.chatGatewayService.leaveBook(bookId);
     }

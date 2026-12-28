@@ -5,7 +5,8 @@ import {
   DeleteMessageResponse,
   Message,
   OnlineUser,
-  ServerToClientEvents, SOCKET_CLIENT_EVENTS,
+  ServerToClientEvents,
+  SOCKET_CLIENT_EVENTS,
   SOCKET_SERVER_EVENTS,
 } from '@knigolub/shared';
 import { AUTH_TOKEN_KEY_NAME } from '../constants/const';
@@ -70,7 +71,7 @@ export class ChatGatewayService {
   }
 
   public joinBook(bookId: string) {
-      this.socket?.emit(SOCKET_CLIENT_EVENTS.JOIN_BOOK, bookId);
+    this.socket?.emit(SOCKET_CLIENT_EVENTS.JOIN_BOOK, bookId);
   }
 
   public leaveBook(bookId: string) {

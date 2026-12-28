@@ -31,7 +31,7 @@
             width="24"
             aria-hidden="true"
           >
-            <use href="/assets/images/vector/star-symbol.svg#star"/>
+            <use href="/assets/images/vector/star-symbol.svg#star" />
           </svg>
         </label>
       }
@@ -48,10 +48,10 @@
       <mat-label>Поделиться впечатлениями</mat-label>
       <textarea class="review__textarea" [formField]="reviewForm.text" matInput></textarea>
       <mat-hint [ngClass]="{ 'review__hint-success': counterSuccess() }" align="start"
-      >Мин. размер отзыва
+        >Мин. размер отзыва
       </mat-hint>
       <mat-hint [ngClass]="{ 'review__hint-success': counterSuccess() }" align="end"
-      >{{ textLength() }}/{{ MIN_REVIEW_LENGTH }}
+        >{{ textLength() }}/{{ MIN_REVIEW_LENGTH }}
       </mat-hint>
       @if (textErrorVisible()) {
         <mat-error>
@@ -70,4 +70,3 @@
     {{ isReviewExist ? 'Сохранить' : 'Опубликовать' }}
   </button>
 </form>
-

@@ -56,10 +56,7 @@ export class ReviewService {
    * @param input.text - Текст отзыва (опционально).
    * @returns Обновлённый отзыв.
    */
-  public updateUserClubReview(
-    reviewId: string,
-    input: UpdateClubReviewInput,
-  ): Observable<Review> {
+  public updateUserClubReview(reviewId: string, input: UpdateClubReviewInput): Observable<Review> {
     return this.http.patch<Review>(`${BASE_URL}/${APIRoute.CLUB_REVIEWS}/${reviewId}`, input);
   }
 }

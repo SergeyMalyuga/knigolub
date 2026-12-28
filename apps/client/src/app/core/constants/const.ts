@@ -22,6 +22,7 @@ export enum APIRoute {
   CLUB_REVIEWS = 'club-reviews',
   CLUB_REVIEWS_USER = 'club-reviews/user',
   MESSAGES = 'messages',
+  BOOK_REVIEWS = 'book-reviews',
 }
 
 export const BASE_URL = 'http://localhost:3000';

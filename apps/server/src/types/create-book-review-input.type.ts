@@ -1,6 +1,6 @@
 export interface CreateBookReviewInput {
-    bookId: string;
-    userId: string;
-    rating: number;
-    text: string;
+  bookId: string;
+  userId: string;
+  rating: number;
+  text: string;
 }

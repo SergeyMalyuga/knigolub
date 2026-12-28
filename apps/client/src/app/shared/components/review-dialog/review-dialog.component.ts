@@ -1,5 +1,13 @@
-import {ChangeDetectionStrategy, Component, computed, DestroyRef, inject, OnInit, signal,} from '@angular/core';
-import {DIALOG_DATA, DialogRef} from '@angular/cdk/dialog';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  DestroyRef,
+  inject,
+  OnInit,
+  signal,
+} from '@angular/core';
+import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
 import {
   ACTIVE_OPERATION,
   DIALOG_RESULT,
@@ -7,38 +15,33 @@ import {
   OPERATION_STATUS,
   REVIEW_TYPES,
 } from '../../../core/constants/const';
-import {ReviewDialogData} from '../../../core/models/review-dialog-data.model';
-import {Store} from '@ngrx/store';
-import {AppState} from '../../../core/models/app.state';
+import { ReviewDialogData } from '../../../core/models/review-dialog-data.model';
+import { Store } from '@ngrx/store';
+import { AppState } from '../../../core/models/app.state';
 import {
   createClubReview,
   resetClubReviewActiveOperation,
   resetClubReviewStatus,
   updateUserClubReview,
 } from '../../../store/club-review/actions/club-review.actions';
-import {FormsModule} from '@angular/forms';
+import { FormsModule } from '@angular/forms';
 import {
   selectClubReviewActiveOperation,
   selectClubReviewStatus,
   selectUserClubReview,
 } from '../../../store/club-review/selectors/club-review.selectors';
-import {NotificationService} from '../../../core/services/notification.service';
-import {first, take} from 'rxjs';
-import {takeUntilDestroyed} from '@angular/core/rxjs-interop';
-import {DialogResult} from '../../../core/types/dialog-result.type';
-import {ReviewFormComponents} from '../review-form/review-form.components';
-import {MatIconButton} from '@angular/material/button';
-import {MatIcon} from '@angular/material/icon';
-import {ReviewFormValue} from '../review-form/types/review-form-value.type';
+import { NotificationService } from '../../../core/services/notification.service';
+import { first, take } from 'rxjs';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { DialogResult } from '../../../core/types/dialog-result.type';
+import { ReviewFormComponents } from '../review-form/review-form.components';
+import { MatIconButton } from '@angular/material/button';
+import { MatIcon } from '@angular/material/icon';
+import { ReviewFormValue } from '../review-form/types/review-form-value.type';
 
 @Component({
   selector: 'review-dialog',
-  imports: [
-    FormsModule,
-    ReviewFormComponents,
-    MatIconButton,
-    MatIcon,
-  ],
+  imports: [FormsModule, ReviewFormComponents, MatIconButton, MatIcon],
   templateUrl: './review-dialog.component.html',
   styleUrl: './review-dialog.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -106,7 +109,6 @@ export class ReviewDialogComponent implements OnInit {
   }
 
   public onSubmitted(values: ReviewFormValue) {
-
     const validRating = Number(values.rating);
     const isRatingValid = Number.isFinite(validRating);
     const reviewId = this.userClubReview()?.id;
@@ -123,7 +125,9 @@ export class ReviewDialogComponent implements OnInit {
       );
     } else {
       if (isRatingValid) {
-        this.store.dispatch(createClubReview({input: {rating: validRating, text: values.text}}));
+        this.store.dispatch(
+          createClubReview({ input: { rating: validRating, text: values.text } }),
+        );
       }
     }
   }
