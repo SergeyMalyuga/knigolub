@@ -125,6 +125,8 @@ export const OPERATION_STATUS = {
   IDLE: 'idle',
   LOADING: 'loading',
   DELETING: 'deleting',
+  UPDATING: 'updating',
+  CREATING: 'creating',
   SUCCESS: 'success',
   ERROR: 'error',
 } as const;
