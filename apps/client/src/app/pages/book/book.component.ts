@@ -26,6 +26,7 @@ import {Store} from '@ngrx/store';
 import {AppState} from '../../core/models/app.state';
 import {selectIsBookReviewLoading, selectUserBookReview} from '../../store/book-review/selectors/book-review.selectors';
 import {ReviewFormValue} from '../../shared/components/review-form/types/review-form-value.type';
+import {loadBookReviews} from '../../store/book-review/actions/book-review.actions';
 
 @Component({
   selector: 'app-book',
@@ -74,6 +75,7 @@ export class BookComponent implements OnInit, OnDestroy {
       .subscribe((book) => {
         this.title.setTitle(book.title);
         this.book.set(book);
+        this.store.dispatch(loadBookReviews({bookId: book.id}))
         this.chatGatewayService.joinBook(book.id);
       });
   }
