@@ -3,27 +3,33 @@ import {
   Component,
   computed,
   DestroyRef,
-  inject, OnDestroy,
+  inject,
+  OnDestroy,
   OnInit,
   signal,
 } from '@angular/core';
-import { HeaderComponent } from '../../shared/components/header/header.component';
-import { FooterComponent } from '../../shared/components/footer/footer.component';
-import { Title } from '@angular/platform-browser';
-import { ActivatedRoute, Router } from '@angular/router';
-import { catchError, EMPTY, first, map, switchMap, timeout } from 'rxjs';
-import { Book } from '@knigolub/shared';
-import { AppRoute, BOOK_LOAD_TIMEOUT_MS } from '../../core/constants/const';
-import { BookService } from '../../core/services/book.service';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { AUTHOR_LABELS, GENRE_LABELS } from './constatnts/const';
-import { AuthorLabel } from './types/author-label.type';
-import { GenreLabel } from './types/genre-label.type';
+import {HeaderComponent} from '../../shared/components/header/header.component';
+import {FooterComponent} from '../../shared/components/footer/footer.component';
+import {Title} from '@angular/platform-browser';
+import {ActivatedRoute, Router} from '@angular/router';
+import {catchError, EMPTY, first, map, switchMap, timeout} from 'rxjs';
+import {Book} from '@knigolub/shared';
+import {AppRoute, BOOK_LOAD_TIMEOUT_MS} from '../../core/constants/const';
+import {BookService} from '../../core/services/book.service';
+import {takeUntilDestroyed} from '@angular/core/rxjs-interop';
+import {AUTHOR_LABELS, GENRE_LABELS} from './constatnts/const';
+import {AuthorLabel} from './types/author-label.type';
+import {GenreLabel} from './types/genre-label.type';
 import {ChatGatewayService} from '../../core/services/chat-gateway.service';
+import {ReviewFormComponents} from '../../shared/components/review-form/review-form.components';
+import {Store} from '@ngrx/store';
+import {AppState} from '../../core/models/app.state';
+import {selectIsBookReviewLoading, selectUserBookReview} from '../../store/book-review/selectors/book-review.selectors';
+import {ReviewFormValue} from '../../shared/components/review-form/types/review-form-value.type';
 
 @Component({
   selector: 'app-book',
-  imports: [HeaderComponent, FooterComponent],
+  imports: [HeaderComponent, FooterComponent, ReviewFormComponents],
   templateUrl: './book.component.html',
   styleUrl: './book.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -34,8 +40,22 @@ export class BookComponent implements OnInit, OnDestroy {
   private title = inject(Title);
   private bookService = inject(BookService);
   private chatGatewayService = inject(ChatGatewayService);
+  private store = inject(Store<AppState>);
+  private reviewStatus = this.store.selectSignal(selectIsBookReviewLoading);
 
   protected book = signal<Book | null>(null);
+  protected readonly bookReview = this.store.selectSignal(selectUserBookReview);
+
+  protected readonly ratingGroupLabel = computed(() => `Оценка книги «${this.book()?.title}»`);
+  protected readonly dialogTitle = computed(() => {
+    const actionText = this.bookReview() ? 'Редактировать' : 'Оставить';
+    return `${actionText} отзыв на «${this.book()?.title}»`
+  });
+  protected readonly ratingReview = computed(() =>
+    this.bookReview()?.rating ?? 0);
+  protected readonly isReviewExist = computed(() => !!this.bookReview());
+  public isSubmitting = computed(() => this.reviewStatus());
+
   private destroyRef = inject(DestroyRef);
 
   ngOnInit(): void {
@@ -75,5 +95,13 @@ export class BookComponent implements OnInit, OnDestroy {
     if (bookId) {
       this.chatGatewayService.leaveBook(bookId);
     }
+  }
+
+  public onSubmitted(values: ReviewFormValue) {
+    const validRating = Number(values.rating);
+    const isRatingValid = Number.isFinite(validRating);
+    const reviewId = this.bookReview()?.id;
+
+    console.log(values.text + ' ' + values.rating);
   }
 }

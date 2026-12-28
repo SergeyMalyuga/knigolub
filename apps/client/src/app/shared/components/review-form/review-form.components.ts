@@ -43,7 +43,7 @@ import {ReviewFormValue} from './types/review-form-value.type';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ReviewFormComponents implements OnChanges {
-  @Input({required: true}) review!: Review | null;
+  @Input({required: true}) review!: Review | null | undefined;
   @Input({required: true}) dialogTitle!: string;
   @Input({required: true}) ratingGroupLabel!: string;
   @Input({required: true}) ratingReview!: number;
