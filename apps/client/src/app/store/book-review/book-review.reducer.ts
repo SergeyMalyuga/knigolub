@@ -1,15 +1,20 @@
-import { createEntityAdapter } from '@ngrx/entity';
-import { BookReviewState } from '../../core/models/book-review.state';
-import { createReducer, on } from '@ngrx/store';
+import {createEntityAdapter} from '@ngrx/entity';
+import {BookReviewState} from '../../core/models/book-review.state';
+import {createReducer, on} from '@ngrx/store';
 import {
+  createBookReview,
+  createBookReviewFailure,
+  createBookReviewSuccess,
   loadBookReviews,
   loadBookReviewsFailure,
   loadBookReviewsSuccess,
 } from './actions/book-review.actions';
+import {OPERATION_STATUS} from '../../core/constants/const';
+import {Review} from '@knigolub/shared';
 
-export const bookReviewAdapter = createEntityAdapter();
+export const bookReviewAdapter = createEntityAdapter<Review>();
 const initialState: BookReviewState = bookReviewAdapter.getInitialState({
-  isLoading: false,
+  status: OPERATION_STATUS.IDLE,
   error: null,
 });
 
@@ -17,15 +22,38 @@ export const bookReviewReducer = createReducer(
   initialState,
   on(loadBookReviews, (state) => ({
     ...state,
-    isLoading: true,
+    status: OPERATION_STATUS.LOADING,
     error: null,
   })),
-  on(loadBookReviewsSuccess, (state, { bookReviews }) =>
-    bookReviewAdapter.setAll(bookReviews, { ...state, isLoading: false, error: null }),
+  on(loadBookReviewsSuccess, (state, {bookReviews}) =>
+    bookReviewAdapter.setAll(bookReviews,
+      {
+        ...state,
+        status: OPERATION_STATUS.IDLE,
+        error: null
+      }),
   ),
-  on(loadBookReviewsFailure, (state, { error }) => ({
+  on(loadBookReviewsFailure, (state, {error}) => ({
     ...state,
-    isLoading: false,
+    status: OPERATION_STATUS.ERROR,
     error,
   })),
+
+  on(createBookReview, state => ({
+    ...state,
+    status: OPERATION_STATUS.CREATING,
+    error: null,
+  })),
+  on(createBookReviewSuccess, (state, {review}) =>
+    bookReviewAdapter.setOne(review,
+      {
+        ...state,
+        status: OPERATION_STATUS.IDLE,
+        error: null
+      })),
+  on(createBookReviewFailure, (state, {error}) => ({
+    ...state,
+    status: OPERATION_STATUS.ERROR,
+    error,
+  }))
 );

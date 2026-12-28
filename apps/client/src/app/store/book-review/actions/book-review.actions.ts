@@ -1,5 +1,6 @@
-import { createAction, props } from '@ngrx/store';
-import { ErrorResponse, Review } from '@knigolub/shared';
+import {createAction, props} from '@ngrx/store';
+import {ErrorResponse, Review} from '@knigolub/shared';
+import {CreateBookReviewInput} from '../../../core/types/create-book-review-input.type';
 
 export const loadBookReviews = createAction(
   '[Book Component] Load Book Reviews',
@@ -13,3 +14,10 @@ export const loadBookReviewsFailure = createAction(
   '[Book Component] Load Book Reviews Failure',
   props<{ error: ErrorResponse }>(),
 );
+
+export const createBookReview = createAction(
+  '[Book Component] Create Book Review', props<{ input: CreateBookReviewInput }>());
+export const createBookReviewSuccess = createAction(
+  '[Book Component] Create Book Review Success', props<{ review: Review }>());
+export const createBookReviewFailure = createAction(
+  '[Book Component] Create Book Review Failure', props<{ error: ErrorResponse }>());

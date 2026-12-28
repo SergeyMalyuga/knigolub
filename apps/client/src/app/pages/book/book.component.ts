@@ -8,28 +8,25 @@ import {
   OnInit,
   signal,
 } from '@angular/core';
-import { HeaderComponent } from '../../shared/components/header/header.component';
-import { FooterComponent } from '../../shared/components/footer/footer.component';
-import { Title } from '@angular/platform-browser';
-import { ActivatedRoute, Router } from '@angular/router';
-import { catchError, EMPTY, first, map, switchMap, timeout } from 'rxjs';
-import { Book } from '@knigolub/shared';
-import { AppRoute, BOOK_LOAD_TIMEOUT_MS } from '../../core/constants/const';
-import { BookService } from '../../core/services/book.service';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { AUTHOR_LABELS, GENRE_LABELS } from './constatnts/const';
-import { AuthorLabel } from './types/author-label.type';
-import { GenreLabel } from './types/genre-label.type';
-import { ChatGatewayService } from '../../core/services/chat-gateway.service';
-import { ReviewFormComponents } from '../../shared/components/review-form/review-form.components';
-import { Store } from '@ngrx/store';
-import { AppState } from '../../core/models/app.state';
-import {
-  selectIsBookReviewLoading,
-  selectUserBookReview,
-} from '../../store/book-review/selectors/book-review.selectors';
-import { ReviewFormValue } from '../../shared/components/review-form/types/review-form-value.type';
-import { loadBookReviews } from '../../store/book-review/actions/book-review.actions';
+import {HeaderComponent} from '../../shared/components/header/header.component';
+import {FooterComponent} from '../../shared/components/footer/footer.component';
+import {Title} from '@angular/platform-browser';
+import {ActivatedRoute, Router} from '@angular/router';
+import {catchError, EMPTY, first, map, switchMap, timeout} from 'rxjs';
+import {Book} from '@knigolub/shared';
+import {AppRoute, BOOK_LOAD_TIMEOUT_MS, OPERATION_STATUS} from '../../core/constants/const';
+import {BookService} from '../../core/services/book.service';
+import {takeUntilDestroyed} from '@angular/core/rxjs-interop';
+import {AUTHOR_LABELS, GENRE_LABELS} from './constatnts/const';
+import {AuthorLabel} from './types/author-label.type';
+import {GenreLabel} from './types/genre-label.type';
+import {ChatGatewayService} from '../../core/services/chat-gateway.service';
+import {ReviewFormComponents} from '../../shared/components/review-form/review-form.components';
+import {Store} from '@ngrx/store';
+import {AppState} from '../../core/models/app.state';
+import {selectBookReviewStatus, selectUserBookReview,} from '../../store/book-review/selectors/book-review.selectors';
+import {ReviewFormValue} from '../../shared/components/review-form/types/review-form-value.type';
+import {createBookReview, loadBookReviews} from '../../store/book-review/actions/book-review.actions';
 
 @Component({
   selector: 'app-book',
@@ -45,7 +42,7 @@ export class BookComponent implements OnInit, OnDestroy {
   private bookService = inject(BookService);
   private chatGatewayService = inject(ChatGatewayService);
   private store = inject(Store<AppState>);
-  private reviewStatus = this.store.selectSignal(selectIsBookReviewLoading);
+  private reviewStatus = this.store.selectSignal(selectBookReviewStatus);
 
   protected book = signal<Book | null>(null);
   protected readonly bookReview = this.store.selectSignal(selectUserBookReview);
@@ -57,7 +54,7 @@ export class BookComponent implements OnInit, OnDestroy {
   });
   protected readonly ratingReview = computed(() => this.bookReview()?.rating ?? 0);
   protected readonly isReviewExist = computed(() => !!this.bookReview());
-  public isSubmitting = computed(() => this.reviewStatus());
+  public isSubmitting = computed(() => this.reviewStatus() !== OPERATION_STATUS.IDLE);
 
   private destroyRef = inject(DestroyRef);
 
@@ -77,7 +74,7 @@ export class BookComponent implements OnInit, OnDestroy {
       .subscribe((book) => {
         this.title.setTitle(book.title);
         this.book.set(book);
-        this.store.dispatch(loadBookReviews({ bookId: book.id }));
+        this.store.dispatch(loadBookReviews({bookId: book.id}));
         this.chatGatewayService.joinBook(book.id);
       });
   }
@@ -105,7 +102,20 @@ export class BookComponent implements OnInit, OnDestroy {
     const validRating = Number(values.rating);
     const isRatingValid = Number.isFinite(validRating);
     const reviewId = this.bookReview()?.id;
+    const bookId = this.book()?.id;
 
-    console.log(values.text + ' ' + values.rating);
+    if (reviewId) {
+      console.log('Отзыв уже существует');
+    } else {
+      if (bookId && isRatingValid) {
+        this.store.dispatch(createBookReview({
+          input: {
+            text: values.text,
+            rating: validRating,
+            bookId
+          }
+        }))
+      }
+    }
   }
 }

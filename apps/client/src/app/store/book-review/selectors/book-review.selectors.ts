@@ -11,7 +11,7 @@ export const selectUserBookReview = createSelector(
     Object.values(bookState.entities).find((review) => review?.author.name === userName),
 );
 
-export const selectIsBookReviewLoading = createSelector(
+export const selectBookReviewStatus = createSelector(
   selectBookReviewState,
-  (state) => state.isLoading,
+  (state) => state.status,
 );
