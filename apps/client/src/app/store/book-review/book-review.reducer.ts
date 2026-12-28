@@ -9,4 +9,5 @@ const initialState: BookReviewState = bookReviewAdapter.getInitialState({
 });
 
 export const bookReviewReducer = createReducer(
-  initialState);
+  initialState,
+);
