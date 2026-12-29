@@ -34,4 +34,12 @@ export class BookReviewEffects {
             BookReviewActions.createBookReviewSuccess({review})),
           catchError((error: HttpErrorResponse) =>
             of(BookReviewActions.createBookReviewFailure({error: normalizeError(error.error)})))))));
+
+  updateBookReview$ = createEffect(() =>
+    this.actions$.pipe(ofType(BookReviewActions.updateBookReview),
+      switchMap(({reviewId, input}) =>
+        this.bookReviewService.updateBookReview(reviewId, input).pipe(
+          map(review => BookReviewActions.updateBookReviewSuccess({review})),
+          catchError((error: HttpErrorResponse) =>
+            of(BookReviewActions.updateBookReviewFailure({error: normalizeError(error.error)})))))));
 }
