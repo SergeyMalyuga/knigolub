@@ -8,6 +8,9 @@ import {
   loadBookReviews,
   loadBookReviewsFailure,
   loadBookReviewsSuccess,
+  updateBookReview,
+  updateBookReviewFailure,
+  updateBookReviewSuccess,
 } from './actions/book-review.actions';
 import {OPERATION_STATUS} from '../../core/constants/const';
 import {Review} from '@knigolub/shared';
@@ -55,5 +58,15 @@ export const bookReviewReducer = createReducer(
     ...state,
     status: OPERATION_STATUS.ERROR,
     error,
+  })),
+
+  on(updateBookReview, state => ({
+    ...state, status: OPERATION_STATUS.UPDATING, error: null
+  })),
+  on(updateBookReviewSuccess, (state, {review}) =>
+    bookReviewAdapter.updateOne({id: review.id, changes: {text: review.text, rating: review.rating}},
+      {...state, status: OPERATION_STATUS.IDLE, error: null})),
+  on(updateBookReviewFailure, (state, {error}) => ({
+    ...state, status: OPERATION_STATUS.ERROR, error
   }))
 );
