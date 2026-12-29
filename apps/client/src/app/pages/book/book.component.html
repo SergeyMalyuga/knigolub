@@ -22,7 +22,20 @@
               <dd class="book__data">{{ book()?.categories?.join(', ') }}</dd>
             </div>
           </dl>
+          <div class="book__reviews-wrapper">
+            <span class="book__reviews-count">Отзывов: {{bookReviewsTotal()}}</span>
+            @if (bookReviewsTotal() > 0) {
+              <ul class="book__reviews">
+                @for (review of bookReviews(); track review.id) {
+                  <li>
+                    <app-book-review-card [review]="review"/>
+                  </li>
+                }
+              </ul>
+            }
+          </div>
           <app-review-form
+            class="book__review-form"
             [review]="bookReview()"
             [ratingGroupLabel]="ratingGroupLabel()"
             [dialogTitle]="dialogTitle()"

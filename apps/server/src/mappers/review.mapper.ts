@@ -1,5 +1,6 @@
 import type { Review } from "@knigolub/shared";
 import type { ClubReviewWithUser } from "../types/review.types";
+import {getAbsoluteAvatarUrl} from "../utils/url.utils";
 
 export function mapPrismaToClubReview(review: ClubReviewWithUser): Review {
   return {
@@ -9,7 +10,7 @@ export function mapPrismaToClubReview(review: ClubReviewWithUser): Review {
     createdAt: review.createdAt,
     author: {
       name: review.user.username,
-      avatarUrl: review.user.avatarUrl,
+      avatarUrl: getAbsoluteAvatarUrl(review.user.avatarUrl),
     },
   };
 }

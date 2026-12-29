@@ -25,7 +25,8 @@ import { ReviewFormComponents } from '../../shared/components/review-form/review
 import { Store } from '@ngrx/store';
 import { AppState } from '../../core/models/app.state';
 import {
-  selectBookReviewStatus,
+  selectBookReviews,
+  selectBookReviewStatus, selectBookReviewsTotal,
   selectUserBookReview,
 } from '../../store/book-review/selectors/book-review.selectors';
 import { ReviewFormValue } from '../../shared/components/review-form/types/review-form-value.type';
@@ -34,10 +35,11 @@ import {
   loadBookReviews,
   updateBookReview,
 } from '../../store/book-review/actions/book-review.actions';
+import {BookReviewCardComponent} from '../../shared/components/book-review-card/book-review-card.component';
 
 @Component({
   selector: 'app-book',
-  imports: [HeaderComponent, FooterComponent, ReviewFormComponents],
+  imports: [HeaderComponent, FooterComponent, ReviewFormComponents, BookReviewCardComponent],
   templateUrl: './book.component.html',
   styleUrl: './book.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -53,6 +55,8 @@ export class BookComponent implements OnInit, OnDestroy {
 
   protected book = signal<Book | null>(null);
   protected readonly bookReview = this.store.selectSignal(selectUserBookReview);
+  protected readonly bookReviews = this.store.selectSignal(selectBookReviews);
+  protected readonly bookReviewsTotal = this.store.selectSignal(selectBookReviewsTotal);
 
   protected readonly ratingGroupLabel = computed(() => `Оценка книги «${this.book()?.title}»`);
   protected readonly dialogTitle = computed(() => {
