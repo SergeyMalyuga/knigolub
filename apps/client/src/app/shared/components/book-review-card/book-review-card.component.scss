@@ -1,0 +1,59 @@
+@use '../../../../styles/variables' as variables;
+@use '../../../../styles/functions' as *;
+
+:host {
+  display: block;
+  max-width: 750px;
+  width: 100%;
+}
+
+.book-review {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: rem(15);
+  background-color: #F1DFCE;
+  border-left: 3px solid #B98263;
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__rating-star {
+    --star-stroke: #{variables.$text-dark-color};
+
+    color: transparent;
+
+    &--fill {
+      color: #ffc44d;
+    }
+  }
+
+  &__author {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    &-name {
+      font-size: rem(22);
+    }
+  }
+
+  &__image {
+    display: block;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center;
+    overflow: hidden;
+  }
+
+  &__footer {
+    align-self: flex-end;
+  }
+
+  p {
+    overflow-wrap: break-word;
+  }
+}

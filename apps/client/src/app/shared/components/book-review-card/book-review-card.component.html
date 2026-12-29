@@ -1,0 +1,32 @@
+<article class="book-review">
+  <header class="book-review__header">
+    <div class="book-review__author">
+      <img class="book-review__image" [src]="review().author.avatarUrl" width="64" height="64" alt=""/>
+      <span class="book-review__author-name">{{review().author.name}}</span>
+    </div>
+    <div class="book-review__rating"
+         role="img"
+         [attr.aria-label]="'Оценка: ' + review().rating + ' из 5'"
+    >
+      @for (rating of ratings; track rating) {
+        <svg
+          class="book-review__rating-star"
+          [class.book-review__rating-star--fill]="rating <= review().rating"
+          height="24"
+          width="24"
+          aria-hidden="true"
+        >
+          <use href="/assets/images/vector/star-symbol.svg#star" />
+        </svg>
+      }
+    </div>
+  </header>
+  <p>
+    {{review().text}}
+  </p>
+  <footer class="book-review__footer">
+    <time [attr.datetime]="review().createdAt | date: 'yyyy-MM-dd'">
+      {{review().createdAt | date: 'dd.MM.yyyy'}}
+    </time>
+  </footer>
+</article>
