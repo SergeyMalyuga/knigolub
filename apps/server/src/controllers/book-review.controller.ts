@@ -27,7 +27,6 @@ export class BookReviewController {
   public async getBookReviews(res: Response, req: Request, next: NextFunction) {
     try {
       const parsed = getBookReviewsQuerySchema.safeParse(req.query);
-      console.log(req.params);
       const parsedParam = getBookReviewsParamSchema.safeParse(req.params);
 
       if (!parsed.success) {
@@ -119,7 +118,7 @@ export class BookReviewController {
       }
 
       const { rating, text } = parsed.data;
-      const { reviewId } = parsedParam.data;
+      const { id: reviewId } = parsedParam.data;
 
       const updatedBookReview = await this.bookReviewService.updateBookReview({
         rating,

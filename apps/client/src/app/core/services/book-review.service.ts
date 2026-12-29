@@ -1,10 +1,10 @@
-import {inject, Injectable} from '@angular/core';
-import {HttpClient} from '@angular/common/http';
-import {Observable} from 'rxjs';
-import {Review} from '@knigolub/shared';
-import {APIRoute, BASE_URL} from '../constants/const';
-import {CreateBookReviewInput} from '../types/create-book-review-input.type';
-import {UpdateReviewInput} from '../types/update-review-input.type';
+import { inject, Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
+import { Review } from '@knigolub/shared';
+import { APIRoute, BASE_URL } from '../constants/const';
+import { CreateBookReviewInput } from '../types/create-book-review-input.type';
+import { UpdateReviewInput } from '../types/update-review-input.type';
 
 @Injectable({
   providedIn: 'root',

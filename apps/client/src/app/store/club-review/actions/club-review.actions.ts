@@ -1,7 +1,7 @@
 import { createAction, props } from '@ngrx/store';
 import { CreateClubReviewInput } from '../../../core/types/create-club-review-input.type';
 import { Review, ErrorResponse } from '@knigolub/shared';
-import { UpdateClubReviewInput } from '../../../core/types/update-club-review-input.type';
+import { UpdateReviewInput } from '../../../core/types/update-review-input.type';
 
 export const loadClubReviews = createAction('[App Component] Load Club Reviews');
 export const loadClubReviewsSuccess = createAction(
@@ -38,7 +38,7 @@ export const createClubReviewFailure = createAction(
 
 export const updateUserClubReview = createAction(
   '[Review Dialog Component] Update Club Review',
-  props<{ input: UpdateClubReviewInput; reviewId: string }>(),
+  props<{ input: UpdateReviewInput; reviewId: string }>(),
 );
 export const updateUserClubReviewSuccess = createAction(
   '[Club Review Effects] Update Club Review Success',

@@ -25,5 +25,5 @@ export const updateBookReviewSchema = z
   });
 
 export const updateBookReviewParamSchema = z.object({
-  reviewId: z.string(),
+  id: z.string(),
 });

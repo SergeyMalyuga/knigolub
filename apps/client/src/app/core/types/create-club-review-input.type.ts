@@ -1,4 +1,3 @@
-import {CreateReviewInput} from './create-review-input.type';
+import { CreateReviewInput } from './create-review-input.type';
 
-export interface CreateClubReviewInput extends CreateReviewInput {
-}
+export interface CreateClubReviewInput extends CreateReviewInput {}
