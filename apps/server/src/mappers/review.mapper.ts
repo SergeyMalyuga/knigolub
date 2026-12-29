@@ -6,6 +6,7 @@ export function mapPrismaToClubReview(review: ClubReviewWithUser): Review {
     id: review.id,
     text: review.text,
     rating: review.rating,
+    createdAt: review.createdAt,
     author: {
       name: review.user.username,
       avatarUrl: review.user.avatarUrl,

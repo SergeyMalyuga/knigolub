@@ -5,6 +5,7 @@ export type ClubReviewWithUser = Prisma.ClubReviewGetPayload<{
     id: true;
     text: true;
     rating: true;
+    createdAt: true;
     user: {
       select: {
         username: true;

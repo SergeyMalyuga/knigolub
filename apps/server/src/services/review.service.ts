@@ -25,6 +25,7 @@ export class ReviewService {
         id: true,
         text: true,
         rating: true,
+        createdAt: true,
         user: {
           select: {
             username: true,
@@ -50,6 +51,7 @@ export class ReviewService {
         id: true,
         text: true,
         rating: true,
+        createdAt: true,
         user: {
           select: {
             username: true,
@@ -80,6 +82,7 @@ export class ReviewService {
         id: true,
         text: true,
         rating: true,
+        createdAt: true,
         user: {
           select: {
             username: true,
@@ -128,6 +131,7 @@ export class ReviewService {
         id: true,
         text: true,
         rating: true,
+        createdAt: true,
         user: {
           select: {
             username: true,

@@ -28,6 +28,7 @@ export class BookReviewService {
         id: true,
         text: true,
         rating: true,
+        createdAt: true,
         user: {
           select: {
             username: true,
@@ -58,6 +59,7 @@ export class BookReviewService {
         id: true,
         text: true,
         rating: true,
+        createdAt: true,
         user: {
           select: {
             username: true,
@@ -106,6 +108,7 @@ export class BookReviewService {
         id: true,
         text: true,
         rating: true,
+        createdAt: true,
         user: {
           select: {
             username: true,
