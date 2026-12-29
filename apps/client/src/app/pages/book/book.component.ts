@@ -26,7 +26,7 @@ import {Store} from '@ngrx/store';
 import {AppState} from '../../core/models/app.state';
 import {selectBookReviewStatus, selectUserBookReview,} from '../../store/book-review/selectors/book-review.selectors';
 import {ReviewFormValue} from '../../shared/components/review-form/types/review-form-value.type';
-import {createBookReview, loadBookReviews} from '../../store/book-review/actions/book-review.actions';
+import {createBookReview, loadBookReviews, updateBookReview} from '../../store/book-review/actions/book-review.actions';
 
 @Component({
   selector: 'app-book',
@@ -105,7 +105,13 @@ export class BookComponent implements OnInit, OnDestroy {
     const bookId = this.book()?.id;
 
     if (reviewId) {
-      console.log('Отзыв уже существует');
+      this.store.dispatch(updateBookReview({
+        reviewId,
+        input: {
+          rating: isRatingValid ? validRating : undefined,
+          text: values.text
+        }
+      }))
     } else {
       if (bookId && isRatingValid) {
         this.store.dispatch(createBookReview({
