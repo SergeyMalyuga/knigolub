@@ -6,7 +6,7 @@ import { APIRoute, BASE_URL } from '../constants/const';
 import { buildParams } from '../utils/build-params.util';
 import { GetClubReviewsParams } from '../types/review.type';
 import { CreateClubReviewInput } from '../types/create-club-review-input.type';
-import { UpdateClubReviewInput } from '../types/update-club-review-input.type';
+import { UpdateReviewInput } from '../types/update-review-input.type';
 
 @Injectable({
   providedIn: 'root',
@@ -56,7 +56,7 @@ export class ReviewService {
    * @param input.text - Текст отзыва (опционально).
    * @returns Обновлённый отзыв.
    */
-  public updateUserClubReview(reviewId: string, input: UpdateClubReviewInput): Observable<Review> {
+  public updateUserClubReview(reviewId: string, input: UpdateReviewInput): Observable<Review> {
     return this.http.patch<Review>(`${BASE_URL}/${APIRoute.CLUB_REVIEWS}/${reviewId}`, input);
   }
 }
