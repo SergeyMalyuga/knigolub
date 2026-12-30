@@ -26,4 +26,6 @@ export const SOCKET_SERVER_EVENTS = {
   PRESENCE_SNAPSHOT: "server:presence_snapshot",
   PRESENCE_ONLINE: "server:presence_online",
   PRESENCE_OFFLINE: "server:presence_offline",
+  NEW_BOOK_REVIEW: "server:new_book_review",
+  UPDATE_BOOK_REVIEW: "server:update_book_review",
 } as const;
