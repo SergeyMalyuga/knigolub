@@ -109,6 +109,7 @@ export class BookReviewService {
         text: true,
         rating: true,
         createdAt: true,
+        bookId: true,
         user: {
           select: {
             username: true,
@@ -118,6 +119,6 @@ export class BookReviewService {
       },
     });
 
-    return mapPrismaToClubReview(prismaReview);
+    return {bookId: prismaReview.bookId, review: mapPrismaToClubReview(prismaReview)};
   }
 }
