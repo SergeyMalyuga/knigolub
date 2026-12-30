@@ -14,7 +14,7 @@ import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, Router } from '@angular/router';
 import { catchError, EMPTY, first, map, switchMap, timeout } from 'rxjs';
 import { Book } from '@knigolub/shared';
-import { AppRoute, BOOK_LOAD_TIMEOUT_MS, OPERATION_STATUS } from '../../core/constants/const';
+import {AppRoute, AuthStatus, BOOK_LOAD_TIMEOUT_MS, OPERATION_STATUS} from '../../core/constants/const';
 import { BookService } from '../../core/services/book.service';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { AUTHOR_LABELS, GENRE_LABELS } from './constatnts/const';
@@ -36,6 +36,7 @@ import {
   updateBookReview,
 } from '../../store/book-review/actions/book-review.actions';
 import {BookReviewCardComponent} from '../../shared/components/book-review-card/book-review-card.component';
+import {selectAuthStatus} from '../../store/user/selectors/user.selectors';
 
 @Component({
   selector: 'app-book',
@@ -57,6 +58,7 @@ export class BookComponent implements OnInit, OnDestroy {
   protected readonly bookReview = this.store.selectSignal(selectUserBookReview);
   protected readonly bookReviews = this.store.selectSignal(selectBookReviews);
   protected readonly bookReviewsTotal = this.store.selectSignal(selectBookReviewsTotal);
+  protected readonly authStatus = this.store.selectSignal(selectAuthStatus);
 
   protected readonly ratingGroupLabel = computed(() => `Оценка книги «${this.book()?.title}»`);
   protected readonly dialogTitle = computed(() => {
@@ -139,4 +141,6 @@ export class BookComponent implements OnInit, OnDestroy {
       }
     }
   }
+
+  protected readonly AuthStatus = AuthStatus;
 }

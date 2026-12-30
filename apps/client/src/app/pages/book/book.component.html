@@ -34,16 +34,18 @@
               </ul>
             }
           </div>
-          <app-review-form
-            class="book__review-form"
-            [review]="bookReview()"
-            [ratingGroupLabel]="ratingGroupLabel()"
-            [dialogTitle]="dialogTitle()"
-            [ratingReview]="ratingReview()"
-            [isReviewExist]="isReviewExist()"
-            [isSubmitting]="isSubmitting()"
-            (submitted)="onSubmitted($event)"
-          />
+          @if (authStatus() === AuthStatus.AUTH) {
+            <app-review-form
+              class="book__review-form"
+              [review]="bookReview()"
+              [ratingGroupLabel]="ratingGroupLabel()"
+              [dialogTitle]="dialogTitle()"
+              [ratingReview]="ratingReview()"
+              [isReviewExist]="isReviewExist()"
+              [isSubmitting]="isSubmitting()"
+              (submitted)="onSubmitted($event)"
+            />
+          }
         </div>
       </div>
     </section>
