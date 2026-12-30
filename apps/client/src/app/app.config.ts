@@ -16,6 +16,7 @@ import { MessageSocketEffects } from './store/message-socket/effects/message-soc
 import { OnlineUserSocketEffects } from './store/user-online-socket/online-user-socket.effects';
 import { authInterceptor } from './core/interceptors/auth.interceptor';
 import { BookReviewEffects } from './store/book-review/effects/book-review.effects';
+import {BookReviewSocketEffects} from './store/book-review-socket/book-review-socket.effects';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -38,6 +39,7 @@ export const appConfig: ApplicationConfig = {
       MessageSocketEffects,
       OnlineUserSocketEffects,
       BookReviewEffects,
+      BookReviewSocketEffects
     ),
     provideNativeDateAdapter(),
     { provide: MAT_DATE_LOCALE, useValue: 'ru-RU' },
